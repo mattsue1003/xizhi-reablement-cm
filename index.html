@@ -511,6 +511,9 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
 .upd>div{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;background:var(--paper);padding:14px 18px;display:flex;flex-direction:column;gap:6px;justify-content:center}
 .upd em{font-style:normal;font-weight:800;font-size:14px;color:var(--c);letter-spacing:.06em}
 .upd b{font-size:22px;line-height:1.3}.upd p{margin:0;font-size:17px;line-height:1.55}
+.upd.upd8{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.upd8>div{padding:10px 14px;gap:4px}.upd8 em{font-size:12.5px}.upd8 b{font-size:19px}.upd8 p{font-size:15px;line-height:1.5}
+.updlinks{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.updlinks a{font-weight:800;font-size:16px;padding:9px 18px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none}.updlinks a:nth-child(n+2){background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.upd8 b{font-size:21px}.upd8 p{font-size:16.5px;line-height:1.55}
 
 </style>
 
@@ -631,7 +634,7 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
       <div><div class="k">04　30 分鐘</div><h3>C 碼核銷與異動</h3></div>
       <p class="do">一組 3 次、4 次＋計畫異動範例<small>延案、暫停、結案，異動說明怎麼寫</small></p>
     </a>
-    <a href="#s41" style="--c:var(--blue)">
+    <a href="#s44" style="--c:var(--blue)">
       <div><div class="k">05　20 分鐘</div><h3>復能目標</h3></div>
       <p class="do">短期、中期、長期怎麼寫<small>新北取消口試；五個零件、四組範例、AI 拆目標</small></p>
     </a>
@@ -1446,12 +1449,52 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
     </div>
     <div class="sidecol">
       <div class="note" style="--c:var(--mag)"><b>容易錯 1</b><span>重新照會時，把還要用的碼誤刪。異動只動 C 碼，其他碼要原樣照會回去。</span></div>
-      <div class="note" style="--c:var(--mag)"><b>容易錯 2</b><span>目標管理填的是「完成目標需要的總組數」，不是次數，也不用扣掉已經用的。啟用後不能編輯，先按暫存再確認；112 年 8 月起平台取消「刪除」，填錯要用「註銷」。</span></div>
+      <div class="note" style="--c:var(--mag)"><b>容易錯 2</b><span>目標管理填的是「完成目標需要的總組數」，不是次數，也不用扣掉已經用的。先按「暫存」確認，再「確定啟用」；啟用後有誤要請照管中心督導協助修改。</span></div>
       <div class="note" style="--c:var(--green)"><b>不用異動的情況</b><span>核定數量沒變，只是設定或調整目標：直接到目標管理處理。</span></div>
       <div class="note" style="--c:var(--blue)"><b>結案或停用</b><span>新增一筆 C 碼計畫異動，刪除原本核定的 C 碼。</span></div>
     </div>
   </div>
   <p class="src">出處：新北市 109 衛高長 0108 號通知與附件「C 碼計畫異動注意事項」。文件是 109 年版，畫面與欄位名稱請以現在的照管平台與照管中心最新通知為準。</p>
+</section>
+
+<section class="slide" data-title="C 碼核銷 C 碼計畫異動：照管平台畫面" data-sec="04 C 碼核銷與異動" style="--sec:var(--sky)">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>C 碼核銷　照管平台畫面</div>
+  <h2>C 碼計畫異動在平台上：按鈕、生效日、計畫簡述三欄</h2>
+  <div class="mshot">
+    <div class="ims">
+      <figure><img src="img/m_cchg_btn.jpg" alt="個案評估及照顧計畫列表上的 C 碼計畫異動按鈕"><figcaption>QD130 開啟個案 →「評估及照顧計畫作業」→「C 碼計畫異動」</figcaption></figure>
+      <figure><img src="img/m_cchg_brief.jpg" alt="計畫簡述頁籤的三個欄位"><figcaption>「計畫簡述」頁籤：A 主旨與異動摘要、B 計畫簡述、C 最希望改善的活動</figcaption></figure>
+    </div>
+    <ol class="msteps">
+      <li><b>兩顆按鈕不要按錯</b>「計畫異動」處理 B、D、G、S、E、F、OT 碼，不含 C 碼；要動 C 碼按「C 碼計畫異動」。</li>
+      <li><b>生效日填目標起始日</b>平台提示：建議填「專業服務目標」的起始日；延案就填延案起始日。送審前都可以改。</li>
+      <li><b>A 欄會顯示在計畫列表</b>主旨與異動摘要寫清楚，之後一眼分得出這筆是哪一次異動。</li>
+      <li><b>C 欄就是專業服務目標</b>「個案或家屬最希望改善的日常生活活動項目」，用個案自己的話寫。</li>
+      <li><b>C 碼異動一定要簽審</b>按「已擬定好照顧計畫，送審至督導審核」。初評、複評、AA01 異動、C 碼異動都要督導簽審。</li>
+      <li><b>簽審督導選錯</b>先送審，再通知照管中心督導協助變更；不要按「退回至照管中心修正」。</li>
+    </ol>
+  </div>
+  <p class="src">畫面與規則出處：衛福部照顧服務管理資訊平臺《系統教育訓練—A 單位 11211》第 26、43、125–128 頁（平台檔案下載區，畫面為官方測試資料）。112 年版，欄位以平台現況為準。</p>
+</section>
+
+<section class="slide" data-title="C 碼核銷 專業服務目標管理與 FA400 提前結案：照管平台畫面" data-sec="04 C 碼核銷與異動" style="--sec:var(--sky)">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>C 碼核銷　照管平台畫面</div>
+  <h2>目標管理先暫存再啟用；沒做滿一組用 FA400</h2>
+  <div class="mshot">
+    <div class="ims">
+      <figure><img src="img/m_goal_form.jpg" alt="專業服務目標管理的新增畫面"><figcaption>「專業服務目標管理」頁籤 → 新增：代碼、長照機構、期程、組數、目標</figcaption></figure>
+      <figure><img src="img/m_fa400.jpg" alt="FA400 C 碼非月結提前結束服務設定"><figcaption>FA400「C 碼非月結個案提前結案」：申報年月＋個案＋備註</figcaption></figure>
+    </div>
+    <ol class="msteps">
+      <li><b>一個 C 碼一筆目標</b>每個 C 碼服務項目都要獨立建一筆。長照機構只選得到已照會的單位。</li>
+      <li><b>先暫存，再確定啟用</b>暫存時 B 單位還不能登打；啟用後內容有誤，要請照管中心督導協助修改。</li>
+      <li><b>同碼同單位要隔 90 日</b>從結束日起算；B 單位可申請延案一次，改從延案結束日起算。</li>
+      <li><b>不受 90 日限制</b>同一個 C 碼換不同服務單位、複評後新建的目標、已註銷的目標。</li>
+      <li><b>註銷前先看內層</b>B 單位已建「訓練目標」就不能註銷，要請 B 單位先刪掉內層資料。</li>
+      <li><b>無法成組：FA400</b>個案搬到外縣市或中途結案，當月申報前由服務單位到 FA400 設定，隔 1 小時以上再上傳申報。</li>
+    </ol>
+  </div>
+  <p class="src">出處：《系統教育訓練—A 單位 11211》第 52–55 頁、《FA 核銷操作說明 11211》第 19–20 頁。畫面中的組數上限說明是舊碼別，現行組數以給付及支付基準為準。</p>
 </section>
 
 <section class="slide" data-title="C 碼核銷 照管平台近年更新：和計畫異動有關的六件事" data-sec="04 C 碼核銷與異動" style="--sec:var(--sky)">
@@ -1466,6 +1509,23 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
     <div style="--c:var(--ink)"><em>114.09</em><b>省時間的四個新功能</b><p>服務數量計算機（填每週次數自動算）、懸浮暫存鈕、一次照會多家 B 單位、儲存個人照會名單。</p></div>
   </div>
   <p class="src">出處：衛福部照顧服務管理資訊平臺公告欄「照管系統更新公告」各期（112-04-18、112-08-15、113-03-26、114-08-29、114-09-19、115-01-29）與登入頁公告說明事項。實際畫面以平台現況為準。</p>
+</section>
+
+<section class="slide" data-title="C 碼核銷 最新函釋：個管師該知道的八件事" data-sec="04 C 碼核銷與異動" style="--sec:var(--sky)">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>函釋查詢　近半年重點</div>
+  <h2>最新函釋：個管師擬計畫、核銷前該知道的八件事</h2>
+  <div class="upd upd8">
+    <div style="--c:var(--mag)"><em>115.12.01　衛福部</em><b>出院準備個案額度</b><p>從<strong>出院日起算</strong>；醫院改出院日，平台會提醒重算首月額度。月底出院按比率算，超出要自付，簽約時先說清楚。</p></div>
+    <div style="--c:var(--blue)"><em>115.09.14　衛福部</em><b>結案前先看輔具核銷</b><p>輔具核銷時要有有效計畫。建議等輔具核定效期 6 個月期滿，確認已核銷再評估結案。</p></div>
+    <div style="--c:var(--green)"><em>115.08.27　衛福部</em><b>AA06 不能追溯</b><p>核定後才符合 AA06，要照專提前複評、調整計畫才能申報；喪失資格用計畫異動註銷，免複評。</p></div>
+    <div style="--c:var(--amber)"><em>115.11.25　新北市</em><b>C 碼偏遠交通費</b><p>116 年偏遠 13 區專業服務人員每案來回 200 元。<strong>汐止不在內</strong>；瑞芳、平溪、雙溪、萬里、金山等有。</p></div>
+    <div style="--c:var(--sky)"><em>115.09.15　衛福部</em><b>F 碼房屋證明從寬</b><p>改變硬體結構要附權狀或謄本；租屋加租約與屋主同意書。沒有使用執照可用房屋稅、稅籍或水電證明。</p></div>
+    <div style="--c:var(--mag)"><em>115.08.11　衛福部</em><b>FA23 可動式扶手</b><p>基座一定要鎖固在牆面並有可動關節；一端只用卡扣固定的不符合給付。</p></div>
+    <div style="--c:var(--blue)"><em>115.07.09　衛福部</em><b>長照與身障不重複</b><p>E、F 碼購置有最低使用年限。身障補助買過相同項目、未達年限，不能再用長照申請。</p></div>
+    <div style="--c:var(--green)"><em>115.08.06　衛福部</em><b>BD03 可去輔具據點</b><p>往返輔具中心已包含；社家署權管、確實提供評估試用等服務的輔具據點與便利站也可以。</p></div>
+  </div>
+  <div class="updlinks"><a href="https://mattsue1003.github.io/home-caregiver-3/#hub?p=new&role=%E5%80%8B%E7%AE%A1%E5%B8%AB" target="_blank" rel="noopener">個管師＋這個月新增（89 則）</a><a href="https://mattsue1003.github.io/home-caregiver-3/#hub?role=%E5%80%8B%E7%AE%A1%E5%B8%AB" target="_blank" rel="noopener">個管師相關全部函釋</a><a href="https://mattsue1003.github.io/home-caregiver-3/#sec-cm" target="_blank" rel="noopener">手冊：個管師專區</a></div>
+  <p class="src">出處：居家服務教戰手冊網站函釋查詢（2,780 則，最新 115.12.14）。每格是重點摘要，引用前請點進去看原文與字號。</p>
 </section>
 
 <section class="slide" data-title="C 碼核銷 計畫異動範例文字" data-sec="04 C 碼核銷與異動" style="--sec:var(--sky)">
