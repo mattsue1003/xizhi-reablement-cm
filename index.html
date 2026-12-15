@@ -1,0 +1,1672 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>復能實戰 × AI｜個管師</title>
+<meta name="claude:search" content="給長照 A 單位個案管理師的復能實戰講座網頁型簡報。先教 Typeless 與各平台語音輸入，再談哪些個案適合復能、F 碼居家無障礙適配、輔具評估報告怎麼看、C 碼核銷與計畫異動、口試怎麼介紹 C 碼，並附個管師復能工具箱與提示詞。白底粗黑字，逐頁翻頁或捲動閱讀。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: 1280×720 舞台逐頁簡報（電腦）／整頁捲動（手機）；白底、粗黑字、彩色小方塊點綴（米洛風） */
+:root{
+  --bg:#EDEBE5; --paper:#FFFEFA; --ink:#1B1A18; --muted:#66625B; --line:#E4E0D6; --soft:#F3F0E8;
+  --mag:#D7306E; --blue:#1773EA; --lime:#D5F066; --amber:#FBA705; --sky:#47B2E4; --green:#06C755;
+  --on-acc:#FFFFFF; --code:#F6F3EB;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme:light;
+  --f-display:"Montserrat","Noto Sans TC",system-ui,sans-serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--grain),var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* ── top bar ── */
+.bar{position:fixed;top:0;left:0;right:0;z-index:30;height:56px;display:flex;align-items:center;gap:14px;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));padding-top:env(safe-area-inset-top,0px);
+  background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--paper)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:26px;height:26px;display:grid;grid-template-columns:1fr 1fr;gap:3px;flex:none}
+.mark i{border-radius:3px}.mark i:nth-child(1){background:var(--mag)}.mark i:nth-child(2){background:var(--lime)}.mark i:nth-child(3){background:var(--blue)}.mark i:nth-child(4){background:var(--amber)}
+.brand b{font-family:var(--f-display);font-weight:900;letter-spacing:.06em;font-size:15px;white-space:nowrap}
+.brand span{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .sp{flex:1}
+.prog{font-family:var(--f-display);font-weight:800;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.pill:hover{background:var(--ink);color:var(--paper)}
+.progress{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));left:0;height:3px;background:linear-gradient(90deg,var(--mag),var(--amber),var(--lime),var(--sky),var(--blue));z-index:30;transition:width .3s}
+
+/* ── stage ── */
+.viewport{position:fixed;inset:calc(59px + env(safe-area-inset-top,0px)) 0 0 0;overflow:hidden}
+.stage{width:1280px;height:720px;transform-origin:0 0;position:relative}
+.slide{position:absolute;inset:0;background:var(--grain),var(--paper);
+  padding:36px 64px 72px;overflow:auto;display:none;flex-direction:column;gap:16px}
+.slide.on{display:flex}
+.navbtn{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-size:18px;display:grid;place-items:center}
+.navbtn.prev{left:max(16px,env(safe-area-inset-left,0px))}.navbtn.next{left:calc(max(16px,env(safe-area-inset-left,0px)) + 54px)}
+
+/* scroll mode (phones / toggle) */
+body.scroll .viewport{position:static;display:block;overflow:visible;padding:calc(72px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 120px max(16px,env(safe-area-inset-left,0px))}
+body.scroll .stage{width:auto;height:auto;transform:none!important;display:flex;flex-direction:column;gap:22px;max-width:1180px;margin:0 auto}
+body.scroll .slide{position:relative;display:flex;overflow:visible;padding:28px clamp(16px,4vw,48px)}
+body.scroll{background:var(--grain),var(--bg)}
+body.scroll .slide{border-radius:10px;box-shadow:0 1px 2px rgba(60,50,30,.08),0 10px 28px rgba(60,50,30,.08)}
+body.scroll .navbtn{display:none}
+
+/* ── type ── */
+.eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.eyebrow .sq{width:10px;height:10px;border-radius:2px;background:var(--c,var(--mag))}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:.01em}
+h2{font-size:42px;line-height:1.2;font-weight:900}
+h3{font-size:20px;font-weight:900}
+.lede{font-size:20px;color:var(--muted);margin:0;max-width:80ch}
+p{margin:0}
+.hl{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--lime) 85%,transparent) 62%)}
+.muted{color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.kbd{display:inline-block;font-family:var(--f-mono);font-size:.85em;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 7px;background:var(--paper)}
+
+/* ── cover ── */
+.cover{justify-content:center;gap:22px;overflow:hidden}
+.cover-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;position:relative}
+.cover-main{display:flex;flex-direction:column;gap:22px;min-width:0}
+.slide>:not(.confetti):first-child,.slide>.confetti+*{margin-top:auto}.slide>:last-child{margin-bottom:auto}
+.steps>li:first-child{margin-top:auto}.steps>li:last-child{margin-bottom:auto}
+.cover .confetti{position:absolute;inset:0;pointer-events:none}
+.cover .confetti i{position:absolute;border-radius:4px;opacity:.95;animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.cover .confetti i{animation:none}*{transition:none!important}}
+.cover h1{font-size:84px;line-height:1.08;font-weight:900;position:relative}
+.cover h1 .en{display:block;font-family:var(--f-display);font-size:30px;letter-spacing:.32em;font-weight:900;margin-bottom:18px}
+.cover h1 .en b{color:var(--mag)}
+.cover .meta{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:14px 48px;position:relative;border-top:1px solid var(--line);padding-top:20px;margin-top:6px}
+.cover .meta div{padding:0}
+.coverqr{position:relative;justify-self:center;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 12px;box-shadow:0 6px 20px rgba(60,50,30,.10)}
+.coverqrs{display:flex;gap:18px;justify-self:center;align-items:stretch}.coverqrs .coverqr{justify-self:auto;text-decoration:none;flex:0 0 auto;width:200px;padding:12px}.coverqr.line{border-color:var(--green);box-shadow:0 6px 20px rgba(6,199,85,.18)}.coverqr.line b{color:var(--green)}.coverqrs .coverqr b{font-size:20px;white-space:nowrap}
+.coverqr img{width:170px;height:170px}.coverqr span{word-break:break-all}
+.coverqr span{font-size:14px;color:var(--muted);line-height:1.5}.coverqr b{display:block;margin-bottom:4px;font-size:22px;color:var(--ink)}
+.cover .meta small{display:block;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.08em}
+.cover .meta strong{font-size:20px}
+
+.intro{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,2fr) minmax(0,0.78fr);gap:36px;align-items:center;flex:1;min-height:0;max-height:600px}
+.intro-photo{width:100%;aspect-ratio:1;object-fit:cover;object-position:60% 30%;border-radius:14px;border:1px solid var(--line);max-width:100%}
+.intro-bio{display:flex;flex-direction:column;gap:16px;min-width:0}
+.intro-bio h2{font-size:36px}
+.intro-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px}
+.intro-cols h3{font-size:15px;color:var(--muted);letter-spacing:.08em;margin-bottom:8px}
+.bio{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:15.5px;line-height:1.45}
+.bio li{padding-left:16px;position:relative}.bio li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:2px;background:var(--blue)}
+.introqrs{display:flex;flex-direction:column;gap:12px;min-width:0}.introqrs .fbcard{padding:12px 10px;gap:6px}.introqrs .fbcard img{max-width:118px}.introqrs .fbcard b{font-size:16px}.introqrs .fbcard .fbbtn{font-size:13px;padding:6px 12px}.introqrs .fbcard.site{border:2px solid var(--ink)}
+.intro-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fbcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:22px 18px;border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:0 6px 20px rgba(60,50,30,.10);text-decoration:none;color:var(--ink)}
+.fbcard img{width:100%;max-width:200px;aspect-ratio:1;background:#fff}
+.fbcard b{font-size:21px;line-height:1.35}
+.fbcard span{font-size:14px;color:var(--muted)}
+.fbcard .fbbtn{background:#1877F2;color:#fff;border-radius:999px;padding:8px 16px;font-weight:900;font-size:14px}
+.fbcard:hover .fbbtn{background:#0E5FD0}
+.ai3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;flex:1;min-height:0;max-height:600px}
+.ai3 .ai{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:28px 30px}
+.ai-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ai-h h3{font-size:36px;font-family:var(--f-display);color:var(--c)}
+.ai-h span{font-size:15px;color:var(--muted);font-family:var(--f-display)}
+.ai-best{font-size:21px;font-weight:900;line-height:1.4}
+.ai3 .bio{font-size:18.5px;gap:14px;line-height:1.5}
+.ai3 .bio li::before{background:var(--c);top:.6em}
+.ai3-today{font-size:17px;line-height:1.55;background:color-mix(in srgb,var(--c) 10%,var(--paper));border-radius:10px;padding:12px 16px}
+.ai3-today b{display:block;font-size:13px;letter-spacing:.1em;color:var(--c);margin-bottom:2px}
+.dl{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--paper)}
+.dl b{font-size:15px}
+.dl-row{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 14px}.dl-row b{margin-right:4px}
+
+.dl a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15.5px;padding:6px 4px;border-radius:8px}
+.dl a:hover{background:var(--soft)}
+.ext{font-family:var(--f-display);font-size:11px;font-weight:900;color:#fff;border-radius:5px;padding:3px 7px;min-width:46px;text-align:center}
+.ext.w{background:#2B579A}.ext.i{background:var(--mag)}.ext.x{background:#217346}
+/* balance: two-column slides fill the height and spread their items */
+.slide>.cols{flex:1;min-height:0;max-height:660px;align-items:stretch}
+.slide>.cols>div,.slide>.cols>ul{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:0}
+.slide>.cols>.box{display:flex;flex-direction:column;justify-content:center;gap:12px}
+.slide>.cols>.tbl{justify-content:center}
+.note{font-size:16px;padding:16px 20px;line-height:1.6}
+.check label{font-size:18px}
+.slide>.cols>div>.note{flex:1;align-items:center}
+.slide>.cols>.check>li{flex:1;display:flex}.slide>.cols>.check>li>label{flex:1;align-items:center}
+.slide>.cols>.check>li>label input{margin-top:0}
+/* ── generic grids ── */
+.cols{display:grid;gap:24px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.box{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--paper)}
+.box.fill{background:var(--soft);border-color:transparent}
+.list{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.stats{display:flex;flex-wrap:wrap}
+.stats div{padding:4px 28px;border-left:1px solid var(--line);text-align:center}.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-family:var(--f-display);font-weight:900;font-size:40px;line-height:1.1}
+.stats span{font-size:13px;color:var(--muted);font-weight:700}
+
+/* ── agenda ── */
+.agenda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;counter-reset:a}
+.agenda a{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.agenda a:hover strong{color:var(--blue)}
+.agenda .no{width:30px;height:30px;border-radius:6px;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:14px;background:var(--c);color:var(--on-acc)}
+.agenda .no.dk{color:#18181B}
+.agenda strong{font-size:17px}.agenda small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+.agenda em{font-style:normal;font-family:var(--f-display);font-weight:800;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.agenda .brk{grid-column:1/-1;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;font-weight:700}
+.agenda .brk::before,.agenda .brk::after{content:"";flex:1;border-top:1px dashed var(--line)}
+
+/* ── portfolio cards (webtech) ── */
+.works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:16px 18px;flex:1;min-height:0;max-height:620px}
+.work{display:flex;flex-direction:column;gap:8px;min-height:0;text-decoration:none;color:var(--ink)}
+.work .ph{flex:1;min-height:90px;border-radius:8px;overflow:hidden;background:var(--soft);border:1px solid var(--line);max-width:100%}
+.work .ph img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+.work:hover .ph img{transform:scale(1.05)}
+.work .t{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-weight:900;font-size:15px;line-height:1.35}
+.work .t::after{content:"↗";font-family:var(--f-display);border:1px solid var(--line);border-radius:6px;width:24px;height:24px;flex:none;display:grid;place-items:center;font-size:12px;color:var(--muted)}
+.work .k{font-size:12px;color:var(--muted)}
+.work .k span+span::before{content:"｜";color:var(--line);margin:0 2px}
+
+/* ── stepper ── */
+.stepper{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:minmax(0,1fr);gap:26px;flex:1;min-height:0}
+.stepper>*{min-height:0}
+.stepper .prompt{max-height:40%;overflow:auto;flex:none}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;overflow:auto;min-width:0}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;border:1.5px solid transparent}
+.steps li .n{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:13px;color:var(--muted);background:var(--paper)}
+.steps li b{display:block;font-size:17.5px;line-height:1.4}
+.steps li p{font-size:15.5px;color:var(--muted);line-height:1.55;display:none;margin-top:4px}
+.steps li.cur{background:var(--soft);border-color:var(--ink)}
+.steps li.cur .n{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.steps li.cur p{display:block}
+.steps li .inl{display:none}
+.steps li.done .n{background:var(--lime);border-color:var(--lime);color:#18181B}
+.shot{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.shot .frame{flex:1;min-height:0;border-radius:10px;overflow:hidden;background:#0F1012;border:1px solid var(--line);display:grid;place-items:center;cursor:zoom-in;position:relative}
+.shot .frame img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain;display:block}
+body.scroll .shot .frame img{position:static;width:100%;height:auto}
+.shot figcaption{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.shot .hint{font-family:var(--f-display);font-weight:700;white-space:nowrap}
+.stepbar{display:flex;gap:4px}.stepbar i{height:4px;flex:1;border-radius:2px;background:var(--line)}.stepbar i.on{background:var(--ink)}
+
+/* ── prompt block ── */
+.prompt{position:relative;background:var(--code);border-radius:10px;padding:14px 16px 14px 16px;font-family:var(--f-body);font-size:15.5px;line-height:1.7;white-space:pre-wrap;border:1px solid var(--line);min-width:0}
+.prompt .lab{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--f-display);font-weight:800;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:6px;white-space:normal}
+.copy{border:1.5px solid var(--ink);background:var(--paper);border-radius:999px;font-size:12px;font-weight:700;padding:2px 12px;cursor:pointer;letter-spacing:0;text-transform:none;font-family:var(--f-body)}
+.copy.ok{background:var(--lime);border-color:var(--lime);color:#18181B}
+
+/* callouts */
+.note{display:flex;gap:12px;align-items:flex-start;border-radius:10px;padding:12px 16px;background:color-mix(in srgb,var(--c,var(--amber)) 14%,var(--paper));border:1px solid color-mix(in srgb,var(--c,var(--amber)) 40%,var(--paper));font-size:14.5px}
+.note b:first-child{flex:none;font-weight:900}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;color:var(--muted);font-weight:800}
+td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.tbl{overflow-x:auto}
+
+.check{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;font-size:17px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--blue);margin-top:3px;flex:none}
+.check input:checked+span{color:var(--muted);text-decoration:line-through}
+
+/* floating CTAs (webtech) */
+.ctas{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;gap:10px}
+.cta{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 18px;font-weight:900;font-size:14px;text-decoration:none;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.cta.o{background:var(--amber);color:#18181B}.cta.g{background:var(--green);color:#fff}
+
+/* toc */
+.toc{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--bg) 96%,transparent);display:none;overflow:auto;padding:calc(76px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.toc.on{display:block}
+.toc ol{max-width:980px;margin:0 auto;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.toc a{display:flex;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--paper)}
+.toc a i{font-style:normal;font-family:var(--f-display);font-weight:900;color:var(--muted);width:26px}
+.toc a.cur{border-color:var(--ink)}
+.lightbox{position:fixed;inset:0;z-index:60;background:rgba(10,10,12,.88);display:none;place-items:center;padding:24px;cursor:zoom-out}
+.lightbox.on{display:grid}.lightbox img{max-width:100%;max-height:100%;border-radius:8px}
+
+.endqrs,.slide>.cols>.endqrs{display:flex;flex-direction:row;justify-content:flex-start;gap:16px}.endqrs .fbcard{width:210px;padding:18px 14px}.endqrs .fbcard.survey{border:2px solid var(--mag)}
+.qr{width:150px;height:150px;background:#fff;border-radius:10px;padding:6px;flex:none}
+.big-poster{height:100%;max-height:560px;border-radius:8px;border:1px solid var(--line)}
+
+@media (max-width:900px){
+  h2{font-size:28px}.cover h1{font-size:44px}.cover h1 .en{font-size:18px;letter-spacing:.2em}
+  .cols,.stepper{grid-template-columns:minmax(0,1fr)!important}
+  .works{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;max-height:none}.work .ph{flex:none;aspect-ratio:16/9}
+  .agenda{grid-template-columns:minmax(0,1fr)}
+  .shot .frame{min-height:200px}
+  .brand span,.prog{display:none}
+  .stats b{font-size:30px}.stats div{padding:4px 14px}
+  .cover .meta{gap:10px 24px}.cover .meta strong{font-size:16px}
+  .ctas .cta{padding:9px 14px;font-size:13px}
+  .cover .confetti{display:none}
+  .slide>.cols{max-height:none}.slide>.cols>div,.slide>.cols>ul{justify-content:flex-start}.slide>.cols>div>.note,.slide>.cols>.check>li{flex:none}
+  .ai3{grid-template-columns:minmax(0,1fr);max-height:none}
+  .intro{grid-template-columns:minmax(0,1fr);max-height:none}.intro-cols{grid-template-columns:minmax(0,1fr)}.intro-photo{max-width:320px}.endquote{font-size:28px!important}.copy{min-height:36px;padding:6px 14px!important}.introqrs{flex-direction:row;flex-wrap:wrap}.introqrs .fbcard{flex:1 1 140px}.intro-bio h2{font-size:26px}.fbcard{max-width:320px}
+  .cover h1{font-size:36px}
+  body.scroll .steps{overflow:visible}
+  body.scroll .steps li{cursor:default;border-color:var(--line);background:var(--paper)}
+  body.scroll .steps li p{display:block}
+  body.scroll .steps li .n{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  body.scroll .steps li .inl{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin-top:10px;cursor:zoom-in}
+  body.scroll .stepper .shot{display:none}
+  body.scroll .stepper>*{min-height:auto}
+  body.scroll .stepper .prompt{max-height:none}
+  .cover-grid{grid-template-columns:minmax(0,1fr);gap:24px}.endqrs{flex-wrap:wrap}.endqrs .fbcard{width:100%;max-width:280px}.coverqr{justify-self:start;padding:16px}.coverqrs{justify-self:start;flex-wrap:wrap}.coverqr img{width:150px;height:150px}
+}
+@media (max-width:520px){.works{grid-template-columns:minmax(0,1fr)}.ctas .cta.o{display:none}}
+
+/* ── 苗栗場次新增版型 ── */
+.part{justify-content:center;gap:20px}
+.part .no{font-family:var(--f-display);font-weight:900;font-size:120px;line-height:1;color:var(--c)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;flex:1;min-height:0;max-height:520px}
+.four a,.four>div{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:22px 22px 20px;border:1px solid var(--line);border-top:8px solid var(--c);border-radius:12px;background:var(--paper);text-decoration:none;color:var(--ink);box-shadow:0 6px 20px rgba(60,50,30,.07)}
+.four a:hover{border-color:var(--c)}
+.four .k{font-family:var(--f-display);font-weight:900;font-size:13px;letter-spacing:.14em;color:var(--muted)}
+.four h3{font-size:34px;line-height:1.15}
+.four .q{font-size:17px;color:var(--muted);line-height:1.55}
+.four .do{font-size:19px;font-weight:900;line-height:1.5}
+.four .do small{display:block;font-size:14.5px;font-weight:500;color:var(--muted);margin-top:4px;line-height:1.5}
+.four em{font-style:normal;font-family:var(--f-display);font-weight:800;font-size:14px;color:var(--c)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;flex:1;min-height:0;max-height:560px}
+.three>div{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:26px 26px 24px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.three .stuck{font-size:25px;font-weight:900;line-height:1.35}
+.three .stuck small{display:block;font-family:var(--f-display);font-size:13px;letter-spacing:.14em;color:var(--muted);margin-bottom:8px}
+.three .arrow{font-family:var(--f-display);font-weight:900;font-size:30px;color:var(--c);line-height:1}
+.three .fix{background:color-mix(in srgb,var(--c) 12%,var(--paper));border-radius:10px;padding:16px 18px;font-size:18px;line-height:1.55}
+.three .fix b{display:block;font-size:23px;color:var(--ink);margin-bottom:4px}
+.three .go{font-size:15px;font-weight:700;color:var(--muted)}
+.bigtbl{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.bigtbl table{font-size:19px}
+.bigtbl th{font-size:14px;padding:10px 14px}
+.bigtbl td{padding:11px 14px;line-height:1.45}
+.bigtbl td:first-child{font-weight:900;white-space:nowrap}
+.chip{display:inline-block;font-size:12.5px;font-weight:900;border-radius:999px;padding:2px 10px;white-space:nowrap;background:color-mix(in srgb,var(--c) 16%,var(--paper));color:var(--ink);border:1px solid color-mix(in srgb,var(--c) 45%,var(--paper))}
+.src{font-size:13px;color:var(--muted)}
+.src a{color:var(--muted)}
+/* 對話 */
+.talks{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px;flex:1;min-height:0;max-height:600px}
+.talk{display:flex;flex-direction:column;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--paper);min-height:0}
+.talk h3{display:flex;align-items:center;gap:10px;font-size:21px}
+.talk h3 i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--f-display);font-size:16px;flex:none}
+.talk.bad h3 i{background:var(--mag)}.talk.good h3 i{background:var(--blue)}
+.say{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.5}
+.say .who{flex:none;width:44px;font-size:12.5px;font-weight:900;color:var(--muted);padding-top:4px}
+.say p{background:var(--soft);border-radius:10px;padding:7px 12px;min-width:0}
+.say.me p{background:color-mix(in srgb,var(--blue) 11%,var(--paper))}
+.talk.bad .say.me p{background:color-mix(in srgb,var(--mag) 10%,var(--paper))}
+.say .tk{display:inline-block;font-size:12px;font-weight:900;color:var(--blue);margin-left:6px;white-space:nowrap}
+.talk .key{font-size:15.5px;border-top:1px dashed var(--line);padding-top:10px;line-height:1.55}
+/* QR 示範卡 */
+.qrdemo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;border:2px solid var(--ink);border-radius:14px;padding:16px;background:var(--paper)}
+.qrdemo img{width:170px;height:170px;background:#fff}
+.qrdemo b{font-size:22px;line-height:1.3}.qrdemo span{font-size:14px;color:var(--muted);line-height:1.5}
+.sidecol{display:flex;flex-direction:column;gap:12px;min-width:0}
+/* 一條線 */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;flex:1;min-height:0;max-height:500px;counter-reset:f}
+.flow>div{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:24px 26px;background:color-mix(in srgb,var(--c) 11%,var(--paper));border-top:8px solid var(--c)}
+.flow>div+div{border-left:1px solid var(--paper)}
+.flow h3{font-size:32px}
+.flow ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:18.5px;line-height:1.5}
+.flow li{padding-left:18px;position:relative}.flow li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--c)}
+.flow .out{font-size:15.5px;font-weight:700;color:var(--muted);border-top:1px dashed color-mix(in srgb,var(--c) 50%,var(--paper));padding-top:10px}
+.cover h1.mi{font-size:68px}
+.steps li p a{color:var(--blue)}
+@media (min-width:901px){
+  .four.agents h3{font-size:30px}.four.agents .q{font-size:16.5px;color:var(--ink)}.four.agents .do{font-size:18px}
+  .bigtbl.agt table{font-size:20px}.bigtbl.agt td{padding:13px 14px}.bigtbl.agt th:nth-child(3),.bigtbl.agt td:nth-child(3){background:color-mix(in srgb,var(--sky) 12%,var(--paper));font-weight:700}
+  .slide>.cols.pgrid>.prompt{justify-content:flex-start;gap:8px;font-size:18px;line-height:1.7}
+  .check.tight label{padding:7px 16px;font-size:17px;line-height:1.4}.check.tight small{font-size:13.5px}
+  .bigtbl table{font-size:19.5px}.bigtbl td{padding:10px 14px}.slide>.cols.pgrid.six>.prompt{font-size:16px;line-height:1.6}
+  .bigtbl.compact td:last-child{white-space:nowrap}.bigtbl.compact table{font-size:17px}.bigtbl.compact td{padding:8px 12px;line-height:1.4}.bigtbl.compact th{padding:6px 12px}
+  .flow ul{font-size:21px;gap:16px}.flow h3{font-size:36px}.flow .out{font-size:16.5px}
+}
+@media (max-width:900px){
+  .four,.three,.flow,.talks{grid-template-columns:minmax(0,1fr);max-height:none}
+  .four h3,.flow h3{font-size:26px}.part .no{font-size:72px}.cover h1.mi{font-size:34px}
+  .bigtbl table{font-size:15px}.bigtbl td:first-child{white-space:normal}
+  .flow>div+div{border-left:0}
+}
+
+/* 官方手冊 */
+.hbleft{display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0}
+.hbpages{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hbpages figure{margin:0;position:relative;min-height:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.hbpages img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.hbpages figcaption{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);border-top:1px solid var(--line);font-size:14px;font-weight:900;padding:6px 10px}
+.hbqr{flex:none;display:flex;align-items:center;gap:16px;border:2px solid var(--ink);border-radius:12px;padding:10px 14px;background:var(--paper);text-decoration:none;color:var(--ink)}
+.hbqr img{width:112px;height:112px;flex:none;background:#fff}
+.hbqr span{font-size:15px;line-height:1.5;color:var(--muted)}
+.hbqr b{display:block;font-size:20px;color:var(--ink);line-height:1.3;margin-bottom:2px}
+.hbqr em{display:block;font-style:normal;font-weight:900;color:var(--blue);font-size:14.5px}
+.kbtree pre{margin:0;font:600 17.5px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code,#f6f4ee);border:1px solid var(--line);border-radius:8px;padding:12px 14px;white-space:pre;overflow:hidden}
+.kbtree p{font-size:16px;line-height:1.6;color:var(--muted);margin:0}
+.kbtree{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+@media (min-width:901px){
+  .bigtbl.hbt table{font-size:18.5px}.bigtbl.hbt td{padding:12px 12px;line-height:1.45}.bigtbl.hbt td:last-child{font-family:var(--f-display);font-weight:800}
+  .three.hb3{max-height:none}.three.hb3 .stuck{font-size:27px}.three.hb3 .fix{font-size:17px}.three.hb3 .fix b{font-size:20px}.three.hb3>div{padding:20px 22px 18px;gap:12px}
+}
+@media (max-width:900px){.hbpages figure{aspect-ratio:3/4}.kbtree pre{font-size:12.5px;white-space:pre-wrap}.hbqr{flex-direction:column;text-align:center}}
+
+@media (min-width:901px){
+  .hbk .bigtbl{flex:none;justify-content:flex-start}
+  .hbk .sidecol .note{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:20px 24px}
+  .hbk .sidecol .note b{font-size:24px;line-height:1.35}.hbk .sidecol .note span{font-size:19.5px;line-height:1.7}
+  .kbp .prompt{flex:1;font-size:18px;line-height:1.75;justify-content:flex-start;gap:10px}
+  .hb3b .prompt{font-size:17px;line-height:1.7}.hb3b .note{display:flex;flex-direction:column;justify-content:center;gap:6px}.hb3b .note b{font-size:19px}.hb3b .note span{font-size:16.5px;line-height:1.65}
+}
+@media (min-width:901px){
+  .bigtbl.hbt table{font-size:17.5px}.bigtbl.hbt td{padding:8px 12px;line-height:1.4}.bigtbl.hbt th{padding:5px 12px}
+  .hbk .sidecol .note{padding:14px 20px;gap:6px}.hbk .sidecol .note b{font-size:20px}.hbk .sidecol .note span{font-size:17px;line-height:1.6}
+  .hbk .sidecol{min-height:0}.kbp .prompt:first-child{flex:none}.kbp .prompt{font-size:19px}
+}
+
+/* 智慧鏡頭 */
+.lsteps{display:flex;flex-direction:column;gap:12px}
+.lsteps h3{display:flex;align-items:center;gap:10px}.lsteps h3 img{width:34px;height:34px;border-radius:8px}
+.lsteps ol{flex:1;margin:0;padding:0;list-style:none;counter-reset:l;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.lsteps li{counter-increment:l;position:relative;padding-left:58px;font-size:17.5px;line-height:1.55;color:var(--muted)}
+.lsteps li::before{content:counter(l);position:absolute;left:0;top:2px;width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:20px}
+.lsteps li b{display:block;font-size:22px;color:var(--ink);line-height:1.35}
+.lensfig{margin:0;position:relative;flex:1;min-height:120px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lensfig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lensfig figcaption{position:absolute;right:8px;bottom:6px;font-size:11.5px;background:rgba(255,255,255,.85);padding:1px 8px;border-radius:999px;color:var(--muted)}
+.ltips .list{font-size:17px;line-height:1.5;gap:6px}
+.lq{flex-wrap:nowrap!important;text-decoration:none;color:var(--ink)}.lq img{width:84px;height:84px;flex:none;background:#fff}
+.lq span{font-size:14px;color:var(--muted);line-height:1.45;font-weight:500}.lq span b{display:block;font-size:16.5px;color:var(--ink)}
+@media (max-width:900px){.lensfig{aspect-ratio:16/9;flex:none}}
+
+/* QR 牆 */
+.qrwall{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px}
+.qrwall>div{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:12px;align-content:center;align-items:start;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:12px 14px;min-height:0}
+.qrwall img{grid-row:1/4;width:124px;height:124px;background:#fff;align-self:center}
+.qrwall .chip{justify-self:start;margin-bottom:4px}
+.qrwall b{font-size:18px;line-height:1.3}
+.qrwall em{font-style:normal;font-family:var(--f-display);font-weight:900;font-size:21px;line-height:1.3}
+.qrwall small{grid-column:2;font-size:13px;color:var(--muted);line-height:1.4}
+.qrwall>div{grid-template-rows:auto auto auto auto}.qrwall img{grid-row:1/5}
+@media (max-width:900px){.qrwall{grid-template-columns:1fr 1fr;grid-template-rows:none}.qrwall>div{grid-template-columns:1fr;justify-items:center;text-align:center}.qrwall img{grid-row:auto}.qrwall small{grid-column:1}}
+
+@media (min-width:901px){
+  .qrwall>div{padding:10px 10px 10px 12px;column-gap:10px}.qrwall img{width:104px;height:104px}
+  .qrwall b{font-size:16.5px}.qrwall em{font-size:17.5px;white-space:nowrap;letter-spacing:-.01em}.qrwall small{font-size:12.5px}
+  .qrwall+.cols .note span{font-size:15.5px;line-height:1.6}
+}
+@media (min-width:901px){.lens .sidecol>.note{flex:none}.lens .lsteps{flex:1}.lsteps li{font-size:18.5px}.lsteps li b{font-size:24px}.lsteps li::before{width:46px;height:46px;font-size:22px}}
+
+/* 章節標示與目錄分組 */
+#secChip{border:0;background:var(--sec,var(--ink));color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:4px 12px;margin-left:10px;cursor:pointer;white-space:nowrap;font-family:var(--f-body)}
+#secChip[hidden]{display:none}
+.toc ol{grid-auto-flow:row}.toc li.tsec{grid-column:1/-1;margin-top:14px;font-weight:900;font-size:18px;display:flex;align-items:center;gap:10px}
+.toc li.tsec::before{content:"";width:14px;height:14px;border-radius:3px;background:var(--sec,var(--ink))}
+.toc li.tsec:first-child{margin-top:0}
+/* 資料庫內嵌 */
+.dbwrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}
+.dbframe{border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff;min-height:0}
+.dbframe iframe{width:125%;height:125%;border:0;transform:scale(.8);transform-origin:0 0;display:block}
+.dbside{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:0}
+.dbq img{width:92px!important;height:92px!important}.dbq b{font-size:18px!important}
+.dbhow .list{font-size:15.5px;line-height:1.5;gap:5px}.dbhow h3{margin-bottom:6px}
+.dbcsv{text-decoration:none;color:var(--ink);font-weight:800;font-size:14.5px;flex-wrap:nowrap!important}
+.chartfig{margin:0;flex:1;min-height:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.chartfig img{flex:1;min-height:0;width:100%;object-fit:contain;object-position:center;cursor:zoom-in}
+.chartfig figcaption{font-size:12.5px;color:var(--muted);padding:6px 12px;border-top:1px solid var(--line)}
+@media (min-width:901px){.chartpg .lsteps li{font-size:16.5px}.chartpg .lsteps li b{font-size:20px}.chartpg .prompt{font-size:16.5px;line-height:1.65}.chartpg .note span{font-size:15.5px;line-height:1.6}}
+@media (max-width:900px){.dbwrap{grid-template-columns:1fr}.dbframe{height:70vh}.dbframe iframe{width:100%;height:100%;transform:none}}
+
+.coverdl{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.pdfbtn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff!important;text-decoration:none;border-radius:12px;padding:10px 18px 10px 12px;font-weight:900;font-size:18px;line-height:1.25}
+.pdfbtn.alt{background:var(--paper);color:var(--ink)!important;border:2px solid var(--ink)}
+.pdfbtn small{display:block;font-weight:500;font-size:12.5px;opacity:.8}
+.pdfbtn .ext{flex:none}
+@media (min-width:901px){.chartpg .chartfig{flex:1}.chartpg .sidecol>.note{flex:none}}
+
+@media (min-width:901px){
+  .slide>.chartfig{flex:1}.chart3{align-items:stretch}.chart3 .note{display:flex;flex-direction:column;gap:6px;justify-content:center}.chart3 .note b{font-size:18px}.chart3 .note span{font-size:15.5px;line-height:1.6}
+  .chart3 .box{padding:14px 16px}.chart3 .box h3{font-size:18px;margin-bottom:6px}.chart3 .list{font-size:15px;line-height:1.5;gap:5px}.chart3 .prompt{font-size:15.5px;line-height:1.6}
+  .coverdl{flex-wrap:nowrap}.pdfbtn{font-size:16px;padding:8px 14px 8px 10px}.pdfbtn small{font-size:11.5px}
+}
+
+.pdfbtn{white-space:nowrap}.pdfbtn>span:last-child{display:block}
+@media (min-width:901px){.slide>.chart3{flex:none}.coverdl{gap:10px}}
+@media (max-width:900px){.pdfbtn{white-space:normal}}
+@media (min-width:901px){.slide>.cols.chart3{flex:0 0 auto!important}.slide>.chartfig{flex:1 1 0!important}}
+
+.tbl table.nw1 td:first-child,.tbl table.nw1 th{white-space:nowrap}
+
+/* ── 汐止晴天居家場次 ── */
+.case{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,4fr);gap:18px;max-height:600px}
+.case>div{display:flex;flex-direction:column;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:20px 22px;background:var(--paper);min-height:0}
+.case .who{border-top:8px solid var(--c);background:color-mix(in srgb,var(--c) 8%,var(--paper))}
+.case h3{font-size:22px;line-height:1.3}
+.case .who p{font-size:18px;line-height:1.6}
+.case .want{font-size:24px;font-weight:900;line-height:1.4;border-left:6px solid var(--c);padding-left:14px}
+.case .want small{display:block;font-size:13px;font-weight:900;letter-spacing:.12em;color:var(--muted);margin-bottom:4px}
+.case ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:11px;font-size:18px;line-height:1.5;flex:1;justify-content:space-evenly}
+.case li{padding-left:18px;position:relative}.case li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--c)}
+.case .ba{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;font-size:16.5px;line-height:1.5}
+.case .ba>div{background:var(--soft);border-radius:10px;padding:10px 12px}
+.case .ba>div:last-child{background:color-mix(in srgb,var(--c) 14%,var(--paper))}
+.case .ba b{display:block;font-size:12.5px;letter-spacing:.1em;color:var(--muted)}
+.case .ba i{font-style:normal;font-family:var(--f-display);font-weight:900;font-size:26px;color:var(--c);align-self:center}
+.casetag{font-size:13px;color:var(--muted)}
+.toolgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:14px}
+.toolgrid a{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);text-decoration:none;color:var(--ink);min-height:0}
+.toolgrid a:hover{border-color:var(--ink)}
+.toolgrid .ph{flex:1;min-height:0;background:var(--soft) center top/cover no-repeat;border-bottom:1px solid var(--line)}
+.toolgrid .tx{flex:none;padding:10px 14px 12px;display:flex;flex-direction:column;gap:2px}
+.toolgrid b{font-size:18px;line-height:1.3}.toolgrid span{font-size:13.5px;color:var(--muted);line-height:1.45}
+.toolgrid em{font-style:normal;font-size:12px;font-weight:900;color:var(--c,var(--blue));letter-spacing:.08em}
+.nums{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:14px}
+.nums>div{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:14px 16px;background:var(--paper);display:flex;flex-direction:column;gap:4px}
+.nums b{font-family:var(--f-display);font-weight:900;font-size:34px;line-height:1.1}
+.nums b small{font-size:17px;font-family:var(--f-body)}
+.nums span{font-size:15.5px;color:var(--muted);line-height:1.45}
+.vs{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-height:560px}
+.vs>div{display:flex;flex-direction:column;gap:12px;justify-content:space-between;border:1px solid var(--line);border-top:8px solid var(--c);border-radius:12px;padding:22px 24px;background:var(--paper)}
+.vs h3{font-size:32px}.vs .one{font-size:21px;font-weight:900;line-height:1.45}
+.vs dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:17.5px;line-height:1.5}
+.vs dt{font-weight:900;color:var(--muted);font-size:14px;padding-top:3px;white-space:nowrap}.vs dd{margin:0}
+.script{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;justify-content:space-between}
+.script>div{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;border:1px solid var(--line);border-left:8px solid var(--c);border-radius:10px;padding:10px 18px;background:var(--paper);flex:1}
+.script b{font-size:19px;line-height:1.3}.script b small{display:block;font-family:var(--f-display);font-size:12.5px;color:var(--muted);letter-spacing:.1em}
+.script p{font-size:18.5px;line-height:1.55}
+.qa{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px 18px}
+.qa>div{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 16px;background:var(--paper);font-size:17px;line-height:1.45}
+.qa i{flex:none;font-style:normal;font-family:var(--f-display);font-weight:900;font-size:22px;color:var(--blue);width:30px}
+.qa b{display:block;font-size:17.5px}.qa span{color:var(--muted);font-size:15px}
+.slide .tbl table.tight{font-size:16.5px}.slide .tbl table.tight td{padding:7px 11px;line-height:1.4}
+@media(max-width:900px){.case,.vs,.toolgrid,.qa{grid-template-columns:1fr;max-height:none}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.script>div{grid-template-columns:1fr}.toolgrid .ph{min-height:150px}}
+
+.vs ul.list{flex:1;justify-content:space-evenly}
+.slide .tbl table.tight{font-size:15.5px}.slide .tbl table.tight td{padding:5px 10px;line-height:1.35}.slide .tbl table.tight th{padding:5px 10px}
+.three .tbl table.tight{font-size:16.5px}.three .tbl table.tight td{padding:7px 8px}
+.three .tbl table.tight td:last-child{text-align:right;font-family:var(--f-display);font-weight:800;white-space:nowrap}
+@media(min-width:901px){.pg6 .prompt{font-size:14.5px;line-height:1.5}}
+.bigtbl table.vt td{padding:7px 12px;line-height:1.4}.bigtbl table.vt th{padding:6px 12px}
+@media(min-width:901px){.pg6 .prompt{font-size:13.6px;line-height:1.45}}
+@media(min-width:901px){.slide .pgrid.pg6 .prompt{font-size:13.6px!important;line-height:1.45!important}}
+
+</style>
+
+<header class="bar">
+  <div class="brand"><span class="mark"><i></i><i></i><i></i><i></i></span><b>復能 × AI</b><span>汐止晴天居家 復能實戰講座</span></div>
+  <div class="sp"></div>
+  <span class="prog" id="prog">1 / 20</span>
+  <button class="pill" id="btnToc" title="目錄 (T)">目錄</button>
+  <button class="pill" id="btnMode" title="切換逐頁／捲動">捲動閱讀</button>
+  <button class="pill" id="btnFs" title="全螢幕 (F)">全螢幕</button>
+</header>
+<div class="progress" id="bar"></div>
+
+<main class="viewport" id="vp"><div class="stage" id="stage">
+
+<section class="slide cover" data-title="封面" data-sec="開場" style="--sec:var(--amber)">
+  <div class="confetti" aria-hidden="true">
+    <i style="left:66%;top:7%;width:46px;height:46px;background:var(--blue)"></i>
+    <i style="left:80%;top:12%;width:20px;height:20px;background:var(--lime);animation-delay:-2s"></i>
+    <i style="left:92%;top:8%;width:30px;height:30px;background:var(--mag);animation-delay:-1s"></i>
+    <i style="left:55%;top:13%;width:16px;height:16px;background:var(--mag);animation-delay:-2.5s"></i>
+    <i style="left:92%;top:84%;width:34px;height:34px;background:var(--amber);animation-delay:-3s"></i>
+    <i style="left:60%;top:88%;width:18px;height:18px;background:var(--sky);animation-delay:-5s"></i>
+  </div>
+  <div class="cover-grid">
+  <div class="cover-main">
+  <div class="eyebrow"><span class="sq"></span>汐止晴天居家　復能實戰講座</div>
+  <h1 class="mi"><span class="en">復能實戰 <b>×</b> AI</span>個管師派得準、說得清楚、<br>紀錄用講的</h1>
+  <p class="lede">誰適合復能、F 碼怎麼配、輔具評估懂多少、C 碼核銷與異動、口試怎麼介紹，每段配一個 AI 做法。</p>
+  <div class="meta">
+    <div><small>日期</small><strong>12/16（三）</strong></div>
+    <div><small>時間</small><strong>09:00–12:00</strong></div>
+    <div><small>對象</small><strong>個案管理師、協理主管</strong></div>
+    <div><small>講師</small><strong>鍾孟修 職能治療師</strong></div>
+  </div>
+  </div>
+  <div class="coverqrs">
+  <a class="coverqr" href="tools.html" target="_blank" rel="noopener"><img src="img/qr-x-tools.svg" alt="個管師復能工具箱 QR code"><span><b>復能工具箱</b>手機掃描，家訪時查</span></a>
+  <div class="coverqr" style="border:2px solid var(--ink)"><img src="img/qr-x-deck.svg" alt="掃描開啟本網頁型簡報"><span><b>帶走簡報</b>mattsue1003.github.io/xizhi-reablement-cm</span></div>
+  </div>
+  </div>
+</section>
+
+<section class="slide" data-title="講師介紹" data-sec="開場" style="--sec:var(--amber)">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>講師</div>
+  <div class="intro">
+    <img class="intro-photo" src="img/speaker.jpg" alt="鍾孟修 職能治療師">
+    <div class="intro-bio">
+      <h2>大家好！我是鍾孟修 職能治療師</h2>
+      <div class="intro-cols">
+        <div>
+          <h3>協會與機構</h3>
+          <ul class="bio">
+            <li>社團法人台灣生活復能健康促進協會 理事長</li>
+            <li>愛迪樂有限公司（105/08）</li>
+            <li>愛迪樂居家職能治療所（107/01）</li>
+            <li>愛迪樂物理治療所（107/12）</li>
+            <li>愛迪樂中山聯合治療所（111/12）</li>
+            <li>愛迪樂新北長期照顧服務機構（108/01）</li>
+            <li>愛迪樂三重失智症據點（111/01）</li>
+            <li>新北市私立愛迪樂東湖國小社區長照機構（112/05）</li>
+            <li>銀光復能咖啡館 C 單位巷弄長照站（108/11）</li>
+            <li>五股日間照顧中心及身障日間照顧中心（籌備中）</li>
+          </ul>
+        </div>
+        <div>
+          <h3>角色與專長</h3>
+          <ul class="bio">
+            <li>職能治療師／執行長</li>
+            <li>Homeseen 失智症遊戲包 共同創辦人</li>
+            <li>關懷小丑協會 監事</li>
+            <li>長庚大學職能治療系系友會 監事</li>
+            <li>銀髮體適能教練、皮拉提斯教練 ABC 級</li>
+            <li>認知桌遊活動遊戲設計</li>
+            <li>MAT 功能性評估國際認證</li>
+            <li>簡報遊戲化教學設計</li>
+          </ul>
+          <div class="intro-tags"><span class="tag">長照復能</span><span class="tag">銀髮體適能</span><span class="tag">認知及體智</span><span class="tag">遊戲化教學</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="introqrs">
+      <a class="fbcard site" href="https://mattsue1003.github.io/matt-intro/" target="_blank" rel="noopener">
+        <img src="img/qr-intro.svg" alt="鍾孟修 自我介紹網站 QR code">
+        <b>認識我<br>自我介紹網站</b>
+        <span class="fbbtn" style="background:var(--ink)">開啟網站 ↗</span>
+      </a>
+      <a class="fbcard" href="https://www.facebook.com/profile.php?id=100063748491881" target="_blank" rel="noopener">
+        <img src="img/qr-fb.svg" alt="鍾孟修Matt-職能治療師 粉絲專頁 QR code">
+        <b>加入粉絲專頁<br>看更多作品</b>
+        <span class="fbbtn">前往粉絲專頁 ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="今天的地圖" data-sec="開場" style="--sec:var(--amber)">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>今天的地圖</div>
+  <h2>先學會用說的，再走過五個你們提的題目</h2>
+  <div class="four" style="grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);max-height:none;gap:14px">
+    <a href="#s4" style="--c:var(--blue)">
+      <div><div class="k">00　25 分鐘</div><h3>用說的</h3></div>
+      <p class="do">Typeless 與各平台語音輸入<small>家訪紀錄、電話紀錄、計畫異動說明，都先用講的</small></p>
+    </a>
+    <a href="#s11" style="--c:var(--green)">
+      <div><div class="k">01　40 分鐘</div><h3>誰適合復能</h3></div>
+      <p class="do">各疾病可以改善什麼＋案例<small>三個問題判斷、轉介單怎麼寫治療師最好接</small></p>
+    </a>
+    <a href="#s21" style="--c:var(--amber)">
+      <div><div class="k">02　30 分鐘</div><h3>F 碼適配</h3></div>
+      <p class="do">居家無障礙項目與費用<small>從生活問題找項目，常用組合怎麼配</small></p>
+    </a>
+    <a href="#s26" style="--c:var(--mag)">
+      <div><div class="k">03　20 分鐘</div><h3>輔具評估</h3></div>
+      <p class="do">報告書看哪幾格、智慧科技輔具<small>個管師要懂的，和要向案家說明的</small></p>
+    </a>
+    <a href="#s30" style="--c:var(--sky)">
+      <div><div class="k">04　30 分鐘</div><h3>C 碼核銷與異動</h3></div>
+      <p class="do">一組 3 次、4 次＋計畫異動範例<small>延案、暫停、結案，異動說明怎麼寫</small></p>
+    </a>
+    <a href="#s35" style="--c:var(--blue)">
+      <div><div class="k">05　20 分鐘</div><h3>口試</h3></div>
+      <p class="do">兩分鐘介紹復能 C 碼<small>講稿骨架、可能追問的十題、用 AI 語音練習</small></p>
+    </a>
+  </div>
+  <p class="muted" style="font-size:15px">中場休息 10 分鐘、工具與提問 5 分鐘　｜　按 <span class="kbd">→</span> 下一頁、<span class="kbd">↓</span> 下一個步驟、<span class="kbd">T</span> 目錄、<span class="kbd">F</span> 全螢幕，截圖點一下可以放大</p>
+</section>
+
+<section class="slide" data-title="用說的：個管師一天打多少字" data-sec="00 用說的" style="--sec:var(--blue)">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>00　用說的</div>
+  <h2>個管師的字，大部分可以用講的</h2>
+  <p class="lede">說話大約每分鐘 150 到 200 字，打字多半不到一半。把省下來的時間拿去看個案、打電話。</p>
+  <div class="cols" style="--n:2">
+    <div class="box">
+      <h3 style="color:var(--mag)">每天都在打的字</h3>
+      <ul class="list" style="font-size:19px;gap:14px;line-height:1.55">
+        <li>家訪紀錄：看到什麼、案家說了什麼、下一步</li>
+        <li>電話紀錄：服務單位回報、家屬來電、追蹤</li>
+        <li>照顧計畫：問題、目標、為什麼排這些碼</li>
+        <li>計畫異動說明：為什麼增減、為什麼延案或結案</li>
+        <li>LINE 回覆：家屬、居督、治療師、照專</li>
+      </ul>
+    </div>
+    <div class="box fill">
+      <h3 style="color:var(--blue)">今天學三種「用說的」</h3>
+      <div class="tbl"><table style="font-size:17.5px">
+        <tr><th>工具</th><th>特色</th><th>適合</th></tr>
+        <tr><td><b>Typeless</b></td><td>講完自動去掉贅字、補標點，貼進任何輸入框</td><td>電腦上寫紀錄、回 LINE</td></tr>
+        <tr><td><b>系統內建</b></td><td>Windows、Mac、手機鍵盤的麥克風，不用安裝</td><td>公務電腦不能裝軟體</td></tr>
+        <tr><td><b>AI 的麥克風</b></td><td>ChatGPT、Gemini 聽完直接幫你整理</td><td>口述完要變成固定格式</td></tr>
+      </table></div>
+      <div class="note" style="--c:var(--mag)"><b>界線</b><span>口述時用代號（個案A、80 多歲女性），不唸姓名、身分證、電話、地址。</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="語音 Typeless：講完就是整理好的文字" data-sec="00 用說的" style="--sec:var(--blue)">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>語音輸入　Typeless</div>
+  <h2>家訪完，用講的把紀錄打完</h2>
+  <div class="stepper" data-stepper>
+    <ol class="steps">
+      <li data-img="img/t_typeless.jpg" data-cap="typeless.com：Mac、Windows、iPhone、Android 都有"><span class="n">1</span><div><b>下載 Typeless</b><p>官網 typeless.com 下載安裝，用 Google 帳號登入；電腦與手機同一個帳號，個人字典會同步。</p></div></li>
+      <li data-img="img/cv_10_typeless_steps.jpg" data-cap="第一次使用：登入、允許麥克風與輔助使用、測試"><span class="n">2</span><div><b>允許兩個權限</b><p>麥克風（聽你說話）＋輔助使用（把文字貼進任何輸入框）。設定裡把語言改成「繁體中文（台灣）」。</p></div></li>
+      <li data-img="img/cv_09_typeless.jpg" data-cap="和一般語音輸入的差別：自動去掉贅字、只留最後的意思"><span class="n">3</span><div><b>按一下快捷鍵開始講</b><p>Windows 按 <span class="kbd">右 Alt</span>、Mac 按 <span class="kbd">Fn</span>；講完再按一下，整理好的文字直接貼上。公務電腦不能裝軟體：Windows 按 <span class="kbd">Win</span>＋<span class="kbd">H</span> 用內建聽寫。</p></div></li>
+      <li data-img="img/cv_09_typeless.jpg" data-cap="口述完，貼上下方提示詞，整理成評估紀錄"><span class="n">4</span><div><b>個管情境：口述家訪結果</b><p>走出案家，用手機口述剛剛看到的（用代號），回座把文字貼給 AI，加上下方提示詞。</p></div></li>
+    </ol>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <figure class="shot" style="flex:1"><div class="stepbar"></div><div class="frame"><img alt=""></div><figcaption><span class="cap"></span><span class="hint">↓ 下一步</span></figcaption></figure>
+      <div class="prompt" style="font-size:14.5px;line-height:1.5;max-height:46%"><div class="lab">提示詞・口述變評估紀錄<button class="copy">複製</button></div>以下是我剛完成的 ICOPE 評估口述內容，請整理成：
+1. 個案代號／性別年齡層
+2. 六力結果表（認知、行動、營養、視力、聽力、情緒：正常或異常）
+3. 異常項目的衛教重點與轉介建議
+4. 下次追蹤方式與時間
+不確定的地方用【？】標出，不要加入我沒說的內容。
+口述內容：（貼上）</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="語音 各平台內建的語音輸入" data-sec="00 用說的" style="--sec:var(--blue)">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>語音輸入　不用安裝</div>
+  <h2>各平台內建的語音輸入：怎麼開、能不能講中文</h2>
+  <div class="bigtbl tbl"><table style="font-size:16.5px" class="vt">
+    <tr><th>在哪裡</th><th>怎麼開</th><th>國語（台灣）</th><th>要知道的事</th></tr>
+    <tr><td>Windows 11</td><td><span class="kbd">Win</span>＋<span class="kbd">H</span></td><td>可以</td><td>要連網；游標放在哪個輸入框，字就打在哪裡</td></tr>
+    <tr><td>Mac</td><td>系統設定 › 鍵盤 › 聽寫；按麥克風鍵</td><td>可以</td><td>要連網；30 秒沒聲音自動停</td></tr>
+    <tr><td>iPhone、iPad</td><td>鍵盤右下角的麥克風</td><td>可以，會自動加標點</td><td>先到設定 › 一般 › 鍵盤打開「啟用聽寫」</td></tr>
+    <tr><td>Android</td><td>Gboard 鍵盤上方的麥克風</td><td>可以</td><td>標點要用說的：「逗號」「句號」</td></tr>
+    <tr><td>Google 文件</td><td>工具 › 語音輸入（<span class="kbd">Ctrl</span>＋<span class="kbd">Shift</span>＋<span class="kbd">S</span>）</td><td>選「中文（繁體）」</td><td>用 Chrome、Edge、Safari；適合長篇口述</td></tr>
+    <tr><td>ChatGPT</td><td>輸入框的麥克風＝聽寫</td><td>可以</td><td>可以先看、先改再送出；所有方案都能用</td></tr>
+    <tr><td>Gemini</td><td>輸入框的麥克風；手機有 Gemini Live</td><td>可以</td><td>語言跟著 Google 帳戶設定</td></tr>
+    <tr><td>Claude、LINE</td><td>用手機鍵盤本身的麥克風</td><td>可以</td><td>Claude 手機聽寫目前不含中文；LINE 沒有內建語音轉文字</td></tr>
+  </table></div>
+  <p class="src">依各家官方說明頁整理（查證日 2026 年 12 月 15 日）。Android 的中文支援為實際使用經驗，Google 說明頁沒有列語言清單。功能會更新，上課時以畫面為準。</p>
+</section>
+
+<section class="slide" data-title="語音 不用安裝：ChatGPT、Gemini 的麥克風" data-sec="00 用說的" style="--sec:var(--blue)">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>語音輸入　不用安裝</div>
+  <h2>沒有 Typeless？ChatGPT、Gemini 的麥克風就能語音轉文字</h2>
+  <div class="stepper" data-stepper>
+    <ol class="steps">
+      <li data-img="img/v01_gpt_mic.jpg" data-cap="ChatGPT 輸入框右邊的麥克風＝「聽寫」（快捷鍵 Ctrl＋Shift＋D）"><span class="n">1</span><div><b>ChatGPT：按麥克風「聽寫」</b><p>按一下開始說，說完再按一下。文字會出現在輸入框，可以先修改再送出。最接近 Typeless 的用法。</p></div></li>
+      <li data-img="img/v02_gpt_voice.jpg" data-cap="藍色圓形按鈕＝「開始語音對話」：像講電話一樣一來一往"><span class="n">2</span><div><b>ChatGPT：藍色按鈕是「語音對話」</b><p>跟 AI 直接聊天，邊講邊釐清想法。聊完對話紀錄會留成文字，可以回頭複製。</p></div></li>
+      <li data-img="img/v03_gem_mic.jpg" data-cap="Gemini 輸入框右邊的麥克風＝「語音輸入」（快捷鍵 ⌘＋Shift＋D）"><span class="n">3</span><div><b>Gemini：按麥克風「語音輸入」</b><p>一樣按一下開始、再按一下結束。手機 Gemini App 的麥克風也一樣。</p></div></li>
+      <li data-img="img/v01_gpt_mic.jpg" data-cap="第一次使用時，瀏覽器會問能不能用麥克風：按「允許」"><span class="n">4</span><div><b>第一次用：允許麥克風</b><p>瀏覽器跳出詢問就按「允許」。公務電腦沒有麥克風，就用自己的手機 App。</p></div></li>
+    </ol>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <figure class="shot" style="flex:1"><div class="stepbar"></div><div class="frame"><img alt=""></div><figcaption><span class="cap"></span><span class="hint">↓ 下一步</span></figcaption></figure>
+      <div class="prompt"><div class="lab">提示詞・口述整理（貼在語音內容前面）<button class="copy">複製</button></div>以下是我用語音口述的內容，請：1. 去掉口語贅詞與重複，保留原意 2. 整理成條列 3. 不確定的專有名詞與數字用【？】標出 4. 全部使用繁體中文（台灣用語）。
+口述內容：</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="語音 設定成繁體中文" data-sec="00 用說的" style="--sec:var(--blue)">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>語音輸入　避免出現簡體字</div>
+  <h2>語音轉出來是簡體字？這樣設定成繁體中文</h2>
+  <div class="stepper" data-stepper>
+    <ol class="steps">
+      <li data-img="img/v05_gpt_voiceset.jpg" data-cap="ChatGPT：左下角頭像 → 設定 → 聲音 → 語言"><span class="n">1</span><div><b>ChatGPT：聲音的「語言」選「國語」</b><p>左下角頭像 → 設定 → 聲音 → 語言。不要用「自動偵測」，比較不會被認成其他語言。</p></div></li>
+      <li data-img="img/v06_gpt_lang.jpg" data-cap="下拉選單第一個是「自動偵測」，往下找到「國語」"><span class="n">2</span><div><b>在清單裡找到「國語」</b><p>清單很長，可以直接滑到「國語」。介面語言在「一般 → 語言」，選中文（台灣）。</p></div></li>
+      <li data-img="img/v07_gpt_custom.jpg" data-cap="ChatGPT：設定 → 個人化 → 自訂指示 → ChatGPT"><span class="n">3</span><div><b>ChatGPT：自訂指示寫一句話</b><p>個人化 → 自訂指示 → ChatGPT，貼上下方那句。之後每個對話都會照做。</p></div></li>
+      <li data-img="img/v08_google_lang.jpg" data-cap="myaccount.google.com/language：偏好語言「繁體中文　台灣」"><span class="n">4</span><div><b>Gemini：Google 帳戶語言設成繁體中文（台灣）</b><p>網址 myaccount.google.com/language → 偏好語言按鉛筆 → 選「繁體中文　台灣」。Gemini 的語音輸入跟著這個設定。</p></div></li>
+      <li data-img="img/v09_gem_personal.jpg" data-cap="Gemini：左下齒輪 → 個人化智慧服務 → 給 Gemini 的指令"><span class="n">5</span><div><b>Gemini：「給 Gemini 的指令」也寫一句</b><p>左下齒輪 → 個人化智慧服務 → 給 Gemini 的指令，貼上同一句話。</p></div></li>
+    </ol>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <figure class="shot" style="flex:1"><div class="stepbar"></div><div class="frame"><img alt=""></div><figcaption><span class="cap"></span><span class="hint">↓ 下一步</span></figcaption></figure>
+      <div class="prompt"><div class="lab">自訂指示（ChatGPT、Gemini 都貼）<button class="copy">複製</button></div>請一律使用繁體中文（台灣用語）回覆，包含語音聽寫整理出來的文字；不要使用簡體字。</div>
+      <div class="note" style="--c:var(--blue)"><b>手機</b><span>iPhone、Android 的鍵盤加「注音」，按注音鍵盤上的麥克風說話，轉出來就是繁體。已經出現簡體：說「請把上面轉成繁體中文，內容不要改」。</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="語音 個管師的四個口述時間點" data-sec="00 用說的" style="--sec:var(--blue)">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>語音輸入　口述之後</div>
+  <h2>四個時間點，講完貼上這四個提示詞</h2>
+  <div class="cols pgrid" style="--n:2">
+    <div class="prompt"><div class="lab">① 家訪一結束：口述變家訪紀錄<button class="copy">複製</button></div>以下是我剛完成家訪的口述，請整理成：1. 個案代號／性別年齡層／主要診斷　2. 目前日常生活功能（移位、行走、如廁、洗澡、進食，各寫需要多少協助）　3. 個案與家屬最想改善的一件事（保留原話）　4. 居家環境觀察　5. 我的下一步與日期。
+不確定的地方用【？】標出，不要加入我沒說的內容。
+口述內容：（貼上）</div>
+    <div class="prompt"><div class="lab">② 掛上電話：電話紀錄三行<button class="copy">複製</button></div>以下是我剛講完電話的口述，請整理成三行：1. 對方是誰、來電或去電的原因　2. 對方說的重點（保留原話）　3. 我們約定的下一步與日期。每行 50 字以內，不要加我沒說的內容。
+口述內容：（貼上）</div>
+    <div class="prompt"><div class="lab">③ 要派復能：轉介說明<button class="copy">複製</button></div>以下是我對一位個案的口述。請幫我寫給專業服務單位的轉介說明，包含：個案想做到的一件生活活動、現在做這件事需要多少協助、誰是主要照顧者與可以配合的時間、家裡環境的限制、已經在用的服務與輔具、我希望治療師先評估什麼。條列、200 字以內。
+口述內容：（貼上）</div>
+    <div class="prompt"><div class="lab">④ 計畫要異動：異動說明草稿<button class="copy">複製</button></div>以下是我口述的個案近況與服務單位回報。請幫我寫照顧計畫的異動說明草稿：1. 異動原因（發生了什麼變化）　2. 異動內容（哪個碼、增或減、組數）　3. 預期目標與期程　4. 已和誰確認（個案、家屬、服務單位）。語氣客觀，不加我沒說的內容。
+口述內容：（貼上）</div>
+  </div>
+</section>
+
+<section class="slide" data-title="語音 口述與貼給 AI 之前：去識別化" data-sec="00 用說的" style="--sec:var(--blue)">
+  <div class="eyebrow" style="--c:var(--ink)"><span class="sq"></span>守住界線</div>
+  <h2>個案資料交給 AI 之前，先去識別化</h2>
+  <div class="stepper" data-stepper>
+    <ol class="steps">
+      <li data-img="img/w_deid.jpg" data-cap="長照資料去識別化工作台：全程在你的電腦裡完成"><span class="n">1</span><div><b>三不原則</b><p>不放姓名、身分證、病歷號、電話、地址；不放可以認出是誰的組合（罕見疾病＋住址）；不在個人帳號留存原始個案檔。</p></div></li>
+      <li data-img="img/r_deid-home.jpg" data-cap="上傳 Word／Excel／PDF，或直接貼上紀錄文字"><span class="n">2</span><div><b>打開去識別化工作台</b><p>網址 mattsue1003.github.io/ltc-deid-workbench。檔案不會上傳，關掉網頁就消失。</p></div></li>
+      <li data-img="img/r_deid-marked.jpg" data-cap="系統用顏色標出姓名、電話、地址、日期等個資"><span class="n">3</span><div><b>檢查顏色標記</b><p>姓名換成「個案A」、生日換成年齡層、地址只留縣市＋區。自動偵測一定有遺漏，下載前自己看一遍。</p></div></li>
+      <li data-img="img/p_form.jpg" data-cap="練習檔：轉介單照片（姓名、證號、電話、地址、簽名都是虛構的）"><span class="n">4</span><div><b>用練習檔試一次</b><p>下方兩個練習檔：個案訪視紀錄（Word）、轉介單照片（圖片）。照片要用黑框把姓名、證號、簽名框起來。</p></div></li>
+      <li data-img="img/r_deid-marked.jpg" data-cap="去識別化後的版本，才交給 AI"><span class="n">5</span><div><b>下載乾淨版本，再交給 AI</b><p>評估時口述也一樣：用「個案A、80 多歲女性」代稱，不要唸出姓名與身分證。</p></div></li>
+    </ol>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <figure class="shot" style="flex:1"><div class="stepbar"></div><div class="frame"><img alt=""></div><figcaption><span class="cap"></span><span class="hint">↓ 下一步</span></figcaption></figure>
+      <div class="dl dl-row"><b>去識別化練習檔（虛構資料）</b>
+        <a href="https://mattsue1003.github.io/keelung-icope-ai/files/練習-個案訪視紀錄_含虛擬個資.docx" target="_blank" rel="noopener"><span class="ext w">DOCX</span>個案訪視紀錄</a>
+        <a href="https://mattsue1003.github.io/keelung-icope-ai/files/練習-轉介單照片_含虛擬個資.jpg" target="_blank" rel="noopener"><span class="ext i">JPG</span>轉介單照片</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="復能：先分清楚復能、復健、照顧" data-sec="01 誰適合復能" style="--sec:var(--green)">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>01　誰適合復能</div>
+  <h2>先分清楚：復健、復能、照顧，目標不一樣</h2>
+  <div class="vs">
+    <div style="--c:var(--sky)">
+      <h3>復健</h3>
+      <p class="one">把身體功能練回來</p>
+      <dl><dt>在哪裡</dt><dd>醫院、診所，健保給付</dd><dt>看什麼</dt><dd>肌力、關節角度、平衡</dd><dt>誰來做</dt><dd>治療師在治療室帶著做</dd><dt>例子</dt><dd>練股四頭肌、練站立平衡</dd></dl>
+    </div>
+    <div style="--c:var(--green)">
+      <h3>復能</h3>
+      <p class="one">把一件生活的事，重新自己做</p>
+      <dl><dt>在哪裡</dt><dd>家裡、社區，長照 C 碼</dd><dt>看什麼</dt><dd>個案自己選的生活活動</dd><dt>誰來做</dt><dd>專業人員教，個案與照顧者每天做</dd><dt>例子</dt><dd>自己走到廁所、自己洗澡、自己煮一餐</dd></dl>
+    </div>
+    <div style="--c:var(--amber)">
+      <h3>照顧</h3>
+      <p class="one">做不到的地方，有人協助完成</p>
+      <dl><dt>在哪裡</dt><dd>家裡、日照，長照 B 碼</dd><dt>看什麼</dt><dd>今天有沒有吃飽、洗乾淨、安全</dd><dt>誰來做</dt><dd>居服員、照服員、家屬</dd><dt>例子</dt><dd>協助沐浴、陪同外出、備餐</dd></dl>
+    </div>
+  </div>
+  <div class="note" style="--c:var(--green)"><b>個管師的一句話</b><span>復能是短期、有目標的訓練：專業人員來教方法，真正的練習發生在他沒來的那六天。所以有沒有人每天陪著做，比治療師來幾次更重要。</span></div>
+</section>
+
+<section class="slide" data-title="復能 個管師判斷的三個問題" data-sec="01 誰適合復能" style="--sec:var(--green)">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>誰適合復能　三個問題</div>
+  <h2>家訪時問自己三個問題</h2>
+  <div class="three">
+    <div style="--c:var(--green)">
+      <p class="stuck"><small>問題 1　目標</small>他有沒有一件「想自己做」的事？</p>
+      <div class="fix"><b>要是生活裡的活動</b>「想自己走去廁所」可以。「想腳有力」要再問：腳有力之後想做什麼？</div>
+      <span class="go">個案說不出來，就問家屬最累的是哪一件事</span>
+    </div>
+    <div style="--c:var(--blue)">
+      <p class="stuck"><small>問題 2　潛力</small>三個月內，有機會進步嗎？</p>
+      <div class="fix"><b>看最近的變化</b>剛出院、剛跌倒、最近才退步的，進步空間大。臥床多年、功能穩定的，改找照顧技巧指導。</div>
+      <span class="go">拿不準，就請專業人員先評估一次</span>
+    </div>
+    <div style="--c:var(--amber)">
+      <p class="stuck"><small>問題 3　執行</small>治療師沒來的日子，誰陪他練？</p>
+      <div class="fix"><b>要有固定的人</b>家屬、外籍看護、居服員都可以。沒有人陪練，12 次做完很容易退回原樣。</div>
+      <span class="go">居服員可以跟治療師同一時段到，一起學</span>
+    </div>
+  </div>
+  <div class="note" style="--c:var(--mag)"><b>三題都是「是」</b><span>就是適合派復能的個案。工具箱的第一頁可以直接點選、看建議。<a href="tools.html#fit" target="_blank" rel="noopener">開啟工具箱 ↗</a></span></div>
+</section>
+
+<section class="slide" data-title="復能 C 碼一覽" data-sec="01 誰適合復能" style="--sec:var(--green)">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>誰適合復能　C 碼一覽</div>
+  <h2>八個 C 碼：一組幾次、多少錢，先看這張表</h2>
+  <div class="bigtbl tbl"><table style="font-size:19px">
+    <tr><th>碼別</th><th>名稱</th><th>一組</th><th>給付價格</th><th>什麼時候想到它</th></tr>
+    <tr><td>CA07</td><td>IADLs 復能、ADLs 復能照護</td><td>3 次</td><td>4,500</td><td>想重新自己做一件生活的事：走路、如廁、洗澡、備餐</td></tr>
+    <tr><td>CA08</td><td>個別化服務計畫（ISP）擬定與執行</td><td>4 次</td><td>6,000</td><td>慢性精神病、自閉症、智能障礙、失智症者的生活安排</td></tr>
+    <tr><td>CB01a</td><td>營養照護</td><td>3 次</td><td>4,500</td><td>體重一直掉、吃得少、備餐有困難</td></tr>
+    <tr><td>CB02</td><td>進食與吞嚥照護</td><td>6 次</td><td>9,000</td><td>吃飯常嗆到、想練習由口進食</td></tr>
+    <tr><td>CB03</td><td>困擾行為照護</td><td>3 次</td><td>4,500</td><td>拒絕洗澡、遊走、日夜顛倒，照顧者不知道怎麼應對</td></tr>
+    <tr><td>CB04</td><td>臥床或長期活動受限照護</td><td>6 次</td><td>9,000</td><td>長期臥床，要教擺位、翻身、預防攣縮與壓傷</td></tr>
+    <tr><td>CC01</td><td>居家環境安全或無障礙空間規劃</td><td>2 次</td><td>2,000</td><td>家裡動線、浴室、門檻有風險，或要搭配輔具與 F 碼</td></tr>
+    <tr><td>CD02</td><td>居家護理指導與諮詢</td><td>3 次＋1 次評值</td><td>6,000</td><td>傷口、管路、疼痛、慢性病管理要有人教</td></tr>
+  </table></div>
+  <p class="src">出處：長期照顧服務申請及給付辦法附表四（114 年 6 月 19 日修正）。價格為一般地區一組的給付價格，含部分負擔；原住民族地區與離島加計兩成。CB04 須由兩種以上醫事人員組成團隊；CD02 由護理人員提供。</p>
+</section>
+
+<section class="slide" data-title="復能 各疾病可以改善什麼" data-sec="01 誰適合復能" style="--sec:var(--green)">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>誰適合復能　依疾病看</div>
+  <h2>各種狀況，復能常見可以改善什麼</h2>
+  <div class="bigtbl tbl"><table style="font-size:18.5px">
+    <tr><th>狀況</th><th>常見可以改善的生活功能</th><th>常搭配</th><th>個管師先問到</th></tr>
+    <tr><td>中風（尤其半年內）</td><td>床椅轉位、走到廁所、單手穿衣與進食、上下樓</td><td>CA07、CC01</td><td>出院多久、健保復健還有沒有在做</td></tr>
+    <tr><td>骨折、關節置換術後</td><td>安全下床、用助行器走、坐著洗澡、上廁所</td><td>CA07、CC01</td><td>手術日期、醫囑的活動限制、回診日</td></tr>
+    <tr><td>失智症</td><td>維持自己做得到的步驟、減少洗澡與外出的衝突</td><td>CA07、CA08、CB03</td><td>哪一件事最困擾、誰是主要照顧者</td></tr>
+    <tr><td>巴金森氏症</td><td>起步與轉身、起床、穿衣、預防跌倒</td><td>CA07、CC01</td><td>藥效好的時段、最近跌倒幾次</td></tr>
+    <tr><td>衰弱、住院後退步</td><td>從椅子站起來、走出門、自己備簡單的餐</td><td>CA07、CB01a</td><td>住院前能做到什麼、體重變化</td></tr>
+    <tr><td>吞嚥困難、鼻胃管</td><td>安全進食的姿勢與食物質地、練習由口進食</td><td>CB02、CB01a</td><td>吃什麼會嗆、有沒有吸入性肺炎病史</td></tr>
+    <tr><td>長期臥床</td><td>照顧者學會翻身擺位、關節活動、移位不受傷</td><td>CB04、CD02</td><td>皮膚狀況、誰在照顧、用什麼床與氣墊</td></tr>
+    <tr><td>心智障礙、慢性精神病</td><td>建立作息、自己完成部分家務與外出</td><td>CA08、CB03</td><td>白天在哪裡、家屬希望他能做到什麼</td></tr>
+  </table></div>
+  <p class="src">整理自衛福部《長照專業服務操作指引》觀念篇四類對象，與「照顧問題對應建議服務措施及轉介專業服務參考對照表」（111 年 10 月）。衰弱與巴金森的列法為實務整理；實際碼別由照專、個管與專業人員依評估決定。</p>
+</section>
+
+<section class="slide" data-title="復能 案例一：中風出院" data-sec="01 誰適合復能" style="--sec:var(--green)">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>誰適合復能　案例一</div>
+  <h2>中風出院三個月：想自己走去廁所</h2>
+  <div class="case" style="--c:var(--green)">
+    <div class="who">
+      <h3>個案A　70 多歲男性</h3>
+      <p>右側偏癱，出院回家三個月。太太是主要照顧者，白天有居服員協助沐浴。住公寓二樓，廁所門口有 6 公分門檻。</p>
+      <p class="want"><small>他說</small>「半夜不想再叫太太起來。」</p>
+    </div>
+    <div>
+      <h3>復能做了什麼　<span class="casetag">CA07　12 次</span></h3>
+      <ul>
+        <li>把目標寫具體：拿四腳拐，夜間自己從床邊走到廁所，太太只在旁邊看</li>
+        <li>教起身、轉位、跨門檻的順序，太太學會站在患側後方</li>
+        <li>床邊加可動扶手、走道裝感應夜燈、門檻做斜坡</li>
+        <li>居服員同時段到，洗澡時用同一套轉位方法</li>
+      </ul>
+      <div class="ba"><div><b>開始</b>如廁要太太攙扶，夜間用尿壺</div><i>→</i><div><b>第 10 次</b>夜間自己走去廁所，太太不用起床</div></div>
+    </div>
+    <div>
+      <h3>個管師在這一案做的事</h3>
+      <ul>
+        <li>家訪時問到「半夜」這個具體時間點，寫進轉介說明</li>
+        <li>C 碼和 F 碼一起排：訓練和環境同時到位</li>
+        <li>請居督安排居服員跟治療師同一時段，至少一次</li>
+        <li>第 4 次後打電話問太太：晚上有沒有照著做</li>
+      </ul>
+      <div class="note" style="--c:var(--green)"><b>適合的訊號</b><span>剛出院半年內、目標明確、有固定照顧者。</span></div>
+    </div>
+  </div>
+  <p class="src">示範案例：依常見服務情境改寫，不是單一真實個案。上課時可以換成你們手上的個案討論。</p>
+</section>
+
+<section class="slide" data-title="復能 案例二：髖部骨折術後" data-sec="01 誰適合復能" style="--sec:var(--green)">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>誰適合復能　案例二</div>
+  <h2>髖部骨折術後：想自己洗澡，不要女兒幫忙</h2>
+  <div class="case" style="--c:var(--blue)">
+    <div class="who">
+      <h3>個案B　80 多歲女性</h3>
+      <p>在浴室跌倒，髖關節手術後一個月出院。獨居，女兒下班後過來。很怕再跌，出院後都用擦澡。</p>
+      <p class="want"><small>她說</small>「我想自己洗，讓女兒洗很不好意思。」</p>
+    </div>
+    <div>
+      <h3>復能做了什麼　<span class="casetag">CA07 ＋ CC01</span></h3>
+      <ul>
+        <li>先做居家環境評估：浴缸跨不過去、地板濕滑、沒有可以扶的地方</li>
+        <li>建議扶手、洗澡椅、防滑處理，浴缸旁加移位板</li>
+        <li>教坐著洗的順序，術後不能做的動作一次說清楚</li>
+        <li>用助行器練從房間走到浴室，每天兩趟</li>
+      </ul>
+      <div class="ba"><div><b>開始</b>擦澡，不敢進浴室</div><i>→</i><div><b>第 8 次</b>坐洗澡椅自己洗，女兒只幫忙備物</div></div>
+    </div>
+    <div>
+      <h3>個管師在這一案做的事</h3>
+      <ul>
+        <li>聽到「怕跌」：先排環境評估，再排訓練</li>
+        <li>確認骨科回診時間與醫囑上的活動限制，轉給治療師</li>
+        <li>輔具與 F 碼的申請順序和女兒說清楚，先評估再購買</li>
+        <li>提醒：扶手裝好之前，訓練先在房間做</li>
+      </ul>
+      <div class="note" style="--c:var(--blue)"><b>適合的訊號</b><span>術後回家、害怕再跌、環境是主要障礙。</span></div>
+    </div>
+  </div>
+  <p class="src">示範案例：依常見服務情境改寫，不是單一真實個案。</p>
+</section>
+
+<section class="slide" data-title="復能 案例三：失智症" data-sec="01 誰適合復能" style="--sec:var(--green)">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>誰適合復能　案例三</div>
+  <h2>失智症：不肯洗澡，媳婦快撐不住</h2>
+  <div class="case" style="--c:var(--mag)">
+    <div class="who">
+      <h3>個案C　70 多歲女性</h3>
+      <p>中度失智，行動沒問題。每次洗澡都生氣、推人，居服員已經換了兩位。媳婦是主要照顧者。</p>
+      <p class="want"><small>媳婦說</small>「我不知道還能怎麼講，她才願意進浴室。」</p>
+    </div>
+    <div>
+      <h3>復能做了什麼　<span class="casetag">CB03　困擾行為照護</span></h3>
+      <ul>
+        <li>先找原因：下午精神最差、浴室冷、被脫衣服時覺得被冒犯</li>
+        <li>改時間到早上，先開暖風，從洗腳開始</li>
+        <li>教媳婦與居服員同一套說法：一次只講一個步驟，給她選擇</li>
+        <li>把做法寫成一張卡，貼在浴室門口</li>
+      </ul>
+      <div class="ba"><div><b>開始</b>一週洗不到一次，每次都衝突</div><i>→</i><div><b>第 6 次</b>一週三次，多數時候願意進浴室</div></div>
+    </div>
+    <div>
+      <h3>個管師在這一案做的事</h3>
+      <ul>
+        <li>看出這一案訓練的對象是照顧者，目標寫媳婦與居服員學會的做法</li>
+        <li>居服與專業服務的時段排在一起</li>
+        <li>把「什麼時候、誰在場、發生什麼」先請媳婦記三天</li>
+        <li>確認有在失智共照中心或門診追蹤</li>
+      </ul>
+      <div class="note" style="--c:var(--mag)"><b>適合的訊號</b><span>照顧者願意學、困擾行為集中在某一件生活的事。</span></div>
+    </div>
+  </div>
+  <p class="src">示範案例：依常見服務情境改寫，不是單一真實個案。動機式晤談與失智溝通的說法，後面工具頁有連結。</p>
+</section>
+
+<section class="slide" data-title="復能 案例四：兒童" data-sec="01 誰適合復能" style="--sec:var(--green)">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>誰適合復能　案例四</div>
+  <h2>兒童個案：重點放在教會每天陪他的人</h2>
+  <div class="case" style="--c:var(--amber)">
+    <div class="who">
+      <h3>個案D　學齡男童</h3>
+      <p>自閉症，意外後多處骨折，回家後配合度低、被動。爸爸要上班，白天由居服員照顧，每週仍回醫院復健一次。</p>
+      <p class="want"><small>爸爸說</small>「去醫院很花時間，希望在家就有人教我們怎麼帶。」</p>
+    </div>
+    <div>
+      <h3>復能做了什麼　<span class="casetag">CA07</span></h3>
+      <ul>
+        <li>目標：家屬帶著他自己舀食物送入口，逐步減少直接餵食</li>
+        <li>先把腿練穩：腿站得穩，注意力才空得出來用手</li>
+        <li>進食三階段：帶著手握湯匙 → 固定湯匙扶手腕 → 只扶手腕</li>
+        <li>把練習放進換尿布、穿脫衣服這些每天都會做的事</li>
+      </ul>
+      <div class="ba"><div><b>策略</b>治療師教家屬</div><i>→</i><div><b>接力</b>家屬教居服員，居服員每天帶</div></div>
+    </div>
+    <div>
+      <h3>個管師可以帶走的三件事</h3>
+      <ul>
+        <li>復能次數少沒關係，高頻率的日常練習比難度重要</li>
+        <li>醫院復健和居家復能可以並行：醫院學技巧，回家每天做</li>
+        <li>居服員配合專業服務同行學習（AA03），依縣市公告辦理</li>
+        <li>紀錄前後不一致的地方（例如嗆咳、跌倒），家訪時再確認一次</li>
+      </ul>
+      <div class="note" style="--c:var(--amber)"><b>完整版</b><span>去識別化的個案研討簡報：<a href="https://mattsue1003.github.io/ca07-child-case-conference/" target="_blank" rel="noopener">開啟 ↗</a></span></div>
+    </div>
+  </div>
+  <p class="src">取材自 115 年 10 月居家復能個案研討（已去識別化）。</p>
+</section>
+
+<section class="slide" data-title="復能 什麼時候先不要派" data-sec="01 誰適合復能" style="--sec:var(--green)">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>誰適合復能　先緩一緩</div>
+  <h2>優先派誰、什麼時候先緩一緩</h2>
+  <div class="cols" style="--n:2">
+    <div class="box">
+      <h3 style="color:var(--green)">指引寫的優先對象</h3>
+      <ul class="list" style="font-size:20px;gap:16px;line-height:1.55">
+        <li><b>具學習能力</b>：個案或照顧者學得會、記得住</li>
+        <li><b>近期功能明顯退化</b>：剛出院、剛跌倒、最近才做不到</li>
+        <li><b>近期拿到輔具或做了環境改造</b>：要有人教怎麼用</li>
+        <li><b>個案或照顧者有意願</b>：至少有一方想改變</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3 style="color:var(--mag)">病情不穩定，先轉醫療</h3>
+      <ul class="list" style="font-size:20px;gap:16px;line-height:1.55">
+        <li>發燒、嗜睡、急性疼痛、嚴重感染</li>
+        <li>生理指數嚴重異常</li>
+        <li>需要侵入性處置的壓傷、管路脫落</li>
+        <li>精神行為問題加劇到沒辦法訓練</li>
+      </ul>
+      <div class="note" style="--c:var(--mag)"><b>穩定後再派</b><span>這些情況是先處理、之後再提供，不是從此不能用復能。</span></div>
+    </div>
+  </div>
+  <div class="note" style="--c:var(--blue)"><b>兩個常見誤會</b><span>臥床不是排除條件，臥床個案是 CB04、CD02 的對象。「沒有意願、一組後沒有進步、沒辦法配合」寫在結案標準裡，所以連結服務時就要先把結案標準說清楚。</span></div>
+</section>
+
+<section class="slide" data-title="復能 轉介單上寫什麼，治療師最好接" data-sec="01 誰適合復能" style="--sec:var(--green)">
+  <div class="eyebrow" style="--c:var(--green)"><span class="sq"></span>誰適合復能　轉介說明</div>
+  <h2>轉介說明寫這六件事，治療師第一次到就能開始</h2>
+  <div class="cols" style="--n:2">
+    <div class="box fill">
+      <div class="tbl"><table style="font-size:18px">
+        <tr><th>寫什麼</th><th>不夠具體</th><th>這樣寫</th></tr>
+        <tr><td><b>想做到的事</b></td><td>加強下肢肌力</td><td>想自己從床邊走到廁所</td></tr>
+        <tr><td><b>現在的狀況</b></td><td>行動不便</td><td>要一人攙扶，走 5 公尺會喘</td></tr>
+        <tr><td><b>誰陪練</b></td><td>家屬可配合</td><td>太太全天在家；週二、四上午居服員在</td></tr>
+        <tr><td><b>環境</b></td><td>環境不佳</td><td>公寓二樓無電梯，廁所門檻 6 公分</td></tr>
+        <tr><td><b>已有的資源</b></td><td>有輔具</td><td>四腳拐、便盆椅；BA07 每週三次</td></tr>
+        <tr><td><b>醫療限制</b></td><td>術後</td><td>髖關節置換術後 5 週，下次回診日期</td></tr>
+      </table></div>
+    </div>
+    <div class="sidecol">
+      <div class="prompt" style="flex:1"><div class="lab">提示詞・檢查我的轉介說明<button class="copy">複製</button></div>下面是我寫給長照專業服務單位的轉介說明（已去識別化）。請檢查六件事有沒有寫到：想做到的生活活動、現在需要的協助程度、誰陪練與可配合時間、居家環境限制、已有的服務與輔具、醫療上的限制。缺少的列出來，並各給我一句可以問案家的問題。不要幫我編內容。
+（貼上轉介說明）</div>
+      <div class="note" style="--c:var(--green)"><b>目標五要素</b><span>活動、方式或環境、協助程度、期限、可以量。「三個月內，拿四腳拐，夜間自己走到廁所，不需要人扶」。</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="F 碼：額度與流程" data-sec="02 F 碼適配" style="--sec:var(--amber)">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>02　F 碼適配</div>
+  <h2>居家無障礙（F 碼）：先核定，再施作</h2>
+  <div class="nums" style="--n:4">
+    <div style="--c:var(--amber)"><b>4 <small>萬／3 年</small></b><span>第一組額度：輔具（E 碼）和居家無障礙（F 碼）共用</span></div>
+    <div style="--c:var(--mag)"><b>6 <small>萬／3 年</small></b><span>第二組額度（115 年 7 月起）：含智慧科技輔具租賃，居家無障礙以 2 萬為限。兩組擇一</span></div>
+    <div style="--c:var(--blue)"><b>30・10・0 <small>%</small></b><span>部分負擔：第三類、第二類、第一類。超過給付上限的部分自付</span></div>
+    <div style="--c:var(--green)"><b>6 <small>個月</small></b><span>新北市：核定後 6 個月內向特約廠商購置或施作</span></div>
+  </div>
+  <div class="flow" style="grid-template-columns:repeat(5,minmax(0,1fr));max-height:none">
+    <div style="--c:var(--blue)"><h3 style="font-size:23px">① 等級</h3><ul><li>照管中心評定長照需要等級第 2 級以上</li></ul></div>
+    <div style="--c:var(--blue)"><h3 style="font-size:23px">② 評估</h3><ul><li>甲類輔具評估人員出具評估報告書</li><li>報告 3 個月內有效</li></ul></div>
+    <div style="--c:var(--mag)"><h3 style="font-size:23px">③ 核定</h3><ul><li>輔具中心寄核定通知書</li><li>沒核定就先做，不補助</li></ul></div>
+    <div style="--c:var(--green)"><h3 style="font-size:23px">④ 施作</h3><ul><li>找特約廠商，確認施工圖、估價、保固</li></ul></div>
+    <div style="--c:var(--amber)"><h3 style="font-size:23px">⑤ 核銷</h3><ul><li>特約廠商代償：付款時直接扣補助</li><li>改裝要附照片</li></ul></div>
+  </div>
+  <p class="src">出處：長期照顧服務申請及給付辦法第 10、12、14、15、20 條與附表二、四、五（114 年 6 月 19 日修正，F 碼新碼自 115 年 7 月 1 日施行）；新北市輔具資源中心「輔具補助申請」。第一類含低收與列冊中低收入戶。評估費用不含在給付價格內；新北市輔具中心安排的評估免費。</p>
+</section>
+
+<section class="slide" data-title="F 碼 項目與給付上限" data-sec="02 F 碼適配" style="--sec:var(--amber)">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>F 碼適配　項目一覽</div>
+  <h2>F 碼 29 項：115 年 7 月起是 FA08 到 FA44 新碼</h2>
+  <div class="cols" style="--n:2;gap:16px">
+    <div class="tbl" style="align-self:start"><table class="tight">
+      <tr><th>代碼</th><th>項目</th><th>上限</th></tr>
+      <tr><td>FA22</td><td>固定式扶手（每 10 公分）</td><td>160</td></tr>
+      <tr><td>FA23</td><td>可動式扶手（單支）</td><td>3,600</td></tr>
+      <tr><td>FA24</td><td>床邊扶手（單處）</td><td>1,000</td></tr>
+      <tr><td>FA25</td><td>門檻斜角（單側）</td><td>1,000</td></tr>
+      <tr><td>FA26–29</td><td>非固定式斜坡板 A–D 款（依長度）</td><td>3,500–10,000</td></tr>
+      <tr><td>FA30–33</td><td>改善高低差（依落差高度）</td><td>3,500–10,000</td></tr>
+      <tr><td>FA34</td><td>防滑地磚（單處）</td><td>6,000</td></tr>
+      <tr><td>FA35</td><td>防滑措施（貼片、地墊、防滑劑）</td><td>2,000</td></tr>
+      <tr><td>FA08</td><td>反光貼條或消光處理</td><td>3,000</td></tr>
+      <tr><td>FA36</td><td>隔間（每平方公尺）</td><td>800</td></tr>
+      <tr><td>FA37</td><td>門 簡易型（改門片）</td><td>7,000</td></tr>
+      <tr><td>FA38</td><td>門 進階型（含門框加寬）</td><td>10,000</td></tr>
+    </table></div>
+    <div class="tbl" style="align-self:start"><table class="tight">
+      <tr><th>代碼</th><th>項目</th><th>上限</th></tr>
+      <tr><td>FA39</td><td>截水槽（單處）</td><td>6,000</td></tr>
+      <tr><td>FA40</td><td>改善浴缸（改開門式或拆除）</td><td>7,000</td></tr>
+      <tr><td>FA41</td><td>改善馬桶（含蹲式改坐式）</td><td>5,000</td></tr>
+      <tr><td>FA42</td><td>馬桶背靠</td><td>2,000</td></tr>
+      <tr><td>FA17</td><td>壁掛式淋浴台</td><td>5,000</td></tr>
+      <tr><td>FA15</td><td>改善洗臉台（不含水龍頭）</td><td>3,000</td></tr>
+      <tr><td>FA13</td><td>水龍頭（撥桿、單閥、感應式）</td><td>3,000</td></tr>
+      <tr><td>FA18</td><td>改善流理台</td><td>15,000</td></tr>
+      <tr><td>FA19</td><td>抽油煙機位置調整</td><td>1,000</td></tr>
+      <tr><td>FA43</td><td>移動式身體清洗槽 局部型</td><td>2,000</td></tr>
+      <tr><td>FA44</td><td>移動式身體清洗槽 全身型</td><td>5,000</td></tr>
+      <tr><td colspan="3" style="font-size:15px;color:var(--muted)">最低使用年限多為 10 年；FA08、FA35、FA43、FA44 為 3 年。年限內同一處不能重複申請。</td></tr>
+    </table></div>
+  </div>
+  <p class="src">出處：給付辦法附表四（115 年 7 月 1 日施行版）。每一項都要有輔具評估人員的評估報告。只換免治馬桶座、只拆門片、增設乾濕分離門、公共空間與毛胚屋不在範圍內。爬梯機是 E 碼（租賃），不是 F 碼。</p>
+</section>
+
+<section class="slide" data-title="F 碼 從問題找項目" data-sec="02 F 碼適配" style="--sec:var(--amber)">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>F 碼適配　從問題找項目</div>
+  <h2>適配從生活問題開始：他卡在哪一個動作？</h2>
+  <div class="bigtbl tbl"><table style="font-size:18.5px">
+    <tr><th>家訪看到的問題</th><th>先確認</th><th>常用的 F 碼</th><th>常搭配</th></tr>
+    <tr><td>從馬桶站不起來</td><td>馬桶高度、旁邊有沒有牆可以鎖</td><td>FA22 固定式扶手、FA23 可動式扶手、FA42 馬桶背靠</td><td>馬桶增高器（E 碼）</td></tr>
+    <tr><td>洗澡怕滑、跨不進浴缸</td><td>地面材質、浴缸高度、有沒有坐的地方</td><td>FA35 防滑措施、FA22 扶手、FA40 改善浴缸、FA17 淋浴台</td><td>洗澡椅（E 碼）、CA07</td></tr>
+    <tr><td>浴室、房門口有門檻</td><td>落差幾公分、輪椅或助行器要不要過</td><td>FA25 門檻斜角、FA30–33 改善高低差</td><td>CC01 看動線</td></tr>
+    <tr><td>輪椅進出大門有階梯</td><td>階高與可用長度、是不是公共空間</td><td>FA26–29 非固定式斜坡板、FA30–33</td><td>爬梯機（E 碼租賃）</td></tr>
+    <tr><td>輪椅過不了門</td><td>門淨寬、門的開法</td><td>FA37 門簡易型、FA38 門進階型</td><td>輪椅尺寸一起看</td></tr>
+    <tr><td>半夜下床不穩</td><td>床高、床邊到廁所的路線與照明</td><td>FA24 床邊扶手、FA08 反光貼條</td><td>CA07 練夜間如廁</td></tr>
+    <tr><td>蹲式馬桶蹲不下去</td><td>糞管位置、空間夠不夠</td><td>FA41 改善馬桶、FA22 扶手</td><td>便盆椅（E 碼）先頂著用</td></tr>
+    <tr><td>坐輪椅沒辦法用廚房、洗臉台</td><td>檯面高度、腿部空間</td><td>FA18 流理台、FA15 洗臉台、FA13 水龍頭</td><td>CA07 備餐訓練</td></tr>
+  </table></div>
+  <p class="src">項目與限制出自給付辦法附表四；問題與項目的對應是實務整理，實際建議以輔具評估人員的評估報告為準。E 碼項目的代碼與金額可到輔具資料庫查。</p>
+</section>
+
+<section class="slide" data-title="F 碼 浴室與動線：最常用的組合" data-sec="02 F 碼適配" style="--sec:var(--amber)">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>F 碼適配　組合試算</div>
+  <h2>三個常用組合：給付上限與案家自付怎麼算</h2>
+  <div class="three" style="max-height:none">
+    <div style="--c:var(--amber)">
+      <p class="stuck"><small>組合 1　浴室安全</small>怕滑、站不穩</p>
+      <div class="tbl"><table class="tight">
+        <tr><td>FA22 扶手 60 公分 × 2 支</td><td>1,920</td></tr>
+        <tr><td>FA35 防滑措施</td><td>2,000</td></tr>
+        <tr><td>FA30 門檻改善（10 公分以下）</td><td>3,500</td></tr>
+        <tr><td>FA42 馬桶背靠</td><td>2,000</td></tr>
+        <tr><td><b>給付上限合計</b></td><td><b>9,420</b></td></tr>
+      </table></div>
+      <div class="fix"><b>第三類自付約 2,826 元</b>第二類約 942 元、第一類 0 元</div>
+    </div>
+    <div style="--c:var(--blue)">
+      <p class="stuck"><small>組合 2　輪椅進出</small>門口有階梯、門太窄</p>
+      <div class="tbl"><table class="tight">
+        <tr><td>FA27 斜坡板 B 款</td><td>5,000</td></tr>
+        <tr><td>FA25 門檻斜角 × 2 側</td><td>2,000</td></tr>
+        <tr><td>FA37 門 簡易型</td><td>7,000</td></tr>
+        <tr><td>&nbsp;</td><td></td></tr>
+        <tr><td><b>給付上限合計</b></td><td><b>14,000</b></td></tr>
+      </table></div>
+      <div class="fix"><b>第三類自付約 4,200 元</b>第二類約 1,400 元、第一類 0 元</div>
+    </div>
+    <div style="--c:var(--green)">
+      <p class="stuck"><small>組合 3　夜間如廁</small>下床到廁所這一段</p>
+      <div class="tbl"><table class="tight">
+        <tr><td>FA24 床邊扶手</td><td>1,000</td></tr>
+        <tr><td>FA23 可動式扶手（馬桶旁）</td><td>3,600</td></tr>
+        <tr><td>FA08 反光貼條</td><td>3,000</td></tr>
+        <tr><td>FA25 門檻斜角 × 1 側</td><td>1,000</td></tr>
+        <tr><td><b>給付上限合計</b></td><td><b>8,600</b></td></tr>
+      </table></div>
+      <div class="fix"><b>第三類自付約 2,580 元</b>第二類約 860 元、第一類 0 元</div>
+    </div>
+  </div>
+  <div class="note" style="--c:var(--mag)"><b>和案家說清楚</b><span>這是「實際價格剛好等於給付上限」的算法。廠商報價超過上限的部分要自付；E 碼輔具用的是同一個額度，要一起算。扶手以握持部位每 10 公分 160 元計。</span></div>
+</section>
+
+<section class="slide" data-title="F 碼 查詢工具：輔具資料庫與補助查詢" data-sec="02 F 碼適配" style="--sec:var(--amber)">
+  <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>F 碼適配　查詢工具</div>
+  <h2>查輔具與補助：三個現成的網頁</h2>
+  <div class="toolgrid" style="grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr">
+    <a href="https://mattsue1003.github.io/long-term-care-assistive-devices-database/" target="_blank" rel="noopener" style="--c:var(--amber)"><div class="ph" style="background-image:url(img/t_assistdb.jpg)"></div><div class="tx"><em>查輔具</em><b>長照輔具資料庫</b><span>依身體功能、行動分級與食衣住行情境找輔具，看操作方式與注意事項；有長照、身障兩制度比較</span></div></a>
+    <a href="https://mattsue1003.github.io/longtermcare/" target="_blank" rel="noopener" style="--c:var(--blue)"><div class="ph" style="background-image:url(img/t_subsidy.jpg)"></div><div class="tx"><em>查補助</em><b>輔具補助查詢</b><span>給家屬、照專、A 個管、居督：先查補助方向，再向 1966 或地方政府確認</span></div></a>
+    <a href="https://mattsue1003.github.io/accessible-bathroom/" target="_blank" rel="noopener" style="--c:var(--green)"><div class="ph" style="background-image:url(img/t_bathroom.jpg)"></div><div class="tx"><em>給案家看</em><b>熟齡浴室怎麼規劃</b><span>浴室改善的重點整理，家訪後可以把連結傳給家屬先看</span></div></a>
+  </div>
+  <div class="cols" style="--n:2;flex:none">
+    <div class="note" style="--c:var(--amber)"><b>新北市輔具資源中心</b><span>蘆洲 (02) 8286-7045、新店 (02) 2912-1911，預約評估轉 9。到中心、定點、遠距（LINE 視訊）或到宅評估；到宅以極重度或臥床為主。</span></div>
+    <div class="note" style="--c:var(--mag)"><b>提醒</b><span>這些網頁是整理與入門用。項目代碼與金額以給付辦法附表四和輔具中心的核定為準；租屋要屋主同意，新北市有「屋主房屋同意改善書」表單。</span></div>
+  </div>
+</section>
+
+<section class="slide" data-title="輔具評估：個管師要懂到哪裡" data-sec="03 輔具評估" style="--sec:var(--mag)">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>03　輔具評估</div>
+  <h2>評估報告是評估人員寫的，個管師要懂到哪裡？</h2>
+  <div class="vs">
+    <div style="--c:var(--green)">
+      <h3 style="font-size:26px">個管師要做的</h3>
+      <ul class="list" style="font-size:19px;gap:12px;line-height:1.5">
+        <li><b>發現需求</b>：家訪時看出卡在哪個動作、哪個地方</li>
+        <li><b>提供資訊</b>：可以申請什麼、找誰評估、大概自付多少</li>
+        <li><b>放進照顧計畫</b>：輔具、F 碼和 C 碼、B 碼怎麼搭</li>
+        <li><b>追蹤</b>：有沒有買、有沒有裝、有沒有在用</li>
+      </ul>
+    </div>
+    <div style="--c:var(--blue)">
+      <h3 style="font-size:26px">要看得懂的</h3>
+      <ul class="list" style="font-size:19px;gap:12px;line-height:1.5">
+        <li>報告建議了哪些項目、哪些不建議</li>
+        <li>建議的規格、位置和使用方式</li>
+        <li>案家接下來要做哪幾步、期限到哪一天</li>
+        <li>和其他服務有沒有衝突或要配合的地方</li>
+      </ul>
+    </div>
+    <div style="--c:var(--muted)">
+      <h3 style="font-size:26px">不用自己做的</h3>
+      <ul class="list" style="font-size:19px;gap:12px;line-height:1.5">
+        <li>量尺寸、決定型號與規格：甲類輔具評估人員</li>
+        <li>輔具評估的照會：照管中心</li>
+        <li>核定與核銷：輔具資源中心</li>
+        <li>施工圖、估價、保固：特約廠商</li>
+      </ul>
+    </div>
+  </div>
+  <p class="src">出處：衛福部《社區整合型服務中心（A）個案管理人員工作手冊》（112 年 7 月）流程圖與資源連結表：有輔具需求時由照管中心同步照會輔具評估，評估完成後系統知會 A 單位；問題清單對應表建議 A 個管提供輔具中心或補助資訊、必要時轉介。「要看得懂的」為實務整理，官方沒有明文。</p>
+</section>
+
+<section class="slide" data-title="輔具評估 報告書看這幾格" data-sec="03 輔具評估" style="--sec:var(--mag)">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>輔具評估　報告書</div>
+  <h2>拿到評估報告書，先看這六個地方</h2>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,7fr) minmax(0,4fr)">
+    <div class="box fill">
+      <div class="tbl"><table style="font-size:18px">
+        <tr><th>看哪裡</th><th>看什麼</th><th>看完做什麼</th></tr>
+        <tr><td><b>評估日期</b></td><td>報告 3 個月內有效</td><td>提醒案家在期限內送件</td></tr>
+        <tr><td><b>建議項目與代碼</b></td><td>建議、不建議，各是哪幾項</td><td>對照額度還剩多少、自付多少</td></tr>
+        <tr><td><b>規格與尺寸</b></td><td>扶手長度與位置、斜坡板款別、輪椅座寬</td><td>請家屬買或裝的時候照這個</td></tr>
+        <tr><td><b>使用環境</b></td><td>裝在哪裡、動線怎麼走</td><td>和居服員、治療師說一聲</td></tr>
+        <tr><td><b>使用訓練建議</b></td><td>需不需要有人教</td><td>需要就接 CA07 或 CC01</td></tr>
+        <tr><td><b>不建議的原因</b></td><td>功能不符、環境不行、已有相同項目未滿年限</td><td>和案家解釋，找替代做法</td></tr>
+      </table></div>
+    </div>
+    <div class="sidecol">
+      <div class="note" style="--c:var(--mag)"><b>報告書格式</b><span>居家無障礙用「居家無障礙修繕及輔具」的評估報告書；智慧科技輔具另有專用的評估報告書（114 年 12 月公告）。</span></div>
+      <div class="note" style="--c:var(--blue)"><b>身障重複</b><span>有身障證明的個案，同一項目已用其他法規補助、還沒滿最低使用年限，不能重複申請。</span></div>
+      <div class="note" style="--c:var(--green)"><b>用 AI</b><span>把報告的建議內容去識別化後貼給 AI，請它整理成給家屬的三點說明。提示詞在最後。</span></div>
+    </div>
+  </div>
+  <p class="src">「先看六個地方」是職能治療師的實務整理，不是官方規定。報告書格式依給付辦法第 20 條準用身心障礙者輔具費用補助辦法；實際欄位以手上的報告書為準。</p>
+</section>
+
+<section class="slide" data-title="輔具評估 智慧科技輔具" data-sec="03 輔具評估" style="--sec:var(--mag)">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>輔具評估　智慧科技輔具</div>
+  <h2>智慧科技輔具：115 年 7 月上路，五類、全部用租的</h2>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,6fr) minmax(0,5fr)">
+    <div class="box fill">
+      <div class="tbl"><table style="font-size:20px">
+        <tr><th>代碼</th><th>類別</th><th>適用對象</th></tr>
+        <tr><td><b>EI01</b></td><td>移位</td><td>移轉位經常有困難</td></tr>
+        <tr><td><b>EI02</b></td><td>移動</td><td>步行經常有困難，需電動輪椅、電動代步車或步行移動裝置</td></tr>
+        <tr><td><b>EI03</b></td><td>沐浴排泄</td><td>沐浴或排泄經常有困難</td></tr>
+        <tr><td><b>EI04</b></td><td>居家照顧床</td><td>長期臥床、翻身坐起困難或高跌倒風險</td></tr>
+        <tr><td><b>EI05</b></td><td>安全看視</td><td>長期臥床、獨居、失智症或需要數據監控；不補助手機、手錶</td></tr>
+      </table></div>
+    </div>
+    <div class="sidecol">
+      <div class="nums" style="--n:2">
+        <div style="--c:var(--mag)"><b>6 <small>萬／3 年</small></b><span>第二組額度，和 4 萬那一組擇一</span></div>
+        <div style="--c:var(--blue)"><b>按月租</b><span>租金由特約單位訂定，沒有全國統一價</span></div>
+      </div>
+      <div class="note" style="--c:var(--mag)"><b>誰能用</b><span>長照需要等級第 2 級以上，由甲類輔具評估人員依智慧科技輔具評估報告書評估。</span></div>
+      <div class="note" style="--c:var(--blue)"><b>轉換</b><span>115 年 6 月 30 日以前已經用過 4 萬額度的個案，要從那次照顧計畫核定日起滿 3 年，才能申請 6 萬這一組。</span></div>
+      <div class="note" style="--c:var(--green)"><b>查產品</b><span>衛福部平台 ltcat.mohw.gov.tw；申請洽 1966 或照管中心。新北市的特約租賃廠商與月租價，請向輔具中心確認。</span></div>
+    </div>
+  </div>
+  <p class="src">出處：給付辦法第 10、22 條、附表二與附表四之一；衛福部 115 年 7 月 1 日新聞稿。產品須有醫材許可或符合國家標準，App 須通過第三方資安檢測。</p>
+</section>
+
+<section class="slide" data-title="輔具評估 向案家說明的五句話" data-sec="03 輔具評估" style="--sec:var(--mag)">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>輔具評估　向案家說明</div>
+  <h2>個管師向案家說明輔具與無障礙：五句話</h2>
+  <div class="script">
+    <div style="--c:var(--green)"><b><small>1　為什麼</small>從他的困難開始</b><p>「阿公現在從馬桶站起來很吃力，裝扶手之後可以自己拉著站，您也比較不用出力。」</p></div>
+    <div style="--c:var(--blue)"><b><small>2　順序</small>先評估，再買</b><p>「要先請評估人員看過、收到核定通知，才能買或施工。先買了就沒辦法補助。」</p></div>
+    <div style="--c:var(--amber)"><b><small>3　錢</small>額度與自付</b><p>「輔具和無障礙三年共用一個額度。每一項有補助上限，您自付一部分；超過上限的要自己付。」</p></div>
+    <div style="--c:var(--mag)"><b><small>4　智慧科技輔具</small>用租的</b><p>「電動床、移位機、離床感應這一類新的設備是用租的，額度是另一組，兩組只能選一組，我們一起算哪一組划算。」</p></div>
+    <div style="--c:var(--ink)"><b><small>5　之後</small>我會追蹤</b><p>「裝好之後我會再問用得順不順；需要有人教怎麼用，可以請治療師到家裡來。」</p></div>
+  </div>
+  <p class="src">說法是示範，金額與資格請依個案的身分別與核定內容說明。</p>
+</section>
+
+<section class="slide" data-title="C 碼核銷：一組 3 次、4 次怎麼算" data-sec="04 C 碼核銷與異動" style="--sec:var(--sky)">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>04　C 碼核銷與異動</div>
+  <h2>C 碼用「組」算：做完一組才申報，沒做完按比率</h2>
+  <div class="nums" style="--n:4">
+    <div style="--c:var(--sky)"><b>12 <small>次</small></b><span>同一個專業服務目標的上限，6 個月內完成</span></div>
+    <div style="--c:var(--blue)"><b>1 <small>次／週</small></b><span>同一碼兩次服務要間隔 6 日以上，系統會檢核</span></div>
+    <div style="--c:var(--mag)"><b>90 <small>天</small></b><span>同一碼要啟動新目標，結案後要間隔 90 天</span></div>
+    <div style="--c:var(--amber)"><b>16・5・0 <small>%</small></b><span>一般戶、中低收、低收的部分負擔</span></div>
+  </div>
+  <div class="cols" style="--n:2">
+    <div class="box fill">
+      <h3 style="color:var(--sky)">一組做完的算法</h3>
+      <div class="tbl"><table style="font-size:17.5px">
+        <tr><th>碼別</th><th>一組</th><th>12 次上限等於</th><th>一般戶每次自付約</th></tr>
+        <tr><td><b>CA07、CB01a、CB03</b></td><td>3 次 4,500</td><td>4 組</td><td>240 元</td></tr>
+        <tr><td><b>CA08</b></td><td>4 次 6,000</td><td>3 組</td><td>240 元</td></tr>
+        <tr><td><b>CB02、CB04</b></td><td>6 次 9,000</td><td>2 組</td><td>240 元</td></tr>
+        <tr><td><b>CC01</b></td><td>2 次 2,000</td><td>不受 6 日檢核</td><td>160 元</td></tr>
+      </table></div>
+    </div>
+    <div class="box fill">
+      <h3 style="color:var(--mag)">沒做滿一組怎麼辦</h3>
+      <ul class="list" style="font-size:18.5px;gap:12px;line-height:1.55">
+        <li><b>原則</b>：執行完服務內容才能申請支付</li>
+        <li><b>例外</b>：個案暫停或終止、不可歸責於服務單位，可以按使用比率申報。例如 CA07 只做 1 次，申報三分之一組 1,500 元</li>
+        <li><b>平台</b>：服務單位申報前先到「C 碼非月結提前結束服務設定」登記</li>
+        <li><b>提醒</b>：非成組核銷、只申報單次，是品質查核的優先抽查項目</li>
+      </ul>
+    </div>
+  </div>
+  <p class="src">出處：給付辦法第 16 條；衛部顧字第 1121960078 號（間隔 6 日檢核）；新北市 109–110 年專業服務申報注意事項；專業服務品質管理作業參考原則（114 年 1 月修訂）。新北市「每週」以週一到週日計。</p>
+</section>
+
+<section class="slide" data-title="C 碼核銷 從派案到申報" data-sec="04 C 碼核銷與異動" style="--sec:var(--sky)">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>C 碼核銷　流程</div>
+  <h2>從派案到申報：個管師的動作在前三格</h2>
+  <div class="flow" style="grid-template-columns:repeat(5,minmax(0,1fr));max-height:none">
+    <div style="--c:var(--blue)"><h3 style="font-size:24px">① 計畫送審</h3><ul><li>照顧計畫寫出每個目標、用哪個碼、幾組</li><li>等照管中心簽審核定</li></ul><p class="out"><b>個管師</b></p></div>
+    <div style="--c:var(--blue)"><h3 style="font-size:24px">② 照會單位</h3><ul><li>核定後照會服務單位</li><li>連結時先說明結案標準與自付額</li></ul><p class="out"><b>個管師</b></p></div>
+    <div style="--c:var(--mag)"><h3 style="font-size:24px">③ 目標管理</h3><ul><li>個案首頁「專業服務目標管理」</li><li>每個 C 碼各建一筆，填總組數</li><li>沒建，服務單位不能申報</li></ul><p class="out"><b>個管師</b></p></div>
+    <div style="--c:var(--green)"><h3 style="font-size:24px">④ 服務與紀錄</h3><ul><li>每週至多一次、間隔 6 日</li><li>次月 10 日前登載服務紀錄</li><li>第 8 次檢視進度，要不要延案</li></ul><p class="out"><b>服務單位</b></p></div>
+    <div style="--c:var(--amber)"><h3 style="font-size:24px">⑤ 申報</h3><ul><li>成組申報；次月 10 日前</li><li>最遲在服務次月 10 日起 3 個月內完成</li></ul><p class="out"><b>服務單位</b></p></div>
+  </div>
+  <div class="note" style="--c:var(--mag)"><b>新北市明列不能申報</b><span>A 沒有設定專業服務目標管理、延案還沒通過就先服務、兩次沒有間隔 6 日、超過核定組數、人員沒有完成 Level II 與 Level III。費用不能轉嫁給民眾。</span></div>
+  <p class="src">出處：長期照顧特約管理辦法第 18、38 條；新北市 110 衛高長 0001 號、112 衛高長 0016 號通知；新北市照管簡易手冊（A 單位版）。</p>
+</section>
+
+<section class="slide" data-title="C 碼核銷 計畫異動：什麼時候要動" data-sec="04 C 碼核銷與異動" style="--sec:var(--sky)">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>C 碼核銷　計畫異動</div>
+  <h2>新北市 C 碼計畫異動：七個步驟，兩個容易錯的地方</h2>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,6fr) minmax(0,5fr)">
+    <div class="box fill">
+      <ol class="list" style="font-size:18.5px;gap:10px;line-height:1.5;list-style:decimal;padding-left:1.4em">
+        <li>要調整 C 碼，選「<b>C 碼計畫異動</b>」；其他碼用一般計畫異動</li>
+        <li>「計畫簡述」填三項：主旨與異動摘要、個案或家屬最希望改善的日常生活活動項目、A 單位計畫簡述</li>
+        <li>填每月使用組數，送審</li>
+        <li>等「照顧計畫—簽審督導」核定</li>
+        <li>核定後<b>所有碼別重新照會</b>服務單位</li>
+        <li>到「專業服務目標管理」設定</li>
+        <li>做額度分配</li>
+      </ol>
+    </div>
+    <div class="sidecol">
+      <div class="note" style="--c:var(--mag)"><b>容易錯 1</b><span>重新照會時，把還要用的碼誤刪。異動只動 C 碼，其他碼要原樣照會回去。</span></div>
+      <div class="note" style="--c:var(--mag)"><b>容易錯 2</b><span>目標管理填的是「完成目標需要的總組數」，不是次數，也不用扣掉已經用的。啟用後不能編輯，只能刪掉重建，先按暫存。</span></div>
+      <div class="note" style="--c:var(--green)"><b>不用異動的情況</b><span>核定數量沒變，只是設定或調整目標：直接到目標管理處理。</span></div>
+      <div class="note" style="--c:var(--blue)"><b>結案或停用</b><span>新增一筆 C 碼計畫異動，刪除原本核定的 C 碼。</span></div>
+    </div>
+  </div>
+  <p class="src">出處：新北市 109 衛高長 0108 號通知與附件「C 碼計畫異動注意事項」。文件是 109 年版，畫面與欄位名稱請以現在的照管平台與照管中心最新通知為準。</p>
+</section>
+
+<section class="slide" data-title="C 碼核銷 計畫異動範例文字" data-sec="04 C 碼核銷與異動" style="--sec:var(--sky)">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>C 碼核銷　異動範例</div>
+  <h2>計畫簡述三欄，這樣寫</h2>
+  <div class="cols" style="--n:2">
+    <div class="box fill">
+      <h3 style="color:var(--sky)">情境：出院後新增 CA07 與 CC01</h3>
+      <div class="tbl"><table style="font-size:17px">
+        <tr><th>欄位</th><th>範例文字</th></tr>
+        <tr><td><b>主旨與異動摘要</b></td><td>個案於 11 月因髖部骨折手術，12 月初出院返家，行走與沐浴需他人協助。新增 CA07 共 2 組、CC01 共 1 組，其餘照顧服務不變。</td></tr>
+        <tr><td><b>最希望改善的日常生活活動</b></td><td>個案表示希望能自己洗澡。專業服務目標：使用專業服務改善沐浴需他人協助之問題。</td></tr>
+        <tr><td><b>A 單位計畫簡述</b></td><td>CA07 每週 1 次，預計 2 個月內完成；CC01 先評估浴室動線與扶手位置，搭配輔具及居家無障礙申請。主要照顧者為案女，晚間可配合練習；已說明自付額與結案標準，個案與案女同意。</td></tr>
+      </table></div>
+    </div>
+    <div class="sidecol">
+      <div class="note" style="--c:var(--sky)"><b>寫法</b><span>A 的計畫目標寫「使用專業服務改善某某問題」；具體的訓練目標由服務單位訂。</span></div>
+      <div class="note" style="--c:var(--mag)"><b>一定要有</b><span>為什麼異動（發生什麼變化）、動哪個碼與幾組、已經和誰確認。</span></div>
+      <a class="hbqr" href="tools.html#chg" target="_blank" rel="noopener"><img src="img/qr-x-tools.svg" alt="復能工具箱 QR code"><span><b>異動文字產生器</b>新增、延案、暫停、結案、換單位五種情境<em>開啟工具箱 ↗</em></span></a>
+    </div>
+  </div>
+  <p class="src">範例文字為教學示範，依新北市「C 碼計畫異動注意事項」的三個欄位撰寫；實際用語請依照管中心的審查習慣調整。</p>
+</section>
+
+<section class="slide" data-title="C 碼核銷 延案與結案" data-sec="04 C 碼核銷與異動" style="--sec:var(--sky)">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>C 碼核銷　延案與結案</div>
+  <h2>延案只有一次機會，文件缺一樣就退件</h2>
+  <div class="cols" style="--n:2">
+    <div class="box fill">
+      <h3 style="color:var(--sky)">延案</h3>
+      <div class="tbl"><table style="font-size:17.5px">
+        <tr><th>項目</th><th>規定</th></tr>
+        <tr><td><b>什麼時候看</b></td><td>專業人員第 8 次服務時檢視進度</td></tr>
+        <tr><td><b>誰申請</b></td><td>服務單位在系統申請，同時異動通報照管分站與 A</td></tr>
+        <tr><td><b>A 要做</b></td><td>一筆電訪或家訪紀錄：確認目標、延案次數，並說明結案後要間隔 90 天</td></tr>
+        <tr><td><b>分站受理</b></td><td>延案申請＋服務單位異動通報 2 筆＋A 紀錄 1 筆，缺件退件</td></tr>
+        <tr><td><b>上限</b></td><td>限延一次，不超過原核定組數的二分之一</td></tr>
+        <tr><td><b>條件</b></td><td>有進步但來不及達標，且仍在出院後 6 個月內；或第 8 級臥床個案用 CB04，主要照顧者因不可抗力更換</td></tr>
+      </table></div>
+    </div>
+    <div class="box">
+      <h3 style="color:var(--mag)">結案</h3>
+      <ul class="list" style="font-size:19px;gap:13px;line-height:1.55">
+        <li>達到目標</li>
+        <li>個案或照顧者沒有意願、沒辦法配合</li>
+        <li>做完一組沒有明顯進步</li>
+        <li>期滿：12 次或 6 個月</li>
+        <li>病情變化、住院、轉住機構</li>
+      </ul>
+      <div class="note" style="--c:var(--green)"><b>期程可以拉長的例外</b><span>退化性疾病、特殊照護需求、心智障礙類個案，經照管中心跨專業研討審查，期程可以到 1 年內，次數仍以 12 次為上限。</span></div>
+    </div>
+  </div>
+  <p class="src">出處：新北市 109 衛高長 0133 號通知（延案）；衛福部《長照專業服務操作指引》共通操作指引（111 年 12 月）。</p>
+</section>
+
+<section class="slide" data-title="口試：C 碼怎麼介紹" data-sec="05 口試" style="--sec:var(--blue)">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>05　口試</div>
+  <h2>新北市 A 個管口試：專業服務會在哪裡被看到</h2>
+  <div class="cols" style="--n:2">
+    <div class="box fill">
+      <h3 style="color:var(--blue)">口頭報告評值表</h3>
+      <div class="tbl"><table style="font-size:18px">
+        <tr><th>項目</th><th>配分</th><th>復能可以出現的地方</th></tr>
+        <tr><td>摘要、前言</td><td>各 5%</td><td>一句話帶到個案想改善的生活活動</td></tr>
+        <tr><td><b>個案評估</b></td><td>15%</td><td>能正確使用給付及支付基準的組合</td></tr>
+        <tr><td><b>問題確立</b></td><td>25%</td><td>把「想自己做的事」列進問題清單並排序</td></tr>
+        <tr><td><b>照顧計畫</b></td><td>30%</td><td>為什麼排這個 C 碼、幾組、搭配什麼</td></tr>
+        <tr><td>討論與結論</td><td>10%</td><td>追蹤結果、學到什麼</td></tr>
+        <tr><td><b>情境題</b></td><td>10%</td><td>依你報告的案例追問或延伸</td></tr>
+      </table></div>
+    </div>
+    <div class="sidecol">
+      <div class="nums" style="--n:2">
+        <div style="--c:var(--blue)"><b>3 <small>案</small></b><span>案例實作，要包含有專業服務需求的個案</span></div>
+        <div style="--c:var(--mag)"><b>75 <small>分</small></b><span>實作與口試各占一半，平均達標合格</span></div>
+      </div>
+      <div class="note" style="--c:var(--blue)"><b>流程</b><span>學科 20 小時與筆試 → 案例實作 3 案，在照管平台完成計畫並簽審通過 → 口頭報告 1 案。口試 7 日前繳個案報告與簡報，交了不能換。</span></div>
+      <div class="note" style="--c:var(--mag)"><b>實作也會問</b><span>給付項目（等級、金額、使用規定）占 10%，照顧計畫占 40%。</span></div>
+    </div>
+  </div>
+  <p class="src">出處：新北市社區整合型服務中心（A）個案管理人員培訓計畫（115 年 4 月 13 日版，115 年 5 月公告）。場次與細節以新北市高齡照顧存摺平台最新公告為準。</p>
+</section>
+
+<section class="slide" data-title="口試 兩分鐘講稿骨架" data-sec="05 口試" style="--sec:var(--blue)">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>口試　講稿骨架</div>
+  <h2>介紹復能 C 碼：六句話，兩分鐘</h2>
+  <div class="script">
+    <div style="--c:var(--green)"><b><small>1　想做到的事</small>個案的話</b><p>「個案表示最希望能自己走去廁所，夜間不用叫太太起來。」</p></div>
+    <div style="--c:var(--blue)"><b><small>2　現況與落差</small>評估結果</b><p>「目前轉位與行走需要一人攙扶；出院三個月、仍有進步空間，太太全天在家可以陪練。」</p></div>
+    <div style="--c:var(--sky)"><b><small>3　為什麼是這個碼</small>碼別與組數</b><p>「因此連結 CA07 兩組共 6 次，每週一次；浴廁門檻與扶手另排 CC01 一組，搭配輔具與居家無障礙申請。」</p></div>
+    <div style="--c:var(--amber)"><b><small>4　和其他服務的搭配</small>水平連結</b><p>「請居督安排居服員與治療師同時段到一次，洗澡時用同一套轉位方法。」</p></div>
+    <div style="--c:var(--mag)"><b><small>5　說明與同意</small>結案標準</b><p>「已向個案與太太說明自付額、12 次與 6 個月的上限，以及達標或沒有進步時會結案。」</p></div>
+    <div style="--c:var(--ink)"><b><small>6　追蹤</small>我怎麼知道有效</b><p>「每月電訪問太太夜間如廁的情形；第 8 次前和治療師確認進度，決定結案或延案。」</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="口試 可能被追問的十題" data-sec="05 口試" style="--sec:var(--blue)">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>口試　情境題</div>
+  <h2>可能被追問的十題</h2>
+  <div class="qa">
+    <div><i>1</i><div><b>復能和復健差在哪裡？</b><span>目標是生活活動；在家裡練；教會個案與照顧者</span></div></div>
+    <div><i>2</i><div><b>為什麼排 CA07，不是 CB04？</b><span>有功能恢復潛力、目標是自己做；CB04 給臥床或長期活動受限</span></div></div>
+    <div><i>3</i><div><b>為什麼核 2 組，不是 4 組？</b><span>依目標難度與期程估；第 8 次前檢視，再看要不要延案</span></div></div>
+    <div><i>4</i><div><b>個案同時在做健保復健，可以用嗎？</b><span>可以並行，目標管理要填「同期是否接受健保復健」</span></div></div>
+    <div><i>5</i><div><b>家屬說「請治療師來幫他做復健」？</b><span>說明復能是教方法，每天的練習由家人陪著做</span></div></div>
+    <div><i>6</i><div><b>做了一組沒有進步怎麼辦？</b><span>和治療師確認原因，調整目標或結案，回到照顧服務</span></div></div>
+    <div><i>7</i><div><b>12 次做完還想繼續？</b><span>符合條件可延案一次；同碼新目標要間隔 90 天</span></div></div>
+    <div><i>8</i><div><b>額度不夠，B 碼和 C 碼怎麼取捨？</b><span>和案家談優先順序；短期用 C 碼換長期少用 B 碼</span></div></div>
+    <div><i>9</i><div><b>失智個案沒有學習能力，還能用嗎？</b><span>訓練對象可以是照顧者；CB03、CA08</span></div></div>
+    <div><i>10</i><div><b>你怎麼追蹤服務單位做得好不好？</b><span>每月電訪、看紀錄是否對著目標、居家指導有沒有留下來</span></div></div>
+  </div>
+  <p class="src">題目是依評值表「情境題」的精神自擬的練習題，不是官方題庫。工具箱可以抽題計時：<a href="tools.html#oral" target="_blank" rel="noopener">開啟口試練習 ↗</a></p>
+</section>
+
+<section class="slide" data-title="口試 用 AI 語音模式練習" data-sec="05 口試" style="--sec:var(--blue)">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>口試　AI 陪練</div>
+  <h2>請 AI 當口試委員：用語音對話練三輪</h2>
+  <div class="cols" style="--n:2">
+    <div class="sidecol">
+      <div class="prompt" style="flex:1"><div class="lab">提示詞・口試委員模擬<button class="copy">複製</button></div>請你扮演新北市 A 個管口試的口試委員。我會用 2 分鐘口頭報告一位個案（已去識別化）的照顧計畫，重點是為什麼連結專業服務 C 碼。
+聽完之後：
+1. 依序問我 3 個情境題，一次問一題，等我回答完再問下一題。題目要針對我報告的內容追問，例如碼別選擇、組數、和其他服務的搭配、追蹤方式。
+2. 三題問完，依「個案評估、問題確立、照顧計畫、情境應答」四項各給 1 到 5 分，並各指出一句我講得不清楚的話，告訴我可以怎麼改。
+請用繁體中文，語氣像真的口試委員。不確定的法規內容不要自己編，提醒我回去查。</div>
+    </div>
+    <div class="box">
+      <h3 style="color:var(--blue)">這樣練</h3>
+      <ol class="list" style="font-size:19px;gap:14px;line-height:1.55;list-style:decimal;padding-left:1.4em">
+        <li>手機打開 ChatGPT 或 Gemini，先貼上提示詞</li>
+        <li>按「語音對話」，照六句話的骨架講兩分鐘</li>
+        <li>回答三個追問，聽回饋</li>
+        <li>對話紀錄會留成文字，把講不順的那一句改寫</li>
+        <li>隔天再練一次，換一位個案</li>
+      </ol>
+      <div class="note" style="--c:var(--mag)"><b>記得</b><span>AI 對新北市的規定可能講錯。數字與流程以今天的講義和照管中心通知為準。</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="個管師復能工具箱" data-sec="工具與收尾" style="--sec:var(--ink)">
+  <div class="eyebrow" style="--c:var(--ink)"><span class="sq"></span>工具　今天的內容做成一頁</div>
+  <h2>個管師復能工具箱：家訪、寫計畫、準備口試時打開</h2>
+  <div class="dbwrap">
+    <div class="dbframe"><iframe src="tools.html?embed=1" title="個管師復能工具箱" loading="lazy"></iframe></div>
+    <div class="dbside">
+      <a class="hbqr dbq" href="tools.html" target="_blank" rel="noopener"><img src="img/qr-x-tools.svg" alt="個管師復能工具箱 QR code"><span><b>手機掃描開啟</b>加到主畫面<em>或點這裡開新分頁</em></span></a>
+      <div class="box dbhow">
+        <h3 style="color:var(--blue)">七個分頁</h3>
+        <ol class="list">
+          <li>適合復能嗎：三題判斷＋依疾病看</li>
+          <li>C 碼速查＋自付額試算</li>
+          <li>F 碼速查：從生活問題找項目</li>
+          <li>異動文字產生器</li>
+          <li>口試練習：抽題、計時</li>
+          <li>提示詞、工具連結</li>
+        </ol>
+      </div>
+      <div class="note" style="--c:var(--mag)"><b>怎麼做出來的</b><span>把今天的講義交給 AI，請它做成可以查詢的網頁。你們單位的 SOP 也可以這樣做。</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="現成網頁工具" data-sec="工具與收尾" style="--sec:var(--ink)">
+  <div class="eyebrow" style="--c:var(--ink)"><span class="sq"></span>工具　已經做好的</div>
+  <h2>八個現成的網頁工具，點了就能用</h2>
+  <div class="toolgrid">
+    <a href="https://mattsue1003.github.io/long-term-care-assistive-devices-database/" target="_blank" rel="noopener" style="--c:var(--amber)"><div class="ph" style="background-image:url(img/t_assistdb.jpg)"></div><div class="tx"><em>輔具</em><b>長照輔具資料庫</b><span>依功能、行動分級、食衣住行查輔具與補助</span></div></a>
+    <a href="https://mattsue1003.github.io/longtermcare/" target="_blank" rel="noopener" style="--c:var(--amber)"><div class="ph" style="background-image:url(img/t_subsidy.jpg)"></div><div class="tx"><em>輔具</em><b>輔具補助查詢</b><span>長照、身障兩種制度的補助方向</span></div></a>
+    <a href="https://mattsue1003.github.io/accessible-bathroom/" target="_blank" rel="noopener" style="--c:var(--amber)"><div class="ph" style="background-image:url(img/t_bathroom.jpg)"></div><div class="tx"><em>無障礙</em><b>熟齡浴室怎麼規劃</b><span>給案家看的浴室改善重點</span></div></a>
+    <a href="https://mattsue1003.github.io/reable-family-client/" target="_blank" rel="noopener" style="--c:var(--green)"><div class="ph" style="background-image:url(img/t_family.jpg)"></div><div class="tx"><em>復能</em><b>復能怎麼用（家屬版）</b><span>申請、費用、流程，傳給案家自己看</span></div></a>
+    <a href="https://mattsue1003.github.io/home-caregiver-3/" target="_blank" rel="noopener" style="--c:var(--sky)"><div class="ph" style="background-image:url(img/t_homecare.jpg)"></div><div class="tx"><em>法規</em><b>居家服務碼別與函釋查詢</b><span>BA、AA、GA 碼指引＋中央與 22 縣市函釋</span></div></a>
+    <a href="https://mattsue1003.github.io/ltc-deid-workbench/" target="_blank" rel="noopener" style="--c:var(--mag)"><div class="ph" style="background-image:url(img/t_deid.jpg)"></div><div class="tx"><em>個資</em><b>長照資料去識別化</b><span>貼給 AI 之前先處理，全程在本機</span></div></a>
+    <a href="https://mattsue1003.github.io/genogram-ecomap/" target="_blank" rel="noopener" style="--c:var(--blue)"><div class="ph" style="background-image:url(img/t_genogram.jpg)"></div><div class="tx"><em>個案報告</em><b>家系圖、生態圖繪製</b><span>口試個案報告的圖，可以下載放進簡報</span></div></a>
+    <a href="https://mattsue1003.github.io/dementia-locator-db/" target="_blank" rel="noopener" style="--c:var(--blue)"><div class="ph" style="background-image:url(img/t_locator.jpg)"></div><div class="tx"><em>失智</em><b>失智防走失資源庫</b><span>定位、看視工具與補助，能買還是只能租</span></div></a>
+  </div>
+  <p class="src">其他：<a href="https://mattsue1003.github.io/transfer-video-library/" target="_blank" rel="noopener">轉移位影片資料庫</a>　<a href="https://mattsue1003.github.io/walking-aids-guide/" target="_blank" rel="noopener">走路輔具怎麼選</a>　<a href="https://mattsue1003.github.io/reable-new-colleagues/" target="_blank" rel="noopener">復能學堂（新進同仁）</a>　<a href="https://mattsue1003.github.io/qr-toolbox/" target="_blank" rel="noopener">QR 工具箱</a>　全部連結都在工具箱最後一個分頁。</p>
+</section>
+
+<section class="slide" data-title="現成工具 動機式晤談：案家說「不用啦」" data-sec="工具與收尾" style="--sec:var(--ink)">
+  <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>現成工具　動機式晤談</div>
+  <h2>動機式晤談：讓案家自己說出想改變的理由</h2>
+  <div class="stepper" data-stepper>
+    <ol class="steps">
+      <li data-img="img/mi01_home.jpg" data-cap="動機式晤談實務指南：醫療、長照、身心障礙服務都能用"><span class="n">1</span><div><b>不靠說服，不靠嚇</b><p>長輩對改變常常是「又想又不想」。我們的工作是陪他把「想」的那一邊說出來。</p></div></li>
+      <li data-img="img/mi02_spirit.jpg" data-cap="四種精神：夥伴、接納、慈悲、賦能；四個任務：投入、聚焦、喚起、規劃"><span class="n">2</span><div><b>四個任務：投入 → 聚焦 → 喚起 → 規劃</b><p>先建立關係，再一起選一件事談，引出他的理由，最後才訂下一步。關係鬆掉就回到「投入」。</p></div></li>
+      <li data-img="img/mi03_oars.jpg" data-cap="OARS：開放式問句、肯定、反映、摘要"><span class="n">3</span><div><b>基本功 OARS</b><p>開放式問句、具體的肯定、反映、摘要。反映的次數要比提問多，連問三題就像在審問。</p></div></li>
+      <li data-img="img/mi09_epe.jpg" data-cap="提供訊息三步驟：先問、再給、再問"><span class="n">4</span><div><b>衛教時：先問、再給、再問</b><p>先問他已經知道什麼；取得同意後給簡短資訊；再問他聽完的想法。這樣衛教才不會變說教。</p></div></li>
+      <li data-img="img/mi08_ruler.jpg" data-cap="準備度尺規：點一個分數，看可以怎麼接話"><span class="n">5</span><div><b>準備度尺規：0 到 10 分</b><p>「你有多想去試一次？」重點在追問：「為什麼是 4 分，不是 1 分？」他回答的就是改變的理由。</p></div></li>
+      <li data-img="img/mi05_cases.jpg" data-cap="情境示範：門診衛教、不想出門走路、不肯用助行器、拒絕洗澡等"><span class="n">6</span><div><b>情境示範與口袋卡</b><p>網站有醫療、長照、身心障礙、家屬的對話示範，每句標出技巧；最後有口袋卡可以印。</p></div></li>
+    </ol>
+    <div class="sidecol">
+      <figure class="shot" style="flex:1"><div class="stepbar"></div><div class="frame"><img alt=""></div><figcaption><span class="cap"></span><span class="hint">↓ 下一步</span></figcaption></figure>
+      <div class="dl dl-row"><img src="img/qr-mi.svg" alt="動機式晤談實務指南 QR code" style="width:84px;height:84px;background:#fff"><b>動機式晤談實務指南</b><a href="https://mattsue1003.github.io/motivational-interviewing/" target="_blank" rel="noopener">開啟網站 ↗</a><a href="https://mattsue1003.github.io/follow-order-skill/" target="_blank" rel="noopener">怎麼讓長輩願意動起來 ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="提示詞庫" data-sec="工具與收尾" style="--sec:var(--ink)">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>帶回單位</div>
+  <h2>提示詞庫：把（ ）換掉就能用</h2>
+  <div class="cols pgrid pg6" style="--n:2">
+    <div class="prompt"><div class="lab">向案家說明復能<button class="copy">複製</button></div>幫我寫一段給家屬的 LINE 訊息，說明長照「復能」服務：治療師到家教方法，目標是（自己走去廁所）；每週一次、最多 12 次；每次自付約（240）元；家人每天陪練最重要。親切、150 字內。</div>
+    <div class="prompt"><div class="lab">和治療師確認進度<button class="copy">複製</button></div>我是個管師，要傳訊息問居家復能治療師（個案A）第（4）次後的進度。請擬一段訊息問三件事：目標達成到哪裡、家屬有沒有照著練、需不需要調整計畫或其他服務配合。簡短有禮。</div>
+    <div class="prompt"><div class="lab">每月電訪紀錄<button class="copy">複製</button></div>以下是我這個月電訪的口述（已用代號）。請整理成：1. 各項服務使用情形與沒使用的原因　2. 專業服務目標的進展（家屬原話）　3. 新的需求　4. 我的處理與下次追蹤日期。不加我沒說的內容。（貼上口述）</div>
+    <div class="prompt"><div class="lab">個案報告摘要 500 字<button class="copy">複製</button></div>以下是我的個案報告內容（已去識別化）。請依「個案背景、主要問題、照顧計畫（含為什麼連結專業服務）、執行結果、學習」寫成 500 字內摘要，只用我提供的內容。（貼上）</div>
+    <div class="prompt"><div class="lab">輔具評估報告，講給家屬聽<button class="copy">複製</button></div>以下是輔具評估報告書的建議內容（已去識別化）。請用家屬聽得懂的話整理成三點：建議買或裝什麼、為什麼、家屬接下來依序要做什麼。不更改報告的建議，不確定處標【請向評估人員確認】。（貼上）</div>
+    <div class="prompt"><div class="lab">先問我再做<button class="copy">複製</button></div>在開始之前，請先問我 5 個你需要知道的問題（對象、目的、限制、格式、長度），等我回答完再做。</div>
+  </div>
+</section>
+
+<section class="slide" data-title="回去的任務" data-sec="工具與收尾" style="--sec:var(--ink)">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>回去的任務</div>
+  <h2>兩週內，每項做一次</h2>
+  <div class="cols" style="--n:2">
+    <ul class="check">
+      <li><label><input type="checkbox" id="x1"><span><b>用語音口述一筆家訪紀錄</b>，貼給 AI 整理（用代號）</span></label></li>
+      <li><label><input type="checkbox" id="x2"><span><b>手上的個案過一次三個問題</b>，找出一位適合派復能的</span></label></li>
+      <li><label><input type="checkbox" id="x3"><span><b>用六件事重寫一份轉介說明</b>，請治療師回饋好不好接</span></label></li>
+      <li><label><input type="checkbox" id="x4"><span><b>查一位個案的 F 碼組合</b>，算出案家自付多少</span></label></li>
+      <li><label><input type="checkbox" id="x5"><span><b>看一份輔具評估報告書</b>，用五句話向同事說明</span></label></li>
+      <li><label><input type="checkbox" id="x6"><span><b>用 AI 語音模式練一次口試</b>，把講不順的那句改寫</span></label></li>
+    </ul>
+    <div class="sidecol">
+      <div class="note" style="--c:var(--blue)"><b>卡住了</b><span>截圖傳給我，寫「哪一步、出現什麼畫面」。</span></div>
+      <div class="note" style="--c:var(--mag)"><b>記得</b><span>真實個案資料一律先去識別化；AI 產出的內容，交出去前一定自己看過。法規數字以照管中心最新通知為準。</span></div>
+      <div class="note" style="--c:var(--lime)"><b>勾選</b><span>打勾會記在這台裝置的瀏覽器裡，下次打開還在。</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide cover" data-title="謝謝聆聽" data-sec="工具與收尾" style="--sec:var(--ink)">
+  <div class="confetti" aria-hidden="true">
+    <i style="left:6%;top:10%;width:30px;height:30px;background:var(--mag)"></i>
+    <i style="left:38%;top:12%;width:22px;height:22px;background:var(--lime);animation-delay:-2s"></i>
+    <i style="left:48%;top:6%;width:18px;height:18px;background:var(--sky);animation-delay:-1s"></i>
+    <i style="left:56%;top:84%;width:40px;height:40px;background:var(--amber);animation-delay:-3s"></i>
+  </div>
+  <div class="eyebrow"><span class="sq"></span>謝謝聆聽</div>
+  <div class="cols" style="--n:2;grid-template-columns:minmax(0,1fr) auto;align-items:center;position:relative">
+    <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+      <h2 class="endquote" style="font-size:44px;font-family:var(--f-display)">Happiness is not a goal…<br>it's a by-product of a life well lived.</h2>
+      <p class="lede">快樂不是一個目標，它是踏實人生的副產品。（Eleanor Roosevelt）</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="pill" href="https://www.facebook.com/chungmenghsiu" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink)">鍾孟修 臉書</a>
+        <a class="pill" href="https://www.facebook.com/profile.php?id=100063748491881" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink)">粉絲專頁</a>
+        
+      </div>
+    </div>
+    <div class="endqrs">
+      <a class="fbcard" href="https://www.facebook.com/profile.php?id=100063748491881" target="_blank" rel="noopener"><img src="img/qr-fb.svg" alt="粉絲專頁 QR code"><b>加入粉絲專頁<br>看更多作品</b><span class="fbbtn">前往粉絲專頁 ↗</span></a>
+    </div>
+  </div>
+  <p class="muted" style="font-size:13px;position:relative">設計｜愛迪樂 鍾孟修 職能治療師</p>
+</section>
+
+</div></main>
+
+<button class="navbtn prev" id="prev" aria-label="上一頁">←</button>
+<button class="navbtn next" id="next" aria-label="下一頁">→</button>
+<div class="ctas">
+  <a class="cta g" href="tools.html" target="_blank" rel="noopener">工具箱</a>
+</div>
+<nav class="toc" id="toc" aria-label="目錄"><ol id="tocList"></ol></nav>
+<div class="lightbox" id="lb"><img alt=""></div>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const stage=document.getElementById('stage'), vp=document.getElementById('vp');
+  let cur=0;
+  const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  slides.forEach((s,i)=>s.id='s'+(i+1));
+  // TOC
+  const tl=document.getElementById('tocList');
+  let _sec='';slides.forEach((s,i)=>{if(s.dataset.sec!==_sec){_sec=s.dataset.sec;const h=document.createElement('li');h.className='tsec';h.style.setProperty('--sec',s.style.getPropertyValue('--sec'));h.textContent=_sec;tl.appendChild(h)}const li=document.createElement('li');const t=(s.dataset.title||'').replace(/^(語音|復能|F 碼|輔具評估|C 碼核銷|口試|現成工具)[ ：]/,'');li.innerHTML=`<a href="#s${i+1}"><i>${i+1}</i><span>${t}</span></a>`;tl.appendChild(li)});
+  const toc=document.getElementById('toc');
+  function toggleToc(v){toc.classList.toggle('on',v??!toc.classList.contains('on'));}
+  document.getElementById('btnToc').onclick=()=>toggleToc();
+  toc.addEventListener('click',e=>{if(e.target.closest('a'))toggleToc(false)});
+  // mode
+  const mq=matchMedia('(max-width:900px)');
+  let scroll=mq.matches||store.get('xizhicm-mode')==='scroll';
+  function applyMode(){document.body.classList.toggle('scroll',scroll);document.getElementById('btnMode').textContent=scroll?'逐頁簡報':'捲動閱讀';fit();if(!scroll)show(cur,false)}
+  document.getElementById('btnMode').onclick=()=>{scroll=!scroll;store.set('xizhicm-mode',scroll?'scroll':'deck');applyMode();if(scroll)slides[cur].scrollIntoView()};
+  function fit(){if(scroll){stage.style.transform='';stage.style.width='';stage.style.height='';return}
+    const r=vp.getBoundingClientRect();const s=Math.min(r.width/1280,r.height/720);
+    stage.style.width=(r.width/s)+'px';stage.style.height=(r.height/s)+'px';stage.style.transform=`scale(${s})`}
+  addEventListener('resize',fit);
+  function show(i,push=true){cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,j)=>s.classList.toggle('on',j===cur||scroll));
+    document.getElementById('prog').textContent=`${cur+1} / ${slides.length}`;
+    document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+    [...tl.querySelectorAll('a')].forEach((a,j)=>a.classList.toggle('cur',j===cur));
+    if(push&&location.hash!=='#s'+(cur+1))history.replaceState(null,'','#s'+(cur+1));
+    if(scroll&&push)slides[cur].scrollIntoView({behavior:'smooth'});}
+  function fromHash(){const m=location.hash.match(/^#s(\d+)$/);if(m)show(+m[1]-1,false)}
+  addEventListener('hashchange',()=>{fromHash();if(scroll)slides[cur].scrollIntoView()});
+  document.getElementById('prev').onclick=()=>show(cur-1);
+  document.getElementById('next').onclick=()=>show(cur+1);
+  // steppers
+  const steppers=slides.map(s=>{const st=s.querySelector('[data-stepper]');if(!st)return null;
+    const lis=[...st.querySelectorAll('.steps li')], img=st.querySelector('.frame img'), cap=st.querySelector('.cap'), bar=st.querySelector('.stepbar');
+    bar.innerHTML=lis.map(()=>'<i></i>').join('');
+    const o={i:0,n:lis.length,go(k){o.i=Math.max(0,Math.min(lis.length-1,k));lis.forEach((li,j)=>{li.classList.toggle('cur',j===o.i);li.classList.toggle('done',j<o.i)});
+      [...bar.children].forEach((b,j)=>b.classList.toggle('on',j<=o.i));
+      const L=lis[o.i];img.src=L.dataset.img;img.alt=L.dataset.cap;cap.textContent=`步驟 ${o.i+1}／${lis.length}　${L.dataset.cap}`;}};
+    lis.forEach(li=>{const im=document.createElement('img');im.className='inl';im.loading='lazy';im.src=li.dataset.img;im.alt=li.dataset.cap;im.addEventListener('click',e=>{e.stopPropagation();lb.querySelector('img').src=im.src;lb.classList.add('on')});li.querySelector('div').appendChild(im)});
+    lis.forEach((li,j)=>{li.tabIndex=0;li.addEventListener('click',()=>o.go(j));li.addEventListener('keydown',e=>{if(e.key==='Enter')o.go(j)})});
+    o.go(0);return o});
+  // keys
+  addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;
+    const st=steppers[cur];
+    if(e.key==='Escape'){toggleToc(false);lb.classList.remove('on');return}
+    if(e.key==='t'||e.key==='T'){toggleToc();return}
+    if(e.key==='f'||e.key==='F'){fs();return}
+    if(scroll)return;
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(cur+1)}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(cur-1)}
+    else if(e.key==='ArrowDown'&&st){e.preventDefault();if(st.i<st.n-1)st.go(st.i+1);else show(cur+1)}
+    else if(e.key==='ArrowUp'&&st){e.preventDefault();st.go(st.i-1)}
+    else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+  });
+  function fs(){const d=document;try{if(!d.fullscreenElement)d.documentElement.requestFullscreen().catch(()=>{});else d.exitFullscreen()}catch(e){}}
+  document.getElementById('btnFs').onclick=fs;
+  // copy
+  document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+    const box=b.closest('.prompt');const t=[...box.childNodes].filter(n=>!(n.nodeType===1&&n.classList.contains('lab'))).map(n=>n.textContent).join('').trim();
+    const ok=()=>{b.textContent='已複製';b.classList.add('ok');setTimeout(()=>{b.textContent='複製';b.classList.remove('ok')},1600)};
+    const fb=()=>{const r=document.createRange();r.selectNodeContents(box);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，按 Ctrl+C'};
+    try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}
+  }));
+  // lightbox
+  const lb=document.getElementById('lb');
+  document.querySelectorAll('.frame').forEach(f=>f.addEventListener('click',()=>{lb.querySelector('img').src=f.querySelector('img').src;lb.classList.add('on')}));
+  lb.onclick=()=>lb.classList.remove('on');
+  // checkboxes
+  document.querySelectorAll('.check input').forEach(c=>{c.checked=store.get('xizhicm-'+c.id)==='1';c.addEventListener('change',()=>store.set('xizhicm-'+c.id,c.checked?'1':'0'))});
+  // swipe
+  let x0=null;vp.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  vp.addEventListener('touchend',e=>{if(scroll||x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));x0=null});
+  applyMode();fromHash();show(cur,false);
+  if(scroll&&cur>0)requestAnimationFrame(()=>slides[cur].scrollIntoView());
+})();
+</script>
+<script>
+(function(){var bar=document.querySelector('header.bar .brand')||document.querySelector('header.bar');if(!bar)return;
+var chip=document.createElement('button');chip.id='secChip';chip.type='button';chip.title='打開目錄';bar.parentNode.insertBefore(chip,bar.nextSibling);
+chip.onclick=function(){var b=document.getElementById('btnToc');if(b)b.click()};
+function up(){var s=document.querySelector('.slide.on');if(document.body.classList.contains('scroll')||!s){chip.hidden=true;return}chip.hidden=false;chip.textContent=s.dataset.sec||'';chip.style.setProperty('--sec',s.style.getPropertyValue('--sec'))}
+new MutationObserver(up).observe(document.getElementById('stage'),{subtree:true,attributes:true,attributeFilter:['class']});
+new MutationObserver(up).observe(document.body,{attributes:true,attributeFilter:['class']});up()})();
+</script>
+
+</html>

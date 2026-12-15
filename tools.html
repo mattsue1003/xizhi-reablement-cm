@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>個管師復能工具箱</title>
+<meta name="claude:search" content="給長照個案管理師的復能查詢工具。可以用三個問題判斷個案適不適合復能、查 C 碼與 F 碼的次數與金額、試算自付額、產生計畫異動說明草稿、抽題練習口試，並附提示詞與相關網頁連結。米白底分頁式單頁工具。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16181d;--muted:#676c78;--line:#e3ddd0;--paper:#fff;--bg:#f7f3ea;--soft:#f3efe5;--mag:#D7306E;--blue:#1773EA;--amber:#c98500;--sky:#2b93c9;--green:#0a9a4a;--purple:#6e4f9e;--fd:"Montserrat","Noto Sans TC",system-ui,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px}
+[hidden]{display:none!important}
+a{color:var(--blue)}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header.top{background:var(--paper);border-bottom:1px solid var(--line);padding:18px 20px 0;position:sticky;top:0;z-index:5}
+.wrap{max-width:1120px;margin:0 auto}
+.top h1{margin:0;font-size:24px;font-weight:900;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top h1 small{font-size:13px;font-weight:500;color:var(--muted)}
+.mark{display:inline-grid;grid-template-columns:10px 10px;gap:2px}.mark i{width:10px;height:10px;border-radius:2px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;background:none;padding:10px 14px 12px;font-weight:700;color:var(--muted);border-bottom:4px solid transparent;white-space:nowrap;font-size:16px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--c,var(--ink))}
+main{padding:22px 20px 80px}
+body.embed header.top{position:static;padding-top:10px}body.embed .top h1{font-size:18px}body.embed main{padding:14px 14px 40px}
+.pane h2{font-size:26px;margin:0 0 4px;font-weight:900}
+.pane>.lede{color:var(--muted);margin:0 0 18px;max-width:60em}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chips button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+input[type=search],input[type=text],input[type=number],select,textarea{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;color:var(--muted)}
+.k{font-family:var(--fd);font-weight:900;font-size:13px;letter-spacing:.08em;color:var(--c,var(--muted))}
+h3{margin:0 0 6px;font-size:20px;font-weight:900}
+.tag{display:inline-block;font-size:12.5px;font-weight:900;border-radius:999px;padding:2px 10px;background:color-mix(in srgb,var(--c,var(--blue)) 14%,#fff);border:1px solid color-mix(in srgb,var(--c,var(--blue)) 40%,#fff);white-space:nowrap}
+.src{font-size:13px;color:var(--muted);margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th{font-size:13px;text-align:left;color:var(--muted);font-weight:700;padding:8px 10px;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tblw{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.num{font-family:var(--fd);font-weight:900;white-space:nowrap}
+.btn{border:0;background:var(--ink);color:#fff;border-radius:10px;padding:10px 18px;font-weight:900}
+.btn.alt{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink)}
+.out{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:14px 16px;font-size:16px;min-height:80px}
+.q3 .q{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed var(--line)}
+.q3 .q:last-child{border:0}
+.q3 .q b{flex:1}
+.yn{display:flex;gap:6px;flex:none}
+.yn button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;font-weight:900}
+.yn button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.verdict{border-left:8px solid var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);border-radius:10px;padding:14px 18px;font-size:18px}
+.verdict b{display:block;font-size:22px}
+.big{font-size:30px;font-weight:900;line-height:1.35}
+.timer{font-family:var(--fd);font-weight:900;font-size:44px;font-variant-numeric:tabular-nums}
+details{border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}summary{font-weight:900;cursor:pointer}
+ul{margin:6px 0;padding-left:1.2em}li{margin:3px 0}
+.linkcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink)}
+.linkcard:hover{border-color:var(--ink)}
+.linkcard span{font-size:15px;color:var(--muted)}
+.copy{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:3px 12px;font-size:13px;font-weight:900;float:right}
+.prompt{white-space:pre-wrap;font-size:15.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:600px){body{font-size:16px}.pane h2{font-size:22px}.big{font-size:24px}}
+</style></head>
+<body>
+<header class="top"><div class="wrap">
+  <h1><span class="mark"><i style="background:var(--mag)"></i><i style="background:#D5F066"></i><i style="background:var(--blue)"></i><i style="background:#FBA705"></i></span>個管師復能工具箱<small>C 碼・F 碼・計畫異動・口試練習｜資料查證日 <span id="asof"></span></small></h1>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+</div></header>
+<main><div class="wrap" id="panes"></div></main>
+<script src="tools-data.js"></script>
+<script>
+const D=window.TOOLS, $=(s,e=document)=>e.querySelector(s), h=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a){if(k==='html')e.innerHTML=a[k];else if(k.startsWith('on'))e[k]=a[k];else e.setAttribute(k,a[k])}c.flat().forEach(x=>e.append(x));return e};
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+if(new URLSearchParams(location.search).get('embed'))document.body.classList.add('embed');
+$('#asof').textContent=D.asof;
+const TABS=[['fit','適合復能嗎','var(--green)'],['c','C 碼速查','var(--sky)'],['f','F 碼速查','var(--amber)'],['chg','異動文字','var(--mag)'],['oral','口試練習','var(--blue)'],['pr','提示詞','var(--purple)'],['lk','工具連結','var(--ink)']];
+const panes={};
+TABS.forEach(([id,name,c])=>{const b=h('button',{role:'tab',id:'t-'+id,'aria-controls':'p-'+id,style:'--c:'+c,onclick:()=>show(id)},name);$('#tabs').append(b);
+  const p=h('section',{class:'pane',id:'p-'+id,role:'tabpanel','aria-labelledby':'t-'+id,style:'--c:'+c,hidden:''});$('#panes').append(p);panes[id]=p});
+function show(id){TABS.forEach(([k])=>{panes[k].hidden=k!==id;$('#t-'+k).setAttribute('aria-selected',k===id)});history.replaceState(null,'','#'+id);window.scrollTo(0,0)}
+function copyBtn(get){return h('button',{class:'copy',onclick:e=>{navigator.clipboard.writeText(get()).then(()=>{e.target.textContent='已複製';setTimeout(()=>e.target.textContent='複製',1200)})}},'複製')}
+
+/* 1 適合復能嗎 */
+(function(){const p=panes.fit;p.innerHTML=`<h2>這位個案，適合派復能嗎？</h2><p class="lede">家訪時問自己三個問題，再對照疾病別看看常見可以改善的生活功能。這是幫助思考的整理，最後仍由照專、個管與專業人員共同判斷。</p>`;
+ const ans={};const v=h('div',{class:'verdict',style:'--c:var(--muted)'});
+ const box=h('div',{class:'card q3'},D.fit.questions.map((q,i)=>{const yn=h('div',{class:'yn'});['是','不確定','否'].forEach(a=>yn.append(h('button',{'aria-pressed':'false',onclick:e=>{ans[i]=a;[...yn.children].forEach(b=>b.setAttribute('aria-pressed',b===e.target));upd()}},a)));
+   return h('div',{class:'q'},h('b',{html:esc(q.q)+'<br><span style="font-weight:400;color:var(--muted);font-size:15px">'+esc(q.hint)+'</span>'}),yn)}));
+ function upd(){const a=D.fit.questions.map((_,i)=>ans[i]);if(a.some(x=>!x)){v.style.setProperty('--c','var(--muted)');v.innerHTML='<b>三題都選完，這裡會出現建議</b>';return}
+   const no=a.filter(x=>x==='否').length,un=a.filter(x=>x==='不確定').length;const r=no?D.fit.verdict.no:un?D.fit.verdict.maybe:D.fit.verdict.yes;
+   v.style.setProperty('--c',no?'var(--mag)':un?'var(--amber)':'var(--green)');v.innerHTML='<b>'+esc(r.t)+'</b>'+esc(r.d)}
+ upd();p.append(h('div',{class:'grid g2'},box,v));
+ p.append(h('h3',{style:'margin-top:26px'},'依疾病或狀況看：常見可以改善什麼'));
+ const chips=h('div',{class:'chips'});const out=h('div',{class:'grid g2'});
+ D.fit.conditions.forEach((c,i)=>chips.append(h('button',{'aria-pressed':i===0,onclick:e=>{[...chips.children].forEach(b=>b.setAttribute('aria-pressed',b===e.target));draw(c)}},c.name)));
+ function draw(c){out.innerHTML='';out.append(h('div',{class:'card',html:`<div class="k" style="--c:var(--green)">常見可以改善的生活功能</div><ul>${c.goals.map(g=>'<li>'+esc(g)+'</li>').join('')}</ul><div class="k" style="margin-top:10px">常搭配的碼別</div><p style="margin:4px 0">${c.codes.map(x=>'<span class="tag" style="--c:var(--sky)">'+esc(x)+'</span>').join(' ')}</p>`}),
+   h('div',{class:'card',html:`<div class="k" style="--c:var(--blue)">轉介時先問到、寫下來</div><ul>${c.ask.map(g=>'<li>'+esc(g)+'</li>').join('')}</ul><div class="k" style="--c:var(--mag);margin-top:10px">留意</div><p style="margin:4px 0">${esc(c.caution)}</p>`}))}
+ draw(D.fit.conditions[0]);p.append(chips,out,h('p',{class:'src',html:D.fit.src}))})();
+
+/* 2 C 碼 */
+(function(){const p=panes.c;p.innerHTML=`<h2>C 碼速查</h2><p class="lede">${esc(D.c.lede)}</p>`;
+ const rows=D.c.codes.map(c=>`<tr><td class="num">${esc(c.code)}</td><td><b>${esc(c.name)}</b><br><span style="color:var(--muted);font-size:14.5px">${esc(c.who)}</span></td><td class="num">${esc(c.price)}</td><td>${esc(c.unit)}</td><td>${esc(c.note)}</td></tr>`).join('');
+ p.append(h('div',{class:'tblw',html:`<table><tr><th>碼別</th><th>名稱／常見對象</th><th>給付價格</th><th>一組</th><th>重點</th></tr>${rows}</table>`}));
+ p.append(h('div',{class:'grid g3',style:'margin-top:16px'},D.c.rules.map(r=>h('div',{class:'card',html:`<div class="k" style="--c:var(--sky)">${esc(r.k)}</div><div class="big">${esc(r.v)}</div><p style="margin:6px 0 0;font-size:15.5px">${esc(r.d)}</p>`}))));
+ /* 自付額試算 */
+ const sel=h('select',{},D.c.codes.filter(c=>c.amt).map(c=>h('option',{value:c.amt+'|'+c.times},c.code+' '+c.name)));
+ const idn=h('select',{},D.c.copay.map(x=>h('option',{value:x.rate},x.name+'（'+Math.round(x.rate*100)+'%）')));
+ const o=h('div',{class:'out'});
+ function calc(){const [amt,t]=sel.value.split('|').map(Number),r=Number(idn.value);const per=amt/t;o.textContent=`一組給付 ${amt.toLocaleString()} 元，共 ${t} 次 → 每次 ${Math.round(per).toLocaleString()} 元\n案家每次自付約 ${Math.round(per*r).toLocaleString()} 元，一組自付約 ${Math.round(amt*r).toLocaleString()} 元\n（原住民族及離島地區支付價不同；實際金額以照管平台核定為準）`}
+ sel.onchange=idn.onchange=calc;calc();
+ p.append(h('h3',{style:'margin-top:26px'},'跟案家說明自付額'),h('div',{class:'card grid g3'},h('label',{class:'f'},'碼別',sel),h('label',{class:'f'},'身分別',idn),o));
+ p.append(h('p',{class:'src',html:D.c.src}))})();
+
+/* 3 F 碼 */
+(function(){const p=panes.f;p.innerHTML=`<h2>F 碼速查：從生活問題找項目</h2><p class="lede">${esc(D.f.lede)}</p>`;
+ const chips=h('div',{class:'chips'});const q=h('input',{type:'search',placeholder:'搜尋項目，例如：扶手、門檻、浴缸','aria-label':'搜尋 F 碼項目'});const out=h('div',{class:'tblw'});let cur='全部';
+ ['全部',...D.f.problems.map(x=>x.name)].forEach((n,i)=>chips.append(h('button',{'aria-pressed':i===0,onclick:e=>{cur=n;[...chips.children].forEach(b=>b.setAttribute('aria-pressed',b===e.target));draw()}},n)));
+ const tip=h('div',{class:'card',style:'margin-bottom:14px'});
+ function draw(){const pr=D.f.problems.find(x=>x.name===cur);const kw=q.value.trim();
+   const items=D.f.items.filter(it=>(!pr||pr.codes.includes(it.code))&&(!kw||(it.code+it.name+it.note).includes(kw)));
+   tip.hidden=!pr;if(pr)tip.innerHTML=`<div class="k" style="--c:var(--amber)">${esc(pr.name)}</div><p style="margin:4px 0"><b>先看：</b>${esc(pr.look)}</p><p style="margin:4px 0"><b>常見組合：</b>${esc(pr.combo)}</p>`;
+   out.innerHTML=`<table><tr><th>代碼</th><th>項目</th><th>給付上限</th><th>最低使用年限</th><th>評估</th><th>提醒</th></tr>${items.map(it=>`<tr><td class="num">${esc(it.code)}</td><td><b>${esc(it.name)}</b></td><td class="num">${esc(it.cap)}</td><td>${esc(it.years)}</td><td>${esc(it.eval)}</td><td>${esc(it.note)}</td></tr>`).join('')||'<tr><td colspan="6">沒有符合的項目</td></tr>'}</table>`}
+ q.oninput=draw;p.append(h('div',{class:'grid g3',style:'margin-bottom:14px'},D.f.rules.map(r=>h('div',{class:'card',html:`<div class="k" style="--c:var(--amber)">${esc(r.k)}</div><div class="big">${esc(r.v)}</div><p style="margin:6px 0 0;font-size:15.5px">${esc(r.d)}</p>`}))),chips,q,h('div',{style:'height:12px'}),tip,out,h('p',{class:'src',html:D.f.src}));draw()})();
+
+/* 4 異動文字 */
+(function(){const p=panes.chg;p.innerHTML=`<h2>計畫異動文字產生器</h2><p class="lede">選情境、填幾個欄位，產生一段可以貼進照顧計畫「異動說明」的草稿。請用代號，不要填姓名；貼上前依實際情況修改，欄位名稱以照管平台與新北市規定為準。</p>`;
+ const sel=h('select',{},D.chg.map((c,i)=>h('option',{value:i},c.name)));const form=h('div',{class:'grid g2'});const o=h('div',{class:'out'});
+ function build(){const c=D.chg[sel.value];form.innerHTML='';c.fields.forEach(f=>{const inp=h('input',{type:'text',placeholder:f.ph||'', 'data-k':f.k,value:f.ph||''});inp.oninput=gen;form.append(h('label',{class:'f'},f.label,inp))});gen()}
+ function gen(){const c=D.chg[sel.value];let t=c.tpl;form.querySelectorAll('input').forEach(i=>{t=t.split('{'+i.dataset.k+'}').join(i.value.trim()||'（'+i.parentNode.firstChild.textContent+'）')});o.textContent=t}
+ sel.onchange=build;const card=h('div',{class:'card'},h('label',{class:'f'},'異動情境',sel),h('div',{style:'height:12px'}),form);
+ const oc=h('div',{class:'card'},copyBtn(()=>o.textContent),h('div',{class:'k',style:'--c:var(--mag)'},'異動說明草稿'),h('div',{style:'height:8px'}),o);
+ p.append(h('div',{class:'grid g2'},card,oc),h('p',{class:'src',html:D.chgSrc}));build()})();
+
+/* 5 口試 */
+(function(){const p=panes.oral;p.innerHTML=`<h2>口試練習：C 碼怎麼介紹</h2><p class="lede">${esc(D.oral.lede)}</p>`;
+ let i=-1,tm=null,sec=0;const qEl=h('div',{class:'big'},'按「抽一題」開始');const t=h('div',{class:'timer'},'0:00');const pts=h('details',{},h('summary',{},'看回答要點'),h('ul'));
+ function draw(){const q=D.oral.qs[i];qEl.textContent=q.q;pts.open=false;pts.querySelector('ul').innerHTML=q.a.map(x=>'<li>'+esc(x)+'</li>').join('')}
+ function fmt(){t.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');t.style.color=sec>=D.oral.limit?'var(--mag)':''}
+ const bPick=h('button',{class:'btn',onclick:()=>{let n;do{n=Math.floor(Math.random()*D.oral.qs.length)}while(n===i&&D.oral.qs.length>1);i=n;draw();sec=0;fmt()}},'抽一題');
+ const bT=h('button',{class:'btn alt',onclick:e=>{if(tm){clearInterval(tm);tm=null;e.target.textContent='開始計時'}else{sec=0;fmt();tm=setInterval(()=>{sec++;fmt()},1000);e.target.textContent='停止'}}},'開始計時');
+ p.append(h('div',{class:'grid g2'},h('div',{class:'card'},h('div',{class:'k',style:'--c:var(--blue)'},'題目'),qEl,pts,h('div',{class:'row',style:'margin-top:16px'},bPick,bT,t)),
+   h('div',{class:'card',html:`<div class="k" style="--c:var(--blue)">兩分鐘講稿骨架</div><ol>${D.oral.frame.map(x=>'<li><b>'+esc(x.t)+'</b>：'+esc(x.d)+'</li>').join('')}</ol>`})));
+ p.append(h('h3',{style:'margin-top:26px'},'全部題目'),h('div',{class:'card'},D.oral.qs.map((q,n)=>h('details',{style:n?'':'border:0;margin:0;padding:0'},h('summary',{},(n+1)+'. '+q.q),h('ul',{html:q.a.map(x=>'<li>'+esc(x)+'</li>').join('')})))),h('p',{class:'src',html:D.oral.src}))})();
+
+/* 6 提示詞 */
+(function(){const p=panes.pr;p.innerHTML=`<h2>提示詞：把（ ）換掉就能用</h2><p class="lede">口述或貼資料之前先去識別化：用「個案A、80 多歲女性」，不放姓名、身分證、電話、地址。AI 的產出交出去前一定自己看過。</p>`;
+ p.append(h('div',{class:'grid g2'},D.prompts.map(x=>{const t=h('div',{class:'prompt'},x.p);return h('div',{class:'card'},copyBtn(()=>x.p),h('h3',{},x.t),t)})))})();
+
+/* 7 連結 */
+(function(){const p=panes.lk;p.innerHTML=`<h2>現成網頁工具</h2><p class="lede">愛迪樂整理的長照工具，手機、電腦都能直接開。</p>`;
+ D.links.forEach(g=>{p.append(h('h3',{style:'margin-top:20px'},g.group),h('div',{class:'grid g3'},g.items.map(x=>h('a',{class:'card linkcard',href:x.u,target:'_blank',rel:'noopener'},h('b',{},x.t+' ↗'),h('span',{},x.d)))))})})();
+
+show((location.hash||'').slice(1) in panes?location.hash.slice(1):'fit');
+</script>
+</body></html>
