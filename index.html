@@ -507,6 +507,10 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
 .msteps li b{display:block;font-size:18px}
 .mshot{overflow:hidden}.mshot .ims{overflow:hidden}.mshot img{height:0;flex:1 1 0}.msteps{min-height:0}.msteps li{font-size:16px;padding-top:7px;padding-bottom:7px}.msteps li b{font-size:17.5px}.msteps a{color:var(--blue);font-weight:700}
 .msteps{gap:6px}.msteps li{font-size:15.5px;line-height:1.4;padding:6px 12px 6px 44px}.msteps li b{font-size:17px}.msteps li::before{top:7px}
+.upd{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:14px}
+.upd>div{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;background:var(--paper);padding:14px 18px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.upd em{font-style:normal;font-weight:800;font-size:14px;color:var(--c);letter-spacing:.06em}
+.upd b{font-size:22px;line-height:1.3}.upd p{margin:0;font-size:17px;line-height:1.55}
 
 </style>
 
@@ -627,7 +631,7 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
       <div><div class="k">04　30 分鐘</div><h3>C 碼核銷與異動</h3></div>
       <p class="do">一組 3 次、4 次＋計畫異動範例<small>延案、暫停、結案，異動說明怎麼寫</small></p>
     </a>
-    <a href="#s40" style="--c:var(--blue)">
+    <a href="#s41" style="--c:var(--blue)">
       <div><div class="k">05　20 分鐘</div><h3>復能目標</h3></div>
       <p class="do">短期、中期、長期怎麼寫<small>新北取消口試；五個零件、四組範例、AI 拆目標</small></p>
     </a>
@@ -1442,12 +1446,26 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
     </div>
     <div class="sidecol">
       <div class="note" style="--c:var(--mag)"><b>容易錯 1</b><span>重新照會時，把還要用的碼誤刪。異動只動 C 碼，其他碼要原樣照會回去。</span></div>
-      <div class="note" style="--c:var(--mag)"><b>容易錯 2</b><span>目標管理填的是「完成目標需要的總組數」，不是次數，也不用扣掉已經用的。啟用後不能編輯，只能刪掉重建，先按暫存。</span></div>
+      <div class="note" style="--c:var(--mag)"><b>容易錯 2</b><span>目標管理填的是「完成目標需要的總組數」，不是次數，也不用扣掉已經用的。啟用後不能編輯，先按暫存再確認；112 年 8 月起平台取消「刪除」，填錯要用「註銷」。</span></div>
       <div class="note" style="--c:var(--green)"><b>不用異動的情況</b><span>核定數量沒變，只是設定或調整目標：直接到目標管理處理。</span></div>
       <div class="note" style="--c:var(--blue)"><b>結案或停用</b><span>新增一筆 C 碼計畫異動，刪除原本核定的 C 碼。</span></div>
     </div>
   </div>
   <p class="src">出處：新北市 109 衛高長 0108 號通知與附件「C 碼計畫異動注意事項」。文件是 109 年版，畫面與欄位名稱請以現在的照管平台與照管中心最新通知為準。</p>
+</section>
+
+<section class="slide" data-title="C 碼核銷 照管平台近年更新：和計畫異動有關的六件事" data-sec="04 C 碼核銷與異動" style="--sec:var(--sky)">
+  <div class="eyebrow" style="--c:var(--sky)"><span class="sq"></span>C 碼核銷　平台更新重點</div>
+  <h2>照管平台近年更新：和 C 碼、計畫異動有關的六件事</h2>
+  <div class="upd">
+    <div style="--c:var(--mag)"><em>113.03</em><b>哪些異動要送簽審</b><p>增加服務類型（原本沒有的碼別類）或增加服務代碼，要簽審。<strong>刪除、減少不用簽審</strong>。E、F 碼不在此限。</p></div>
+    <div style="--c:var(--blue)"><em>112.04</em><b>C 碼計畫異動有送退審歷程</b><p>初評、複評、AA01 異動、一般異動、C 碼異動，平台都會留下送審與退審紀錄，被退件可以回頭看原因。</p></div>
+    <div style="--c:var(--green)"><em>112.08</em><b>目標管理：刪除改成註銷</b><p>專業服務目標不能刪，只能註銷。複評後新建的目標，不檢核間隔 90 日（112.04）。</p></div>
+    <div style="--c:var(--amber)"><em>114.08</em><b>C 碼額度只能分派一家 B</b><p>C 碼額度設定不限同一年月，但只能分派給一家服務單位。CB01 改為 CB01a，舊計畫由系統代建異動，<strong>要重新照會</strong>。</p></div>
+    <div style="--c:var(--sky)"><em>公告</em><b>核定的計畫不能刪</b><p>審核完成的計畫內容有誤，直接新增一筆計畫異動取代。異動通報也不能刪，通報錯了重新新增；115.01 起 A 個管員有 CH100 異動通報功能。</p></div>
+    <div style="--c:var(--ink)"><em>114.09</em><b>省時間的四個新功能</b><p>服務數量計算機（填每週次數自動算）、懸浮暫存鈕、一次照會多家 B 單位、儲存個人照會名單。</p></div>
+  </div>
+  <p class="src">出處：衛福部照顧服務管理資訊平臺公告欄「照管系統更新公告」各期（112-04-18、112-08-15、113-03-26、114-08-29、114-09-19、115-01-29）與登入頁公告說明事項。實際畫面以平台現況為準。</p>
 </section>
 
 <section class="slide" data-title="C 碼核銷 計畫異動範例文字" data-sec="04 C 碼核銷與異動" style="--sec:var(--sky)">
