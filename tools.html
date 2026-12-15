@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>個管師復能工具箱</title>
-<meta name="claude:search" content="給長照個案管理師的復能查詢工具。可以用三個問題判斷個案適不適合復能、查 C 碼與 F 碼的次數與金額、試算自付額、產生計畫異動說明草稿、抽題練習口試，並附提示詞與相關網頁連結。米白底分頁式單頁工具。">
+<meta name="claude:search" content="給長照個案管理師的復能查詢工具。可以用三個問題判斷個案適不適合復能、查 C 碼與 F 碼的次數與金額、試算自付額、產生計畫異動說明草稿、產生復能短中長期目標草稿，並附提示詞與相關網頁連結。米白底分頁式單頁工具。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -69,7 +69,7 @@ ul{margin:6px 0;padding-left:1.2em}li{margin:3px 0}
 </style></head>
 <body>
 <header class="top"><div class="wrap">
-  <h1><span class="mark"><i style="background:var(--mag)"></i><i style="background:#D5F066"></i><i style="background:var(--blue)"></i><i style="background:#FBA705"></i></span>個管師復能工具箱<small>C 碼・F 碼・計畫異動・口試練習｜資料查證日 <span id="asof"></span></small></h1>
+  <h1><span class="mark"><i style="background:var(--mag)"></i><i style="background:#D5F066"></i><i style="background:var(--blue)"></i><i style="background:#FBA705"></i></span>個管師復能工具箱<small>C 碼・F 碼・計畫異動・復能目標｜資料查證日 <span id="asof"></span></small></h1>
   <nav class="tabs" role="tablist" id="tabs"></nav>
 </div></header>
 <main><div class="wrap" id="panes"></div></main>
@@ -79,7 +79,7 @@ const D=window.TOOLS, $=(s,e=document)=>e.querySelector(s), h=(t,a={},...c)=>{co
 const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 if(new URLSearchParams(location.search).get('embed'))document.body.classList.add('embed');
 $('#asof').textContent=D.asof;
-const TABS=[['fit','適合復能嗎','var(--green)'],['c','C 碼速查','var(--sky)'],['f','F 碼速查','var(--amber)'],['chg','異動文字','var(--mag)'],['oral','口試練習','var(--blue)'],['pr','提示詞','var(--purple)'],['lk','工具連結','var(--ink)']];
+const TABS=[['fit','適合復能嗎','var(--green)'],['c','C 碼速查','var(--sky)'],['f','F 碼速查','var(--amber)'],['chg','異動文字','var(--mag)'],['goal','復能目標','var(--blue)'],['pr','提示詞','var(--purple)'],['lk','工具連結','var(--ink)']];
 const panes={};
 TABS.forEach(([id,name,c])=>{const b=h('button',{role:'tab',id:'t-'+id,'aria-controls':'p-'+id,style:'--c:'+c,onclick:()=>show(id)},name);$('#tabs').append(b);
   const p=h('section',{class:'pane',id:'p-'+id,role:'tabpanel','aria-labelledby':'t-'+id,style:'--c:'+c,hidden:''});$('#panes').append(p);panes[id]=p});
@@ -136,16 +136,17 @@ function copyBtn(get){return h('button',{class:'copy',onclick:e=>{navigator.clip
  const oc=h('div',{class:'card'},copyBtn(()=>o.textContent),h('div',{class:'k',style:'--c:var(--mag)'},'異動說明草稿'),h('div',{style:'height:8px'}),o);
  p.append(h('div',{class:'grid g2'},card,oc),h('p',{class:'src',html:D.chgSrc}));build()})();
 
-/* 5 口試 */
-(function(){const p=panes.oral;p.innerHTML=`<h2>口試練習：C 碼怎麼介紹</h2><p class="lede">${esc(D.oral.lede)}</p>`;
- let i=-1,tm=null,sec=0;const qEl=h('div',{class:'big'},'按「抽一題」開始');const t=h('div',{class:'timer'},'0:00');const pts=h('details',{},h('summary',{},'看回答要點'),h('ul'));
- function draw(){const q=D.oral.qs[i];qEl.textContent=q.q;pts.open=false;pts.querySelector('ul').innerHTML=q.a.map(x=>'<li>'+esc(x)+'</li>').join('')}
- function fmt(){t.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');t.style.color=sec>=D.oral.limit?'var(--mag)':''}
- const bPick=h('button',{class:'btn',onclick:()=>{let n;do{n=Math.floor(Math.random()*D.oral.qs.length)}while(n===i&&D.oral.qs.length>1);i=n;draw();sec=0;fmt()}},'抽一題');
- const bT=h('button',{class:'btn alt',onclick:e=>{if(tm){clearInterval(tm);tm=null;e.target.textContent='開始計時'}else{sec=0;fmt();tm=setInterval(()=>{sec++;fmt()},1000);e.target.textContent='停止'}}},'開始計時');
- p.append(h('div',{class:'grid g2'},h('div',{class:'card'},h('div',{class:'k',style:'--c:var(--blue)'},'題目'),qEl,pts,h('div',{class:'row',style:'margin-top:16px'},bPick,bT,t)),
-   h('div',{class:'card',html:`<div class="k" style="--c:var(--blue)">兩分鐘講稿骨架</div><ol>${D.oral.frame.map(x=>'<li><b>'+esc(x.t)+'</b>：'+esc(x.d)+'</li>').join('')}</ol>`})));
- p.append(h('h3',{style:'margin-top:26px'},'全部題目'),h('div',{class:'card'},D.oral.qs.map((q,n)=>h('details',{style:n?'':'border:0;margin:0;padding:0'},h('summary',{},(n+1)+'. '+q.q),h('ul',{html:q.a.map(x=>'<li>'+esc(x)+'</li>').join('')})))),h('p',{class:'src',html:D.oral.src}))})();
+/* 5 復能目標 */
+(function(){const p=panes.goal,G=D.goal;p.innerHTML=`<h2>復能目標：短期、中期、長期</h2><p class="lede">${esc(G.lede)}</p>`;
+ const form=h('div',{class:'grid g2'});const o=h('div',{class:'out'});const sel=h('select',{},G.ex.map((c,i)=>h('option',{value:i},'帶入範例：'+c.name)));
+ function fill(){const c=G.ex[sel.value];form.innerHTML='';G.fields.forEach(f=>{const inp=h('input',{type:'text','data-k':f.k,value:c.v[f.k]||''});inp.oninput=gen;form.append(h('label',{class:'f'},f.label,inp))});gen()}
+ function gen(){const v={};form.querySelectorAll('input').forEach(i=>{v[i.dataset.k]=i.value.trim()||'（'+i.parentNode.firstChild.textContent+'）'});o.textContent=G.tpl.map(x=>x.replace(/\{(\w+)\}/g,(m,k)=>v[k]||m)).join('\n')}
+ sel.onchange=fill;const card=h('div',{class:'card'},h('label',{class:'f'},'從範例開始改',sel),h('div',{style:'height:12px'}),form);
+ const oc=h('div',{class:'card'},copyBtn(()=>o.textContent),h('div',{class:'k',style:'--c:var(--blue)'},'目標草稿'),h('div',{style:'height:8px'}),o,
+   h('div',{html:`<div class="k" style="--c:var(--mag);margin-top:18px">寫完檢查</div><ol>${G.check.map(x=>'<li>'+esc(x)+'</li>').join('')}</ol>`}));
+ p.append(h('div',{class:'grid g2'},card,oc));
+ p.append(h('h3',{style:'margin-top:26px'},'三層怎麼分'),h('div',{class:'grid g3'},G.layers.map(r=>h('div',{class:'card',html:`<div class="k" style="--c:var(--blue)">${esc(r.k)}</div><div class="big">${esc(r.v)}</div><p style="margin:6px 0 0;font-size:15.5px">${esc(r.d)}</p>`}))));
+ p.append(h('h3',{style:'margin-top:26px'},'常見寫法，改一下'),h('div',{class:'card',html:`<table><tr><th>原本</th><th>問題</th><th>改成</th></tr>${G.fix.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td><b>${esc(x[2])}</b></td></tr>`).join('')}</table>`}),h('p',{class:'src',html:G.src}));fill()})();
 
 /* 6 提示詞 */
 (function(){const p=panes.pr;p.innerHTML=`<h2>提示詞：把（ ）換掉就能用</h2><p class="lede">口述或貼資料之前先去識別化：用「個案A、80 多歲女性」，不放姓名、身分證、電話、地址。AI 的產出交出去前一定自己看過。</p>`;

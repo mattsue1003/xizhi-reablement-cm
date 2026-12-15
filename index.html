@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>[hidden]{display:none!important}img{max-width:100%}</style>
 <title>復能實戰 × AI｜個管師</title>
-<meta name="claude:search" content="給長照 A 單位個案管理師的復能實戰講座網頁型簡報。先教 Typeless 與各平台語音輸入，再談哪些個案適合復能、F 碼居家無障礙適配、輔具評估報告怎麼看、C 碼核銷與計畫異動、口試怎麼介紹 C 碼，並附個管師復能工具箱與提示詞。白底粗黑字，逐頁翻頁或捲動閱讀。">
+<meta name="claude:search" content="給長照 A 單位個案管理師的復能實戰講座網頁型簡報。先教 Typeless 與各平台語音輸入，再談哪些個案適合復能、F 碼居家無障礙適配、輔具評估報告怎麼看、C 碼核銷與計畫異動、復能短期中期長期目標怎麼寫，並附個管師復能工具箱與提示詞。白底粗黑字，逐頁翻頁或捲動閱讀。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -514,7 +514,7 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
   <div class="cover-main">
   <div class="eyebrow"><span class="sq"></span>汐止晴天居家　復能實戰講座</div>
   <h1 class="mi"><span class="en">復能實戰 <b>×</b> AI</span>個管師派得準、說得清楚、<br>紀錄用講的</h1>
-  <p class="lede">誰適合復能、F 碼怎麼配、輔具評估懂多少、C 碼核銷與異動、口試怎麼介紹，每段配一個 AI 做法。</p>
+  <p class="lede">誰適合復能、F 碼怎麼配、輔具評估懂多少、C 碼核銷與異動、短中長期目標怎麼寫，每段配一個 AI 做法。</p>
   <div class="meta">
     <div><small>日期</small><strong>12/16（三）</strong></div>
     <div><small>時間</small><strong>09:00–12:00</strong></div>
@@ -607,8 +607,8 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
       <p class="do">一組 3 次、4 次＋計畫異動範例<small>延案、暫停、結案，異動說明怎麼寫</small></p>
     </a>
     <a href="#s35" style="--c:var(--blue)">
-      <div><div class="k">05　20 分鐘</div><h3>口試</h3></div>
-      <p class="do">兩分鐘介紹復能 C 碼<small>講稿骨架、可能追問的十題、用 AI 語音練習</small></p>
+      <div><div class="k">05　20 分鐘</div><h3>復能目標</h3></div>
+      <p class="do">短期、中期、長期怎麼寫<small>新北取消口試；五個零件、四組範例、AI 拆目標</small></p>
     </a>
   </div>
   <p class="muted" style="font-size:15px">中場休息 10 分鐘、工具與提問 5 分鐘　｜　按 <span class="kbd">→</span> 下一頁、<span class="kbd">↓</span> 下一個步驟、<span class="kbd">T</span> 目錄、<span class="kbd">F</span> 全螢幕，截圖點一下可以放大</p>
@@ -1371,93 +1371,146 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
   <p class="src">出處：新北市 109 衛高長 0133 號通知（延案）；衛福部《長照專業服務操作指引》共通操作指引（111 年 12 月）。</p>
 </section>
 
-<section class="slide" data-title="口試：C 碼怎麼介紹" data-sec="05 口試" style="--sec:var(--blue)">
-  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>05　口試</div>
-  <h2>新北市 A 個管口試：專業服務會在哪裡被看到</h2>
+<section class="slide" data-title="目標：新北取消口試，改看案例實作" data-sec="05 復能目標" style="--sec:var(--blue)">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>05　復能目標</div>
+  <h2>新北取消口試：照顧計畫寫得好不好，直接決定過不過</h2>
   <div class="cols" style="--n:2">
     <div class="box fill">
-      <h3 style="color:var(--blue)">口頭報告評值表</h3>
-      <div class="tbl"><table style="font-size:18px">
-        <tr><th>項目</th><th>配分</th><th>復能可以出現的地方</th></tr>
-        <tr><td>摘要、前言</td><td>各 5%</td><td>一句話帶到個案想改善的生活活動</td></tr>
-        <tr><td><b>個案評估</b></td><td>15%</td><td>能正確使用給付及支付基準的組合</td></tr>
-        <tr><td><b>問題確立</b></td><td>25%</td><td>把「想自己做的事」列進問題清單並排序</td></tr>
-        <tr><td><b>照顧計畫</b></td><td>30%</td><td>為什麼排這個 C 碼、幾組、搭配什麼</td></tr>
-        <tr><td>討論與結論</td><td>10%</td><td>追蹤結果、學到什麼</td></tr>
-        <tr><td><b>情境題</b></td><td>10%</td><td>依你報告的案例追問或延伸</td></tr>
-      </table></div>
+      <h3 style="color:var(--blue)">115 新北高照第 138 號通知（115 年 12 月 15 日）</h3>
+      <ul class="list" style="font-size:20px;gap:16px;line-height:1.6">
+        <li>115 年 12 月 11 日公告修正「社區整合型服務中心（A）個案管理人員培訓計畫」</li>
+        <li><b>取消口試</b>，改以<b>案例實作評值</b>審核訓練結果</li>
+        <li>評值結果平均 <b>75 分（含）以上</b>合格，頒予個管人員完訓證書</li>
+        <li>另有 Level II 及失智相關訓練講師資格說明</li>
+        <li><b>116 年 1 月 1 日</b>起生效</li>
+      </ul>
     </div>
     <div class="sidecol">
       <div class="nums" style="--n:2">
-        <div style="--c:var(--blue)"><b>3 <small>案</small></b><span>案例實作，要包含有專業服務需求的個案</span></div>
-        <div style="--c:var(--mag)"><b>75 <small>分</small></b><span>實作與口試各占一半，平均達標合格</span></div>
+        <div style="--c:var(--blue)"><b>0 <small>場</small></b><span>口頭報告。不用再準備講稿與簡報</span></div>
+        <div style="--c:var(--mag)"><b>75 <small>分</small></b><span>案例實作評值的平均合格分數</span></div>
       </div>
-      <div class="note" style="--c:var(--blue)"><b>流程</b><span>學科 20 小時與筆試 → 案例實作 3 案，在照管平台完成計畫並簽審通過 → 口頭報告 1 案。口試 7 日前繳個案報告與簡報，交了不能換。</span></div>
-      <div class="note" style="--c:var(--mag)"><b>實作也會問</b><span>給付項目（等級、金額、使用規定）占 10%，照顧計畫占 40%。</span></div>
+      <div class="note" style="--c:var(--blue)"><b>所以今天改練這個</b><span>評值看的是你在照管平台寫的計畫。復能的短期、中期、長期目標怎麼訂、怎麼寫，是這一段的重點。</span></div>
+      <div class="note" style="--c:var(--mag)"><b>請對一下附檔</b><span>案例實作的案數與評值表配分，以通知附檔的新版計畫為準。舊版（115 年 4 月）實作評值中「照顧計畫」占 40%。</span></div>
     </div>
   </div>
-  <p class="src">出處：新北市社區整合型服務中心（A）個案管理人員培訓計畫（115 年 4 月 13 日版，115 年 5 月公告）。場次與細節以新北市高齡照顧存摺平台最新公告為準。</p>
+  <p class="src">出處：新北市政府衛生局高齡及長期照顧處通知，115 新北高照第 138 號（115 年 12 月 15 日）。新版計畫全文請看信件附檔或新北市衛生局網站。</p>
 </section>
 
-<section class="slide" data-title="口試 兩分鐘講稿骨架" data-sec="05 口試" style="--sec:var(--blue)">
-  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>口試　講稿骨架</div>
-  <h2>介紹復能 C 碼：六句話，兩分鐘</h2>
-  <div class="script">
-    <div style="--c:var(--green)"><b><small>1　想做到的事</small>個案的話</b><p>「個案表示最希望能自己走去廁所，夜間不用叫太太起來。」</p></div>
-    <div style="--c:var(--blue)"><b><small>2　現況與落差</small>評估結果</b><p>「目前轉位與行走需要一人攙扶；出院三個月、仍有進步空間，太太全天在家可以陪練。」</p></div>
-    <div style="--c:var(--sky)"><b><small>3　為什麼是這個碼</small>碼別與組數</b><p>「因此連結 CA07 兩組共 6 次，每週一次；浴廁門檻與扶手另排 CC01 一組，搭配輔具與居家無障礙申請。」</p></div>
-    <div style="--c:var(--amber)"><b><small>4　和其他服務的搭配</small>水平連結</b><p>「請居督安排居服員與治療師同時段到一次，洗澡時用同一套轉位方法。」</p></div>
-    <div style="--c:var(--mag)"><b><small>5　說明與同意</small>結案標準</b><p>「已向個案與太太說明自付額、12 次與 6 個月的上限，以及達標或沒有進步時會結案。」</p></div>
-    <div style="--c:var(--ink)"><b><small>6　追蹤</small>我怎麼知道有效</b><p>「每月電訪問太太夜間如廁的情形；第 8 次前和治療師確認進度，決定結案或延案。」</p></div>
+<section class="slide" data-title="目標 短期、中期、長期怎麼分" data-sec="05 復能目標" style="--sec:var(--blue)">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>復能目標　三層</div>
+  <h2>長期是個案想做到的事，中期、短期是往回拆的兩個檢查點</h2>
+  <div class="vs">
+    <div style="--c:var(--green)">
+      <h3>短期</h3>
+      <p class="one">第一組做完，看得到的一小步</p>
+      <dl>
+        <dt>時間</dt><dd>約 1 個月（一組 3 次，每週 1 次）</dd>
+        <dt>內容</dt><dd>活動裡最卡的那個步驟；輔具與環境到位；照顧者學會陪練的方法</dd>
+        <dt>用途</dt><dd>決定要不要續下一組</dd>
+      </dl>
+    </div>
+    <div style="--c:var(--sky)">
+      <h3>中期</h3>
+      <p class="one">同一件事，在比較容易的條件下做到</p>
+      <dl>
+        <dt>時間</dt><dd>約 2 到 3 個月（第 8 次前）</dd>
+        <dt>內容</dt><dd>白天、有人在旁邊看、用輔具，可以自己完成</dd>
+        <dt>用途</dt><dd>對上新北「第 8 次檢視」：結案、續做或延案</dd>
+      </dl>
+    </div>
+    <div style="--c:var(--mag)">
+      <h3>長期</h3>
+      <p class="one">個案原話裡的那件生活活動</p>
+      <dl>
+        <dt>時間</dt><dd>6 個月內（同一目標上限 12 次）</dd>
+        <dt>內容</dt><dd>在真實的時間與地點做到，協助降到最少</dd>
+        <dt>用途</dt><dd>就是結案標準，也是向案家說明的那一句</dd>
+      </dl>
+    </div>
   </div>
+  <p class="src">期程對照 C 碼規定：同一目標 12 次、6 個月、每週 1 次（給付及支付基準）；第 8 次檢視（新北 109 衛高長 0133 號）。短中長期的月數是實務常用的分法，平台欄位與審查要求以新北市最新規定為準。</p>
 </section>
 
-<section class="slide" data-title="口試 可能被追問的十題" data-sec="05 口試" style="--sec:var(--blue)">
-  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>口試　情境題</div>
-  <h2>可能被追問的十題</h2>
-  <div class="qa">
-    <div><i>1</i><div><b>復能和復健差在哪裡？</b><span>目標是生活活動；在家裡練；教會個案與照顧者</span></div></div>
-    <div><i>2</i><div><b>為什麼排 CA07，不是 CB04？</b><span>有功能恢復潛力、目標是自己做；CB04 給臥床或長期活動受限</span></div></div>
-    <div><i>3</i><div><b>為什麼核 2 組，不是 4 組？</b><span>依目標難度與期程估；第 8 次前檢視，再看要不要延案</span></div></div>
-    <div><i>4</i><div><b>個案同時在做健保復健，可以用嗎？</b><span>可以並行，目標管理要填「同期是否接受健保復健」</span></div></div>
-    <div><i>5</i><div><b>家屬說「請治療師來幫他做復健」？</b><span>說明復能是教方法，每天的練習由家人陪著做</span></div></div>
-    <div><i>6</i><div><b>做了一組沒有進步怎麼辦？</b><span>和治療師確認原因，調整目標或結案，回到照顧服務</span></div></div>
-    <div><i>7</i><div><b>12 次做完還想繼續？</b><span>符合條件可延案一次；同碼新目標要間隔 90 天</span></div></div>
-    <div><i>8</i><div><b>額度不夠，B 碼和 C 碼怎麼取捨？</b><span>和案家談優先順序；短期用 C 碼換長期少用 B 碼</span></div></div>
-    <div><i>9</i><div><b>失智個案沒有學習能力，還能用嗎？</b><span>訓練對象可以是照顧者；CB03、CA08</span></div></div>
-    <div><i>10</i><div><b>你怎麼追蹤服務單位做得好不好？</b><span>每月電訪、看紀錄是否對著目標、居家指導有沒有留下來</span></div></div>
-  </div>
-  <p class="src">題目是依評值表「情境題」的精神自擬的練習題，不是官方題庫。工具箱可以抽題計時：<a href="tools.html#oral" target="_blank" rel="noopener">開啟口試練習 ↗</a></p>
-</section>
-
-<section class="slide" data-title="口試 用 AI 語音模式練習" data-sec="05 口試" style="--sec:var(--blue)">
-  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>口試　AI 陪練</div>
-  <h2>請 AI 當口試委員：用語音對話練三輪</h2>
+<section class="slide" data-title="目標 一句目標的五個零件" data-sec="05 復能目標" style="--sec:var(--blue)">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>復能目標　句子怎麼寫</div>
+  <h2>一句目標有五個零件，少一個就很難追蹤</h2>
   <div class="cols" style="--n:2">
-    <div class="sidecol">
-      <div class="prompt" style="flex:1"><div class="lab">提示詞・口試委員模擬<button class="copy">複製</button></div>請你扮演新北市 A 個管口試的口試委員。我會用 2 分鐘口頭報告一位個案（已去識別化）的照顧計畫，重點是為什麼連結專業服務 C 碼。
-聽完之後：
-1. 依序問我 3 個情境題，一次問一題，等我回答完再問下一題。題目要針對我報告的內容追問，例如碼別選擇、組數、和其他服務的搭配、追蹤方式。
-2. 三題問完，依「個案評估、問題確立、照顧計畫、情境應答」四項各給 1 到 5 分，並各指出一句我講得不清楚的話，告訴我可以怎麼改。
-請用繁體中文，語氣像真的口試委員。不確定的法規內容不要自己編，提醒我回去查。</div>
+    <div class="script">
+      <div style="--c:var(--green)"><b><small>1　誰</small>主詞</b><p>個案；失智或兒童可以寫照顧者</p></div>
+      <div style="--c:var(--blue)"><b><small>2　做什麼</small>生活活動</b><p>如廁、洗澡、吃飯、出門。寫活動，不寫肌力或關節角度</p></div>
+      <div style="--c:var(--sky)"><b><small>3　什麼條件</small>時間地點輔具</b><p>夜間、家中浴室、持四腳拐、坐洗澡椅</p></div>
+      <div style="--c:var(--amber)"><b><small>4　協助多少</small>看得出差別</b><p>攙扶 → 輕扶 → 在旁看顧 → 自己完成；或每週幾次</p></div>
+      <div style="--c:var(--mag)"><b><small>5　什麼時候</small>期限</b><p>1 個月內、第 8 次前、6 個月內</p></div>
     </div>
-    <div class="box">
-      <h3 style="color:var(--blue)">這樣練</h3>
-      <ol class="list" style="font-size:19px;gap:14px;line-height:1.55;list-style:decimal;padding-left:1.4em">
-        <li>手機打開 ChatGPT 或 Gemini，先貼上提示詞</li>
-        <li>按「語音對話」，照六句話的骨架講兩分鐘</li>
-        <li>回答三個追問，聽回饋</li>
-        <li>對話紀錄會留成文字，把講不順的那一句改寫</li>
-        <li>隔天再練一次，換一位個案</li>
-      </ol>
-      <div class="note" style="--c:var(--mag)"><b>記得</b><span>AI 對新北市的規定可能講錯。數字與流程以今天的講義和照管中心通知為準。</span></div>
+    <div class="sidecol">
+      <div class="box fill">
+        <h3 style="color:var(--mag)">常見的四種寫法，改一下</h3>
+        <div class="tbl"><table style="font-size:17.5px">
+          <tr><th>原本</th><th>問題</th><th>改成</th></tr>
+          <tr><td>提供復能服務 12 次</td><td>寫成服務</td><td>6 個月內，夜間可持四腳拐自行如廁</td></tr>
+          <tr><td>增加下肢肌力</td><td>寫成身體功能</td><td>1 個月內，可從床邊自行站起</td></tr>
+          <tr><td>改善行走能力</td><td>沒有條件與期限</td><td>第 8 次前，白天可自行往返廁所，太太在旁看顧</td></tr>
+          <tr><td>希望個案多運動</td><td>是家屬的期待</td><td>先問個案想自己做的事，再寫</td></tr>
+        </table></div>
+      </div>
+      <div class="note" style="--c:var(--blue)"><b>分工</b><span>個管師寫生活活動層級的目標；訓練方法與步驟由治療師在專業服務目標管理裡寫。兩邊的長期目標要是同一句話。</span></div>
+    </div>
+  </div>
+  <p class="src">實務整理。句型依給付及支付基準對專業服務「以日常生活活動為目標」的精神自擬，不是官方格式。</p>
+</section>
+
+<section class="slide" data-title="目標 四個案例各寫一組" data-sec="05 復能目標" style="--sec:var(--blue)">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>復能目標　範例</div>
+  <h2>前面四個案例，各寫一組短中長期</h2>
+  <div class="tbl bigtbl"><table style="font-size:19.5px;line-height:1.55">
+    <tr><th style="width:13%">個案</th><th style="width:29%">短期（1 個月內）</th><th style="width:29%">中期（第 8 次前）</th><th style="width:29%">長期（6 個月內）</th></tr>
+    <tr><td><b>中風出院</b><br>CA07<br><span class="muted">「半夜不想再叫太太起來」</span></td>
+      <td>可自行從床邊坐起、站起；太太輕扶下持四腳拐走到廁所。太太學會陪走的站位</td>
+      <td>白天可持四腳拐自行往返廁所並完成如廁，太太在旁看顧、不需攙扶</td>
+      <td>夜間可持四腳拐自行走到廁所如廁，太太不需起床</td></tr>
+    <tr><td><b>髖部骨折</b><br>CA07＋CC01<br><span class="muted">「我想自己洗」</span></td>
+      <td>扶手與洗澡椅到位；女兒在旁看顧下，可安全走進浴室並坐上洗澡椅</td>
+      <td>坐在洗澡椅上自行洗上半身與身體前側，女兒只協助背部與小腿</td>
+      <td>可自行完成洗澡，女兒只需要準備衣物</td></tr>
+    <tr><td><b>失智症</b><br>CB03<br><span class="muted">「她才願意進浴室」</span></td>
+      <td>找出抗拒洗澡的時段與原因；媳婦學會一種引導方式，試做 1 週</td>
+      <td>媳婦能自己用兩種引導方式，每週可順利洗澡 2 次</td>
+      <td>媳婦用固定流程帶洗澡，每週順利洗 3 次，抗拒不超過 1 次</td></tr>
+    <tr><td><b>兒童</b><br>CA07<br><span class="muted">「在家有人教我們怎麼帶」</span></td>
+      <td>爸爸學會帶著手握湯匙的方法，每天晚餐練習，個案可配合舀 5 口</td>
+      <td>爸爸把方法教給居服員；固定湯匙、扶手腕下，個案可吃完半碗</td>
+      <td>只扶手腕提醒下，個案可自己舀食物吃完一餐，不需直接餵食</td></tr>
+  </table></div>
+  <p class="src">示範寫法，依前面四個案例改寫；次數與協助程度請依個案評估與治療師討論後調整。失智與兒童個案的主詞可以是照顧者。</p>
+</section>
+
+<section class="slide" data-title="目標 口述給 AI，拆成三層再檢查" data-sec="05 復能目標" style="--sec:var(--blue)">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>復能目標　AI 做法</div>
+  <h2>口述個案想做的事，請 AI 拆成三層，再請它挑毛病</h2>
+  <div class="cols" style="--n:2">
+    <div class="prompt" style="flex:1;display:block;font-size:17.5px;line-height:1.62"><div class="lab">提示詞①　拆成短期、中期、長期<button class="copy">複製</button></div>以下是我對一位長照個案的口述（已用代號）。請幫我寫復能的短期、中期、長期目標各一句。
+規則：
+1. 長期目標用個案想做到的那件生活活動，6 個月內。
+2. 中期目標是同一件活動在比較容易的條件下做到，約 2 到 3 個月。
+3. 短期目標是 1 個月內看得到的一小步，可以包含輔具到位或照顧者學會陪練。
+4. 每句都要有：誰、做什麼生活活動、在什麼條件下、需要多少協助、期限。
+5. 不要寫成「提供服務幾次」，也不要只寫肌力、關節角度。
+6. 只用我說的內容，不確定的地方用【？】標出來問我。
+口述內容：（貼上）</div>
+    <div class="sidecol">
+      <div class="prompt" style="flex:1;display:block;font-size:17.5px;line-height:1.62"><div class="lab">提示詞②　檢查我寫的目標<button class="copy">複製</button></div>下面是我寫的復能短期、中期、長期目標（已去識別化）。請逐句檢查五個零件有沒有齊：誰、生活活動、條件、協助程度、期限。
+再看三件事：三句是不是同一件活動、難度有沒有一層一層往上、長期目標能不能當結案標準。
+缺的地方列出來，各給我一句修改建議。不要幫我編個案資料。
+（貼上目標）</div>
+      <div class="note" style="--c:var(--blue)"><b>工具箱</b><span>填五個欄位，直接產生三句草稿：<a href="tools.html#goal" target="_blank" rel="noopener">開啟目標產生器 ↗</a></span></div>
     </div>
   </div>
 </section>
 
 <section class="slide" data-title="個管師復能工具箱" data-sec="工具與收尾" style="--sec:var(--ink)">
   <div class="eyebrow" style="--c:var(--ink)"><span class="sq"></span>工具　今天的內容做成一頁</div>
-  <h2>個管師復能工具箱：家訪、寫計畫、準備口試時打開</h2>
+  <h2>個管師復能工具箱：家訪、寫計畫、訂目標時打開</h2>
   <div class="dbwrap">
     <div class="dbframe"><iframe src="tools.html?embed=1" title="個管師復能工具箱" loading="lazy"></iframe></div>
     <div class="dbside">
@@ -1469,7 +1522,7 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
           <li>C 碼速查＋自付額試算</li>
           <li>F 碼速查：從生活問題找項目</li>
           <li>異動文字產生器</li>
-          <li>口試練習：抽題、計時</li>
+          <li>目標產生器：短中長期三句</li>
           <li>提示詞、工具連結</li>
         </ol>
       </div>
@@ -1536,7 +1589,7 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
       <li><label><input type="checkbox" id="x3"><span><b>用六件事重寫一份轉介說明</b>，請治療師回饋好不好接</span></label></li>
       <li><label><input type="checkbox" id="x4"><span><b>查一位個案的 F 碼組合</b>，算出案家自付多少</span></label></li>
       <li><label><input type="checkbox" id="x5"><span><b>看一份輔具評估報告書</b>，用五句話向同事說明</span></label></li>
-      <li><label><input type="checkbox" id="x6"><span><b>用 AI 語音模式練一次口試</b>，把講不順的那句改寫</span></label></li>
+      <li><label><input type="checkbox" id="x6"><span><b>替一位個案寫短中長期目標</b>，請 AI 檢查五個零件</span></label></li>
     </ul>
     <div class="sidecol">
       <div class="note" style="--c:var(--blue)"><b>卡住了</b><span>截圖傳給我，寫「哪一步、出現什麼畫面」。</span></div>
