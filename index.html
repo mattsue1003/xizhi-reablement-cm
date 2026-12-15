@@ -496,6 +496,18 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
 .toolgrid.tg3{grid-template-columns:repeat(3,minmax(0,1fr))}.toolgrid.tg3 .tx b{font-size:21px}.toolgrid.tg3 .tx span{font-size:16px;line-height:1.45}
 .toolgrid.tg3 .ph{background-position:left top}
 
+.mshot{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px}
+.mshot .ims{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;min-height:0}
+.mshot figure{margin:0;min-height:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.mshot img{flex:1;min-height:0;width:100%;object-fit:contain;background:#fff}
+.mshot figcaption{flex:none;font-size:14.5px;padding:6px 12px;background:var(--soft);border-top:1px solid var(--line);font-weight:700}
+.msteps{margin:0;padding:0;list-style:none;counter-reset:ms;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.msteps li{counter-increment:ms;position:relative;padding:9px 12px 9px 46px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:16.5px;line-height:1.45}
+.msteps li::before{content:counter(ms);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.msteps li b{display:block;font-size:18px}
+.mshot{overflow:hidden}.mshot .ims{overflow:hidden}.mshot img{height:0;flex:1 1 0}.msteps{min-height:0}.msteps li{font-size:16px;padding-top:7px;padding-bottom:7px}.msteps li b{font-size:17.5px}.msteps a{color:var(--blue);font-weight:700}
+.msteps{gap:6px}.msteps li{font-size:15.5px;line-height:1.4;padding:6px 12px 6px 44px}.msteps li b{font-size:17px}.msteps li::before{top:7px}
+
 </style>
 
 <header class="bar">
@@ -611,11 +623,11 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
       <div><div class="k">03　20 分鐘</div><h3>輔具評估</h3></div>
       <p class="do">報告書看哪幾格、智慧科技輔具<small>個管師要懂的，和要向案家說明的</small></p>
     </a>
-    <a href="#s33" style="--c:var(--sky)">
+    <a href="#s35" style="--c:var(--sky)">
       <div><div class="k">04　30 分鐘</div><h3>C 碼核銷與異動</h3></div>
       <p class="do">一組 3 次、4 次＋計畫異動範例<small>延案、暫停、結案，異動說明怎麼寫</small></p>
     </a>
-    <a href="#s38" style="--c:var(--blue)">
+    <a href="#s40" style="--c:var(--blue)">
       <div><div class="k">05　20 分鐘</div><h3>復能目標</h3></div>
       <p class="do">短期、中期、長期怎麼寫<small>新北取消口試；五個零件、四組範例、AI 拆目標</small></p>
     </a>
@@ -1217,7 +1229,7 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
   <div class="eyebrow" style="--c:var(--amber)"><span class="sq"></span>F 碼適配　查詢工具</div>
   <h2>查輔具與補助：三個現成的網頁</h2>
   <div class="toolgrid" style="grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr">
-    <a href="https://mattsue1003.github.io/long-term-care-assistive-devices-database/" target="_blank" rel="noopener" style="--c:var(--amber)"><div class="ph" style="background-image:url(img/t_assistdb.jpg)"></div><div class="tx"><em>查輔具</em><b>長照輔具資料庫</b><span>依身體功能、行動分級與食衣住行情境找輔具，看操作方式與注意事項；有長照、身障兩制度比較</span></div></a>
+    <a href="https://mattsue1003.github.io/long-term-care-assistive-devices-database/" target="_blank" rel="noopener" style="--c:var(--amber)"><div class="ph" style="background-image:url(img/t_assistdb.jpg)"></div><div class="tx"><em>查輔具</em><b>長照輔具資料庫</b><span>從照顧問題、身體功能找輔具；「試算清單」可把要申請的項目加總，算出自付額與用掉多少額度，一鍵複製給家屬</span></div></a>
     <a href="https://mattsue1003.github.io/longtermcare/" target="_blank" rel="noopener" style="--c:var(--blue)"><div class="ph" style="background-image:url(img/t_subsidy.jpg)"></div><div class="tx"><em>查補助</em><b>輔具補助查詢</b><span>給家屬、照專、A 個管、居督：先查補助方向，再向 1966 或地方政府確認</span></div></a>
     <a href="https://mattsue1003.github.io/accessible-bathroom/" target="_blank" rel="noopener" style="--c:var(--green)"><div class="ph" style="background-image:url(img/t_bathroom.jpg)"></div><div class="tx"><em>給案家看</em><b>熟齡浴室怎麼規劃</b><span>浴室改善的重點整理，家訪後可以把連結傳給家屬先看</span></div></a>
   </div>
@@ -1311,6 +1323,46 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
     </div>
   </div>
   <p class="src">出處：給付辦法第 10、22 條、附表二與附表四之一；衛福部 115 年 7 月 1 日新聞稿。產品須有醫材許可或符合國家標準，App 須通過第三方資安檢測。</p>
+</section>
+
+<section class="slide" data-title="輔具評估 智慧科技輔具：照管平台上個管師要做的事" data-sec="03 輔具評估" style="--sec:var(--mag)">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>輔具評估　照管平台畫面</div>
+  <h2>智慧科技輔具在照管平台：先選對額度組別</h2>
+  <div class="mshot">
+    <div class="ims">
+      <figure><img src="img/m_plan_group.jpg" alt="照顧計畫的使用輔具額度組別欄位"><figcaption>照顧計畫新增必填欄位「使用輔具額度組別」</figcaption></figure>
+      <figure><img src="img/m_plan_ei.jpg" alt="照顧計畫的智慧科技輔具 EI 區域"><figcaption>選第二組後，才會出現「智慧科技輔具（EI）」區域</figcaption></figure>
+    </div>
+    <ol class="msteps">
+      <li><b>計畫生效日 115/7/1 起才有這一欄</b>第一組 4 萬（E、F 碼），第二組 6 萬（EI 碼，加上 EA01、EB01–EB03 與全部 FA 碼）。</li>
+      <li><b>原 3 年區間還沒滿，不能改</b>欄位會鎖住，並顯示期滿日。</li>
+      <li><b>選錯救不回來</b>計畫通過、額度入帳後無法更改，只能等下一個 3 年。送審前和案家再確認一次。</li>
+      <li><b>選第二組後按「刷新」</b>暫存後刷新，EI 區域才有新增按鈕；可加 EI01–EI05，限租賃。</li>
+      <li><b>評估輔具中心要按「儲存」</b>EI 與一般輔具共用這個選項；忘了選，計畫完成後要請照專在照會畫面補。</li>
+      <li><b>評估 APP 沒有這一欄</b>初評、複評要回網頁版選組別再送審。</li>
+    </ol>
+  </div>
+  <p class="src">畫面與規則出處：衛福部照顧服務管理資訊平臺《照管簡易手冊_智慧科技輔具 1150701_V1.3》、《長照智慧科技輔具上路說明》（平台登入頁公告，畫面為官方示範、個資已遮蔽）。</p>
+</section>
+
+<section class="slide" data-title="輔具評估 智慧科技輔具：期滿提醒、核定通知書與月租算法" data-sec="03 輔具評估" style="--sec:var(--mag)">
+  <div class="eyebrow" style="--c:var(--blue)"><span class="sq"></span>輔具評估　照管平台畫面</div>
+  <h2>額度期滿不會自動延續，核定書只寫到「類別」</h2>
+  <div class="mshot">
+    <div class="ims">
+      <figure><img src="img/m_dash.jpg" alt="儀表板的輔具額度區間期滿提醒"><figcaption>儀表板新增「輔具額度區間期滿」名單</figcaption></figure>
+      <figure><img src="img/m_notice.jpg" alt="輔具核定結果通知書"><figcaption>核定通知書：EI 併在「輔具租賃服務」一區</figcaption></figure>
+    </div>
+    <ol class="msteps">
+      <li><b>期滿不自動延期</b>3 年到期當天凌晨進儀表板提醒。要由主責個管問過案家下一週期選哪一組，再用複評、計畫異動或 AA01 建立新額度。</li>
+      <li><b>提醒要手動關</b>沒有立即需求可以先放著；關掉後不能復原。</li>
+      <li><b>核定到大類，不是產品</b>例如核定「EI01 移位類」，實際產品由案家從該縣市特約廠商的項目裡選。</li>
+      <li><b>第二組三個上限</b>總額 6 萬；全部 FA 碼合計 2 萬；購置類 EI（清消項目）合計 5,000 元。</li>
+      <li><b>不足月怎麼算</b>當月服務超過一半天數算整月，不到一半算半個月。例：月租 6,000 元，用 10 天預估給付 3,000 元。</li>
+      <li><b>月租價看縣市公告</b>租金由特約單位訂定、報縣市備查後公告。有哪些產品可到衛福部 <a href="https://ltcat.mohw.gov.tw/" target="_blank" rel="noopener">長照輔具產品資料庫 LTCAT</a> 查；新北的金額問輔具中心或高長處。</li>
+    </ol>
+  </div>
+  <p class="src">出處同前頁。金額為申報前預估，實際核付以支審系統審核結果為準。</p>
 </section>
 
 <section class="slide" data-title="輔具評估 向案家說明的五句話" data-sec="03 輔具評估" style="--sec:var(--mag)">
