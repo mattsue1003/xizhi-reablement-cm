@@ -493,6 +493,8 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
 
 .flow.tri3{flex:none}.flow.tri3 li{font-size:19.5px;line-height:1.5}.flow.tri3>div{padding-bottom:14px}
 .vt.wf td{padding-top:14px;padding-bottom:14px}.vt.dz td{padding-top:12px;padding-bottom:12px}
+.toolgrid.tg3{grid-template-columns:repeat(3,minmax(0,1fr))}.toolgrid.tg3 .tx b{font-size:21px}.toolgrid.tg3 .tx span{font-size:16px;line-height:1.45}
+.toolgrid.tg3 .ph{background-position:left top}
 
 </style>
 
@@ -1660,6 +1662,18 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
   <p class="src">其他：<a href="https://mattsue1003.github.io/transfer-video-library/" target="_blank" rel="noopener">轉移位影片資料庫</a>　<a href="https://mattsue1003.github.io/walking-aids-guide/" target="_blank" rel="noopener">走路輔具怎麼選</a>　<a href="https://mattsue1003.github.io/reable-new-colleagues/" target="_blank" rel="noopener">復能學堂（新進同仁）</a>　<a href="https://mattsue1003.github.io/qr-toolbox/" target="_blank" rel="noopener">QR 工具箱</a>　全部連結都在工具箱最後一個分頁。</p>
 </section>
 
+<section class="slide" data-title="現成工具 再三個：轉介資源、社會處方、居家肌力" data-sec="工具與收尾" style="--sec:var(--ink)">
+  <div class="eyebrow" style="--c:var(--ink)"><span class="sq"></span>工具　照顧計畫的「非正式資源」</div>
+  <h2>寫計畫要放非正式資源：三個網站直接查</h2>
+  <div class="toolgrid tg3">
+    <a href="https://mattsue1003.github.io/taiwan-icope-resources/" target="_blank" rel="noopener" style="--c:var(--blue)"><div class="ph" style="background-image:url(img/t_icoperes.jpg)"></div><div class="tx"><em>轉介</em><b>全台 ICOPE 轉介資源資料庫</b><span>選縣市、鄉鎮與異常項目，找到醫療與非醫療的轉介單位</span></div></a>
+    <a href="https://mattsue1003.github.io/museum-map/" target="_blank" rel="noopener" style="--c:var(--mag)"><div class="ph" style="background-image:url(img/t_museum.jpg)"></div><div class="tx"><em>社會處方</em><b>全台博物館友善地圖</b><span>易讀本、輪椅動線、停車、社會處方箋，幫個案找一個想出門的理由</span></div></a>
+    <a href="https://mattsue1003.github.io/strength-library/" target="_blank" rel="noopener" style="--c:var(--green)"><div class="ph" style="background-image:url(img/t_strength.jpg)"></div><div class="tx"><em>居家運動</em><b>居家肌力訓練動作圖鑑</b><span>動圖、訓練肌群、組數次數、進階與退階，傳給家屬或居服員陪練</span></div></a>
+  </div>
+  <div class="note" style="--c:var(--green)"><b>對上評值表</b><span>案例實作的「資源盤點及轉介」占 15%，照顧計畫也要求包含正式與非正式資源。家訪後用這三個網站各找一項，寫進計畫的「非正式資源」欄。</span></div>
+  <p class="src">運動圖鑑是一般性衛教資料，不是個別的運動處方；個案能不能做，先問治療師或醫師。轉介單位的服務內容與時間，以各單位公告為準。</p>
+</section>
+
 <section class="slide" data-title="現成工具 動機式晤談：案家說「不用啦」" data-sec="工具與收尾" style="--sec:var(--ink)">
   <div class="eyebrow" style="--c:var(--mag)"><span class="sq"></span>現成工具　動機式晤談</div>
   <h2>動機式晤談：讓案家自己說出想改變的理由</h2>
@@ -1704,6 +1718,36 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
     <div class="note" style="--c:var(--mag)"><b>只放不含個資的東西</b><span>第二大腦放規定、範本、教材、去識別化後的筆記。個案資料留在照管平台與單位系統，不放個人帳號。</span></div>
   </div>
   <p class="src">想一步一步做：<a href="https://mattsue1003.github.io/second-brain-guide/" target="_blank" rel="noopener">第二大腦實作教室（LINE＋Google 試算表＋Gemini）↗</a>　做法為講師整理。Gemini 能否讀取雲端硬碟與試算表，取決於帳號是否開啟 Google Workspace 連結與單位的管理設定；功能會更新，以自己帳號畫面為準。</p>
+</section>
+
+<section class="slide" data-title="進階 自己做一個資料庫網頁：四個步驟" data-sec="工具與收尾" style="--sec:var(--ink)">
+  <div class="eyebrow" style="--c:var(--ink)"><span class="sq"></span>工具　進階：自己做</div>
+  <h2>單位自己的資料庫網頁：四個步驟，不用會寫程式</h2>
+  <div class="flow brain" style="grid-template-columns:repeat(4,minmax(0,1fr));max-height:none">
+    <div style="--c:var(--green)"><h3 style="font-size:22px">① 先有一張表</h3><ul>
+      <li>Google 試算表，一列一筆</li>
+      <li>例：合作的 B 單位（服務項目、區域、可接時段、窗口職稱）</li>
+      <li>不放個案資料</li>
+    </ul></div>
+    <div style="--c:var(--blue)"><h3 style="font-size:22px">② 請 AI 做成網頁</h3><ul>
+      <li>把表格貼給 Gemini 或 ChatGPT 的畫布</li>
+      <li>「做成可以搜尋、依區域和服務項目篩選的單一網頁，手機好讀」</li>
+    </ul></div>
+    <div style="--c:var(--amber)"><h3 style="font-size:22px">③ 試用、改</h3><ul>
+      <li>用講的改：「字放大」「加一鍵複製電話」「加列印」</li>
+      <li>抽三筆對回原表，確認沒有被改錯</li>
+    </ul></div>
+    <div style="--c:var(--mag)"><h3 style="font-size:22px">④ 分享與更新</h3><ul>
+      <li>用畫布的分享連結，或存成 HTML 檔放共用雲端</li>
+      <li>表格有更新，就重新貼一次</li>
+      <li>加上「資料日期」</li>
+    </ul></div>
+  </div>
+  <div class="cols" style="--n:2;flex:none">
+    <div class="note" style="--c:var(--blue)"><b>適合做成資料庫的</b><span>特約單位通訊錄、常用函釋與公告、輔具廠商、衛教單張、表單範本、社區資源。今天看到的工具原理都一樣：一份整理好的資料，加一個查詢網頁。</span></div>
+    <div class="note" style="--c:var(--mag)"><b>不適合的</b><span>任何含個案姓名、身分證、地址、電話的資料。公開連結等於任何人都看得到，只放本來就能公開的內容。</span></div>
+  </div>
+  <p class="src">做法為講師實作經驗整理。AI 產生的網頁可能改動或漏掉資料，上線前務必與原表核對。</p>
 </section>
 
 <section class="slide" data-title="進階 主動型 AI 助理：交代一次，它在背景幫你盯" data-sec="工具與收尾" style="--sec:var(--ink)">
