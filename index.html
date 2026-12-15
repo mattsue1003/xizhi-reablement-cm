@@ -489,6 +489,8 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
 
 .script.proa>div{padding:7px 14px;grid-template-columns:128px 1fr;gap:12px}.script.proa p{font-size:16px;line-height:1.45}.script.proa b{font-size:17px}
 
+.flow.brain{flex:none}.flow.brain li{font-size:19px;line-height:1.45}.flow.brain>div{padding-bottom:14px}
+
 </style>
 
 <header class="bar">
@@ -1604,6 +1606,33 @@ td.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular
       <div class="dl dl-row"><img src="img/qr-mi.svg" alt="動機式晤談實務指南 QR code" style="width:84px;height:84px;background:#fff"><b>動機式晤談實務指南</b><a href="https://mattsue1003.github.io/motivational-interviewing/" target="_blank" rel="noopener">開啟網站 ↗</a><a href="https://mattsue1003.github.io/follow-order-skill/" target="_blank" rel="noopener">怎麼讓長輩願意動起來 ↗</a></div>
     </div>
   </div>
+</section>
+
+<section class="slide" data-title="進階 第二大腦：資料放雲端硬碟，一張試算表當索引" data-sec="工具與收尾" style="--sec:var(--ink)">
+  <div class="eyebrow" style="--c:var(--ink)"><span class="sq"></span>工具　進階：第二大腦</div>
+  <h2>第二大腦：雲端硬碟放檔案，試算表當索引</h2>
+  <div class="flow brain" style="grid-template-columns:repeat(3,minmax(0,1fr));max-height:none">
+    <div style="--c:var(--green)"><h3 style="font-size:24px">① 收：看到就丟</h3><ul>
+      <li>雲端硬碟開「第二大腦」資料夾：公告、範本、型錄、講義</li>
+      <li>照片、PDF、連結都放進去；口述當備註</li>
+      <li>檔名：日期＋主題，如「1151211 新北A個管培訓」</li>
+    </ul></div>
+    <div style="--c:var(--blue)"><h3 style="font-size:24px">② 整：一張索引表</h3><ul>
+      <li>試算表一列一筆：日期、類型、標題、重點、連結、標籤、待辦期限</li>
+      <li>請 Gemini 讀新檔案，幫你填這一列；自己看過再留</li>
+      <li>Excel 也可以，但放在 Google 試算表，AI 才讀得到、改得到</li>
+    </ul></div>
+    <div style="--c:var(--mag)"><h3 style="font-size:24px">③ 找：用問的</h3><ul>
+      <li>Gemini 連結 Workspace 後直接問：「F 碼扶手給付上限在哪份文件？把檔案找出來」</li>
+      <li>要逐字有出處的，把那幾份丟進 NotebookLM 問</li>
+      <li>「這週有哪些待辦到期？」讓它讀索引表回答</li>
+    </ul></div>
+  </div>
+  <div class="cols" style="--n:2;flex:none">
+    <div class="note" style="--c:var(--amber)"><b>和 Dots、Duet 的分工</b><span>它們擅長「盯」和「提醒」，不是放資料的地方。資料留在自己的雲端硬碟與試算表，哪一家 AI 都能接來讀，換工具也不用搬家。</span></div>
+    <div class="note" style="--c:var(--mag)"><b>只放不含個資的東西</b><span>第二大腦放規定、範本、教材、去識別化後的筆記。個案資料留在照管平台與單位系統，不放個人帳號。</span></div>
+  </div>
+  <p class="src">做法為講師整理。Gemini 能否讀取雲端硬碟與試算表，取決於帳號是否開啟 Google Workspace 連結與單位的管理設定；功能會更新，以自己帳號畫面為準。</p>
 </section>
 
 <section class="slide" data-title="進階 主動型 AI 助理：交代一次，它在背景幫你盯" data-sec="工具與收尾" style="--sec:var(--ink)">
